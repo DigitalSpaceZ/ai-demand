@@ -109,6 +109,17 @@ test("no text can break out of the page's data block", () => {
   assert.equal(html.includes("alert(1)</script>"), false)
 })
 
+test("every installer can read the skill's name and description", () => {
+  const head = /^---\n([\s\S]*?)\n---\n/.exec(fs.readFileSync(new URL("../skills/ai-demand/SKILL.md", import.meta.url), "utf8").replace(/\r\n/g, "\n"))[1]
+  for (const line of head.split("\n")) {
+    const [, key, value] = /^([a-z-]+): (\S.*)$/.exec(line)
+    // Claude Code forgives these; strict YAML readers drop the whole skill.
+    assert.ok(!/: | #|:$/.test(value) && !/^["'[{&*!|>%@`-]/.test(value), `"${key}" needs quotes in YAML`)
+    if (key === "name") assert.equal(value, "ai-demand")
+    if (key === "description") assert.ok([...value].length <= 1024, "the description is longer than 1,024 characters")
+  }
+})
+
 test("the recorded race still earns the stamps the README reports", () => {
   const { runs, rows } = JSON.parse(fs.readFileSync(new URL("../examples/time-rule/race.results.json", import.meta.url), "utf8"))
   const { tasks } = JSON.parse(fs.readFileSync(new URL("../examples/time-rule/race.json", import.meta.url), "utf8"))

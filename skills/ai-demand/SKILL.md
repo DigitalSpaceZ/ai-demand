@@ -1,6 +1,6 @@
 ---
 name: ai-demand
-description: Finds out by experiment whether AI agents need what you are building. Races a feature against two rivals, a fresh AI on its own and the same AI given one good sentence, then opens a page where code, not the AI, stamps the result. Use before building or keeping a tool, skill, API, MCP server or agent feature, when a new model comes out, or when someone asks "would an AI use this?", "will the next model make this pointless?", "is this worth building?", "does this save anything?" or "which of our features does AI really need?". In Chinese: AI 需不需要这个, 值不值得做, 下一代模型会不会让它没用, 能不能省成本, 会有 AI 来用吗.
+description: Finds out by experiment whether AI agents need what you are building. Races a feature against two rivals, a fresh AI on its own and the same AI given one good sentence, then opens a page where code, not the AI, stamps the result. Use before building or keeping a tool, skill, API, MCP server or agent feature, when a new model comes out, or when someone asks "would an AI use this?", "will the next model make this pointless?", "is this worth building?", "does this save anything?" or "which of our features does AI really need?". 中文：AI 需不需要这个, 值不值得做, 下一代模型会不会让它没用, 能不能省成本, 会有 AI 来用吗.
 license: MIT
 compatibility: Best in Claude Code with Node 18 or later. Any agent that can start a fresh AI can run the race by hand.
 ---
