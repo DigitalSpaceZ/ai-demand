@@ -272,7 +272,8 @@ footer{color:var(--soft);font-size:14px;margin-top:clamp(36px,5vw,60px);max-widt
    "id": "screen",
    "name": "The newsroom screen",
    "what": "A map of what is known, claimed and unknown about a story.",
-   "for": "people"
+   "for": "ai",
+   "next": "Ten running stories. One group looks at the screen, the other asks their own AI. Who can say what is known and what is only claimed?"
   }
  ],
  "history": [
@@ -295,6 +296,11 @@ footer{color:var(--soft);font-size:14px;margin-top:clamp(36px,5vw,60px);max-widt
    "date": "2026-12-16",
    "id": "screen",
    "stamp": "people"
+  },
+  {
+   "date": "2026-12-17",
+   "id": "screen",
+   "stamp": "unproven"
   }
  ]
 }
@@ -348,29 +354,29 @@ function stampOf(feature) {
 {
 const T = {
   en: {
-    stamp: { needed: "NEEDED", sentence: "ONE SENTENCE WILL DO", alone: "THE AI DOES IT", harm: "GETS IN THE WAY", unproven: "NOT PROVEN", people: "FOR PEOPLE" },
+    stamp: { needed: "NEEDED", sentence: "ONE SENTENCE WILL DO", alone: "THE AI DOES IT", harm: "GETS IN THE WAY", unproven: "NOT PROVEN", people: "ASK PEOPLE" },
     why: { "not raced": "Not raced yet.", "both struggle": "Neither side does well yet.", "too close": "Too close to call. It needs more tasks.", "one rival missing": "It beat the AI alone. One good sentence hasn't been tried yet.", "fewer right": "The AI got fewer right with it.", "more right": "More right than both rivals.", cheaper: "As good as both rivals, for at least 30% less." },
-    rule: { needed: "It beats the AI on its own and the AI with one good sentence: more right, or as good for at least 30% fewer tokens.", sentence: "It beats the AI alone, but one good sentence does as well. Ship the sentence.", alone: "The AI does as well without it, for about the same cost.", harm: "The AI does worse with it.", unproven: "Not raced, or the race didn't settle it. An opinion doesn't count.", people: "Made for people. This test doesn't apply." },
-    finding: (n, m) => (n ? `AI needs ${n} of these ${m} features` : `No proof yet that AI needs any of these ${m} features`), none: "Everything here is made for people",
-    tally: (r, u, p) => [r && `${r} raced`, u && `${u} not raced yet`, p && `${p} made for people`].filter(Boolean).join(", ") + ".",
+    rule: { needed: "It beats the AI on its own and the AI with one good sentence: more right, or as good for at least 30% fewer tokens.", sentence: "It beats the AI alone, but one good sentence does as well. Ship the sentence.", alone: "The AI does as well without it, for about the same cost.", harm: "The AI does worse with it.", unproven: "Not raced, or the race didn't settle it. An opinion doesn't count.", people: "The experience is the point: a game, a video, a personal site. Only people can judge it." },
+    finding: (n, m) => (m === 1 ? (n ? "This feature is really needed" : "No proof yet that this feature is needed") : n ? `${n} of these ${m} features ${n === 1 ? "is" : "are"} really needed` : `No proof yet that any of these ${m} features is needed`), none: "Only people can judge what is here",
+    tally: (r, u, p) => [r && `${r} raced`, u && `${u} not raced yet`, p && `${p} for people to judge`].filter(Boolean).join(", ") + ".",
     lane: { alone: "The AI on its own", sentence: "With one good sentence", feature: "With the feature" }, bar: ["Alone", "With it"], again: "Race it here, now", running: "Racing…", back: "Show the recorded race",
     luck: (up, down, p) => `Against the AI alone, the feature got ${up} more right and ${down} more wrong. Luck alone would make a gap this big about ${p} of the time.`, level: "Against the AI alone, the feature made no difference on any task.",
     live: (n) => `Just now, in front of you: ${n} tasks, each put to a fresh AI in both lanes. Too few for a stamp. This one is for seeing it happen.`, halted: "The race stopped early: the AI didn't answer. Try again in a minute.", yours: "Runs on your own Claude and uses a little of your plan.",
-    raced: "Raced", unproven: "Not raced yet", unprovenSub: "Nobody knows, whatever anyone says. Each has the cheapest test that would settle it.", people: "Made for people", rules: "How the stamps are worked out", rulesSub: "Code works them out from the right and wrong answers. Neither the AI nor the author can pick one.",
+    raced: "Raced", unproven: "Not raced yet", unprovenSub: "Nobody knows, whatever anyone says. Each has the cheapest test that would settle it.", people: "For people to judge", rules: "How the stamps are worked out", rulesSub: "Code works them out from the right and wrong answers. Neither the AI nor the author can pick one.",
     q1: "Can the AI do it alone?", q2: "Does the AI pick it up by itself?", q3: "What does it save?", not: "Not measured", offered: "times used, when it lay there and nobody mentioned it", tokens: "tokens a task", more: "more", less: "fewer", same: "About the same", seconds: "seconds",
     task: "The race", sentence: "The sentence", key: "Who set the answers", found: "Found on the way", next: "Next", limits: "What this doesn't show", cheapest: "Cheapest test", needs: "Needs your yes", old: "Raced over 90 days ago. Newer models may do better: race it again.", changed: "Changed",
     foot: "Made with the ai-demand skill. A race puts every task to a fresh AI in every lane: same model, same words, one thing different.", error: "The data in this page can't be read"
   },
   zh: {
-    stamp: { needed: "真需求", sentence: "一句话就够", alone: "AI 自己会", harm: "帮倒忙", unproven: "还没证明", people: "给人的" },
+    stamp: { needed: "真需求", sentence: "一句话就够", alone: "AI 自己会", harm: "帮倒忙", unproven: "还没证明", people: "问人才知道" },
     why: { "not raced": "还没比过。", "both struggle": "两边都还做不好。", "too close": "太接近，分不出来，要加题。", "one rival missing": "赢了单独的 AI，还没和“一句话”比。", "fewer right": "用了它，AI 反而错得更多。", "more right": "比两个对手都对得多。", cheaper: "和两个对手一样对，至少省 30%。" },
-    rule: { needed: "同时赢过单独的 AI 和“加一句话”的 AI：对得更多，或者一样对但至少省 30% 的 token。", sentence: "赢过单独的 AI，但加一句话也一样好。那就只给那句话。", alone: "没有它，AI 做得一样好，花费也差不多。", harm: "用了它，AI 反而更差。", unproven: "没比过，或者比了分不出来。谁的意见都不算数。", people: "给人用的，不适合这样比。" },
-    finding: (n, m) => (n ? `${m} 个给 AI 的功能，|AI 真需要的|有 ${n} 个` : `${m} 个给 AI 的功能，|还没有一个|证明 AI 真的需要`), none: "这里的东西都是给人的",
-    tally: (r, u, p) => [r && `比过 ${r} 个`, u && `还没比 ${u} 个`, p && `另有 ${p} 个是给人的，不用比`].filter(Boolean).join("，") + "。",
+    rule: { needed: "同时赢过单独的 AI 和“加一句话”的 AI：对得更多，或者一样对但至少省 30% 的 token。", sentence: "赢过单独的 AI，但加一句话也一样好。那就只给那句话。", alone: "没有它，AI 做得一样好，花费也差不多。", harm: "用了它，AI 反而更差。", unproven: "没比过，或者比了分不出来。谁的意见都不算数。", people: "图的是体验，比如游戏、视频、个人网站。好不好，只有人说了算。" },
+    finding: (n, m) => (m === 1 ? (n ? "这个功能，|真的需要" : "这个功能，|还没证明|真的需要") : n ? `${m} 个功能，|真需要的|有 ${n} 个` : `${m} 个功能，|还没有一个|证明真的需要`), none: "这里的东西，问人才知道",
+    tally: (r, u, p) => [r && `比过 ${r} 个`, u && `还没比 ${u} 个`, p && `另有 ${p} 个要问人才知道`].filter(Boolean).join("，") + "。",
     lane: { alone: "AI 自己", sentence: "只加一句话", feature: "用上这个功能" }, bar: ["AI 自己", "用上它"], again: "现场再比一次", running: "正在比……", back: "看原来那场",
     luck: (up, down, p) => `和单独的 AI 比，用上它多对 ${up} 题，多错 ${down} 题。纯靠运气出现这么大差距的机会约 ${p}。`, level: "和单独的 AI 比，用不用它，每一题的结果都一样。",
     live: (n) => `刚刚当着你的面比的：${n} 道题，每道题、每条跑道都是全新的 AI。题太少，不盖章，只是让你亲眼看一次。`, halted: "比到一半停了：AI 没有回答。过一分钟再试。", yours: "用的是你自己的 Claude，会花一点点额度。",
-    raced: "比过的", unproven: "还没比的", unprovenSub: "谁说都不算数，比过才知道。每一个都写了最便宜的测法。", people: "给人的", rules: "章是怎么盖的", rulesSub: "由代码按对错题数算出来，AI 和作者都不能自己挑。",
+    raced: "比过的", unproven: "还没比的", unprovenSub: "谁说都不算数，比过才知道。每一个都写了最便宜的测法。", people: "问人才知道", rules: "章是怎么盖的", rulesSub: "由代码按对错题数算出来，AI 和作者都不能自己挑。",
     q1: "AI 自己行不行？", q2: "AI 会不会主动来用？", q3: "省不省？", not: "没测", offered: "次主动用了它（就摆在旁边，没人提醒）", tokens: "token 一题", more: "多花", less: "省下", same: "差不多", seconds: "秒",
     task: "怎么比的", sentence: "那一句话", key: "答案谁定的", found: "顺带发现", next: "接下来", limits: "说明不了什么", cheapest: "最便宜的测法", needs: "要你点头", old: "这场比赛超过 90 天了，新模型可能更强，该重比了。", changed: "有变化",
     foot: "用 ai-demand skill 做的。比赛时，每道题在每条跑道上都交给一个全新的 AI：同一个模型，同样的问法，只差一个条件。", error: "这一页的数据读不出来"

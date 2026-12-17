@@ -172,7 +172,8 @@
       "id": "screen",
       "name": "The newsroom screen",
       "what": "A map of what is known, claimed and unknown about a story.",
-      "for": "people"
+      "for": "ai",
+      "next": "Ten running stories. One group looks at the screen, the other asks their own AI. Who can say what is known and what is only claimed?"
     }
   ],
   "history": [
@@ -195,6 +196,11 @@
       "date": "2026-12-16",
       "id": "screen",
       "stamp": "people"
+    },
+    {
+      "date": "2026-12-17",
+      "id": "screen",
+      "stamp": "unproven"
     }
   ]
 }

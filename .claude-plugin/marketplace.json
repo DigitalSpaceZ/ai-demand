@@ -1,11 +1,11 @@
 {
   "name": "ai-demand",
   "owner": { "name": "DigitalSpaceZ" },
-  "metadata": { "description": "Finds out by experiment whether AI needs what you are building." },
+  "metadata": { "description": "Is what you are building really needed, or can AI already do it?" },
   "plugins": [
     {
       "name": "ai-demand",
-      "description": "Races a feature against a fresh AI on its own and against one good sentence, then stamps whether AI needs it.",
+      "description": "Races a feature against AI on its own and against one good sentence. Code checks the answers and stamps whether it is really needed.",
       "source": "./",
       "strict": false,
       "author": { "name": "DigitalSpaceZ" },

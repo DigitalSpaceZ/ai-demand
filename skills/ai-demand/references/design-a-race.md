@@ -48,6 +48,12 @@ A connector (MCP):
 }
 ```
 
+A tool for people. Its rival is the user's own AI. Take what its users come to do as the tasks, and give the feature lane what the tool really returned for each one:
+
+```json
+"feature": { "add": "What the tool returned: {{output}}" }
+```
+
 ## Eight rules
 
 1. **The feature lane gets everything the others have, plus the feature.** Take nothing away from the rivals. An AI that calls your tool would also have web search and a shell.

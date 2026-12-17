@@ -1,26 +1,26 @@
 ---
 name: ai-demand
-description: Finds out by experiment whether AI agents need what you are building. Races a feature against two rivals, a fresh AI on its own and the same AI given one good sentence, then opens a page where code, not the AI, stamps the result. Use before building or keeping a tool, skill, API, MCP server or agent feature, when a new model comes out, or when someone asks "would an AI use this?", "will the next model make this pointless?", "is this worth building?", "does this save anything?" or "which of our features does AI really need?". 中文：AI 需不需要这个, 值不值得做, 下一代模型会不会让它没用, 能不能省成本, 会有 AI 来用吗.
+description: Finds out by experiment whether what you are building is really needed, or whether AI can already do it. Races the feature against two rivals, a fresh AI on its own and the same AI given one good sentence, then opens a page where code, not the AI, stamps the result. Use when starting a project, before building or keeping any feature, app, tool, skill, API or MCP server, when a new model comes out, or when someone asks "is this worth building?", "can't AI just do this?", "will the next model make this pointless?", "would an AI use this?", "does this save anything?" or "which of our features are really needed?". 中文：这个功能真的需要吗, AI 是不是自己就会, 值不值得做, 下一代模型会不会让它没用, 能不能省成本, 会有 AI 来用吗.
 license: MIT
 compatibility: Best in Claude Code with Node 18 or later. Any agent that can start a fresh AI can run the race by hand.
 ---
 
 # AI Demand
 
-Nobody can tell by thinking whether an AI needs a feature. Sixty fresh AIs were asked about two real features, with "needed", "not needed" and "can't tell without a test" to choose from. All sixty chose the last. So don't give an opinion. Run the test.
+Building has become easy, so the question is what is still worth building. Nobody can tell by thinking. Sixty fresh AIs were asked about two real features, with "needed", "not needed" and "can't tell without a test" to choose from. All sixty chose the last. So don't give an opinion. Run the test.
 
 A feature has two rivals:
 
 1. **the AI on its own**, with the tools it already has
 2. **the same AI with one good sentence**, the advice you would give a colleague
 
-If either does as well for about the same cost, AI doesn't need the feature as built. The second rival is the one people forget, and it wins often.
+If either does as well for about the same cost, the feature isn't needed as built. The second rival is the one people forget, and it wins often.
 
 ## What to do
 
 Called with nothing, judge the project in the current folder. Called with an idea, a feature or a link, judge that. Don't open with questions: look, choose, race, show the page. The person can redirect you afterwards.
 
-**1. List the features.** At most 12, in words a customer would use. Mark each `ai` (an agent calls it, or it makes an agent's work better) or `people` (a video, a game, a personal site, a screen someone looks at). Leave the `people` ones alone.
+**1. List the features.** At most 12, in words a customer would use. Mark each `ai` or `people`. `ai`: it does a job that an AI could also do, whether an agent calls it or a person uses it, since that person could ask their own AI instead. `people`: the experience is the point, like a game, a video or a personal site. Only people can judge those, so leave them alone.
 
 **2. Choose one to race.** The one whose answer would change the plan most, and that can be raced for free. An idea that isn't built yet can race too: a stand-in that returns what the real thing would return is enough, and far cheaper than building it.
 
@@ -81,7 +81,7 @@ Code works them out from the right and wrong answers. Never write a stamp yourse
 | THE AI DOES IT | no better than the AI alone |
 | GETS IN THE WAY | the AI does worse with it |
 | NOT PROVEN | not raced, a rival is missing, or too close to call |
-| FOR PEOPLE | made for people; this test doesn't apply |
+| ASK PEOPLE | the experience is the point; only people can judge it |
 
 ## Rules
 
