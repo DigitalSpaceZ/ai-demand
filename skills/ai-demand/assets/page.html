@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI demand report</title>
+<meta name="claude:search" content="A report on which features of a project AI agents really need. Each feature is raced against two rivals, an AI on its own and the same AI given one good sentence, and code stamps the result. Looks like a red running track with three lanes, then a list of stamped features. Also called an AI demand check, a feature ablation or a with-and-without test.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--track:light-dark(#bf3f28,#7a2818);--bg:light-dark(#fff,#14100e);--ink:light-dark(#17120f,#f4ece6);--soft:light-dark(#655b55,#b3a69d);--rule:light-dark(#17120f,#6b5f57);--red:light-dark(#bf3f28,#ff8a70);--blue:light-dark(#1d5fa6,#8fc1f5);--wash:light-dark(#f6efeb,#211a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(16px,calc((100vw - 1120px)/2))}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(31px,5.2vw,52px);line-height:1.12;font-weight:800;letter-spacing:-.01em;max-width:20em;text-wrap:balance}
+h1 span{display:inline-block}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.2;font-weight:800}
+h3{font-size:20px;line-height:1.3;font-weight:750}
+.num{font-family:"Bahnschrift","DIN Condensed","Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;font-stretch:75%;font-weight:700;font-variant-numeric:tabular-nums}
+button{font:inherit;min-height:44px;cursor:pointer}
+button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+/* the track */
+.track{background:var(--track);color:#fff}
+.track .top{font-weight:650;margin-bottom:18px}
+.track .lead{font-size:18px;margin-top:14px;max-width:44em}
+.race{margin-top:clamp(26px,4vw,44px)}
+.race .what{max-width:46em;margin-top:4px}
+.models{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 14px}
+.models button{background:none;border:2px solid #fff;color:#fff;border-radius:99px;padding:0 18px;font-weight:650}
+.models button[aria-pressed=true]{background:#fff;color:#a3321e}
+.lanes{position:relative;border-block:3px solid #fff}
+.lane{display:grid;grid-template-columns:clamp(30px,6vw,62px) minmax(0,1fr) 14px clamp(60px,10vw,96px);column-gap:clamp(8px,1.4vw,16px);align-items:center;min-height:82px}
+.lane+.lane{border-top:3px solid #fff}
+.lane>.no{font-size:clamp(38px,6vw,60px);line-height:1;text-align:center}
+.lane .name{font-weight:650;line-height:1.3;margin-bottom:8px}
+.cells{display:flex;gap:clamp(1px,.28vw,4px)}
+.cells i{flex:1;height:16px;border-radius:2px;border:1.5px solid rgb(255 255 255/.75)}
+.cells i.y{background:#fff;border-color:#fff}
+.cells i.w{opacity:.45;animation:wait .9s infinite alternate}
+.finish{align-self:stretch;background:repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 0 0/14px 14px}
+.lane .got{font-size:clamp(25px,3.6vw,36px);line-height:1;white-space:nowrap}
+.result{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;margin-top:26px}
+.result p{flex:1 1 300px;max-width:44em}
+.go{background:#fff;color:#8f2a18;border:0;border-radius:10px;padding:10px 20px;font-weight:700}
+.go:disabled{opacity:.7;cursor:default}
+.result small{display:block;font-size:14px;margin-top:6px}
+@keyframes wait{to{opacity:.95}}
+
+/* the stamps */
+.stamp{display:inline-block;font:800 20px/1.15 "Impact","Haettenschweiler","PingFang SC","Microsoft YaHei",system-ui,sans-serif;letter-spacing:.03em;padding:.34em .62em;border:3px solid currentColor;outline:1.5px solid currentColor;outline-offset:2.5px;border-radius:5px;transform:rotate(-4deg);white-space:nowrap;-webkit-mask:var(--grain) 0 0/190px;mask:var(--grain) 0 0/190px;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 0 0 0 5.1'/%3E%3C/filter%3E%3Crect width='190' height='190' filter='url(%23n)'/%3E%3C/svg%3E")}
+html[lang^=zh] .stamp{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+.big .stamp{font-size:clamp(27px,4.4vw,40px);color:#fff}
+.needed{color:var(--red)}.sentence{color:var(--red)}.alone{color:var(--ink)}.harm{color:var(--ink)}.unproven{color:var(--soft)}.people{color:var(--blue)}
+.stamp.needed{background:var(--red);color:var(--bg);outline-color:var(--red);border-color:var(--bg)}
+.stamp.unproven{border-style:dashed;outline:0}
+@media(prefers-reduced-motion:no-preference){.stamp{animation:land .34s cubic-bezier(.2,.9,.3,1) backwards;animation-delay:calc(var(--i,0)*90ms + .25s)}}
+@keyframes land{0%{opacity:0;transform:rotate(-9deg) scale(2)}65%{opacity:1;transform:rotate(-4deg) scale(.93)}}
+
+/* the list */
+section+section{margin-top:clamp(40px,5vw,68px)}
+article{border-top:2px solid var(--rule);padding-block:22px 26px}
+h2+article{margin-top:18px}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:flex-start}
+.head>div:first-child{flex:1 1 340px}
+.in{color:var(--soft);font-weight:500}
+.why{font-size:14px;color:var(--soft);margin-top:10px;text-align:right;max-width:19em;margin-left:auto}
+.facts{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px 30px;margin-top:20px}
+.facts h4{font-size:15px;font-weight:650;margin:0 0 6px}
+.facts .big-no{font-size:40px;line-height:1.05}
+.facts small,.note{font-size:14px;color:var(--soft);line-height:1.5;display:block}
+.bar{display:grid;grid-template-columns:4.4em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px;margin-top:5px}
+.bar b{display:block;height:11px;border:1.5px solid var(--red);border-radius:2px;background:linear-gradient(var(--red),var(--red)) 0 0/var(--w) 100% no-repeat}
+.bar.f b{border-color:var(--ink);background:linear-gradient(var(--ink),var(--ink)) 0 0/var(--w) 100% no-repeat}
+.lines{display:grid;gap:8px;margin-top:20px;max-width:56em}
+.lines b{font-weight:700}
+.do{background:var(--wash);border-radius:10px;padding:12px 16px;margin-top:22px;max-width:56em;font-size:17px}
+.lines:empty{display:none}.lines.how{font-size:14.5px;color:var(--soft);gap:5px;margin-top:16px}
+.sub+article{margin-top:18px}
+.sub{max-width:46em;margin-top:8px;color:var(--soft)}
+.rows article{padding-block:16px 18px}
+.ask{display:inline-block;background:var(--wash);border-radius:6px;padding:3px 10px;font-size:14px;margin-top:8px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 34px;margin-top:22px}
+.rules p{margin-top:13px;font-size:15px}
+.stamp.still{animation:none;font-size:17px}
+footer{color:var(--soft);font-size:14px;margin-top:clamp(36px,5vw,60px);max-width:60em}
+.error{background:#fff;color:#8f2a18;border-radius:10px;padding:14px 18px;margin-top:18px;max-width:46em}
+@media(max-width:760px){.facts,.rules{grid-template-columns:1fr}.why{text-align:left;margin-left:0}.lane{min-height:76px}.cells i{height:15px}}
+</style>
+</head>
+<body>
+<header class="band track">
+  <p class="top" id="top"></p>
+  <h1 id="finding">AI demand report</h1>
+  <p class="lead" id="lead"></p>
+  <div class="race" id="race" hidden></div>
+</header>
+<main class="band" id="main"></main>
+
+<script type="application/json" id="data">
+{
+ "lang": "en",
+ "project": "Example",
+ "date": "2026-12-16",
+ "features": [
+  { "id": "example", "name": "Example feature", "what": "What a caller gets from it.", "for": "ai", "next": "The cheapest test that would settle it." }
+ ]
+}
+</script>
+<script>
+/* stamps:start */
+// Two lanes ran the same tasks. Count where they differ, and how often luck alone would make a gap this big
+// (a two-sided exact sign test; tasks marked "-" could not be judged and are left out).
+function luck(a, b) {
+  let up = 0, down = 0, tail = 0, c = 1
+  for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i] !== "-" && b[i] !== "-" && a[i] !== b[i]) a[i] === "1" ? up++ : down++
+  const n = up + down
+  for (let j = 0; j <= n; j++) {
+    if (j) c = (c * (n - j + 1)) / j
+    if (j >= Math.max(up, down)) tail += c
+  }
+  return { up, down, p: n ? Math.min(1, (2 * tail) / 2 ** n) : 1 }
+}
+// One model's race, stamped. The feature has two rivals: the AI alone, and the AI with one good sentence.
+function judge(run) {
+  const rate = (s) => { const seen = [...s].filter((x) => x !== "-"); return seen.length ? seen.filter((x) => x === "1").length / seen.length : 0 }
+  if (!run || !run.alone || !run.feature) return { stamp: "unproven", why: "not raced" }
+  const against = (rival) => {
+    const d = luck(run.feature, run[rival])
+    const cost = run.tokens || {}
+    const cheaper = cost.feature > 0 && cost[rival] > 0 && cost.feature <= 0.7 * cost[rival]
+    return { more: d.p <= 0.05 && d.up > d.down, less: d.p <= 0.05 && d.down > d.up, cheaper, level: rate(run[rival]) >= rate(run.feature) - 0.05 }
+  }
+  const beats = (d) => d.more || (d.cheaper && !d.less)
+  const a = against("alone")
+  if (a.less) return { stamp: "harm", why: "fewer right" }
+  if (!beats(a)) {
+    if (rate(run.alone) < 0.6) return { stamp: "unproven", why: "both struggle" }
+    return a.level ? { stamp: "alone", why: "" } : { stamp: "unproven", why: "too close" }
+  }
+  if (!run.sentence) return { stamp: "unproven", why: "one rival missing" }
+  const s = against("sentence")
+  if (beats(s)) return { stamp: "needed", why: a.more ? "more right" : "cheaper" }
+  return s.level ? { stamp: "sentence", why: "" } : { stamp: "unproven", why: "too close" }
+}
+// A feature raced on several models gets the stamp of the model that needs it most.
+function stampOf(feature) {
+  if (feature.for === "people") return { stamp: "people", why: "" }
+  const runs = feature.race && feature.race.runs && feature.race.runs.length ? feature.race.runs : [null]
+  const order = ["needed", "sentence", "unproven", "harm", "alone"]
+  return runs.map(judge).sort((x, y) => order.indexOf(x.stamp) - order.indexOf(y.stamp))[0]
+}
+/* stamps:end */
+</script>
+<script>
+{
+const T = {
+  en: {
+    stamp: { needed: "NEEDED", sentence: "ONE SENTENCE WILL DO", alone: "THE AI DOES IT", harm: "GETS IN THE WAY", unproven: "NOT PROVEN", people: "FOR PEOPLE" },
+    why: { "not raced": "Not raced yet.", "both struggle": "Neither side does well yet.", "too close": "Too close to call. It needs more tasks.", "one rival missing": "It beat the AI alone. One good sentence hasn't been tried yet.", "fewer right": "The AI got fewer right with it.", "more right": "More right than both rivals.", cheaper: "As good as both rivals, for at least 30% less." },
+    rule: { needed: "It beats the AI on its own and the AI with one good sentence: more right, or as good for at least 30% fewer tokens.", sentence: "It beats the AI alone, but one good sentence does as well. Ship the sentence.", alone: "The AI does as well without it, for about the same cost.", harm: "The AI does worse with it.", unproven: "Not raced, or the race didn't settle it. An opinion doesn't count.", people: "Made for people. This test doesn't apply." },
+    finding: (n, m) => (n ? `AI needs ${n} of these ${m} features` : `No proof yet that AI needs any of these ${m} features`), none: "Everything here is made for people",
+    tally: (r, u, p) => [r && `${r} raced`, u && `${u} not raced yet`, p && `${p} made for people`].filter(Boolean).join(", ") + ".",
+    lane: { alone: "The AI on its own", sentence: "With one good sentence", feature: "With the feature" }, bar: ["Alone", "With it"], again: "Race it here, now", running: "Racing…", back: "Show the recorded race",
+    luck: (up, down, p) => `Against the AI alone, the feature got ${up} more right and ${down} more wrong. Luck alone would make a gap this big about ${p} of the time.`, level: "Against the AI alone, the feature made no difference on any task.",
+    live: (n) => `Just now, in front of you: ${n} tasks, each put to a fresh AI in both lanes. Too few for a stamp. This one is for seeing it happen.`, halted: "The race stopped early: the AI didn't answer. Try again in a minute.", yours: "Runs on your own Claude and uses a little of your plan.",
+    raced: "Raced", unproven: "Not raced yet", unprovenSub: "Nobody knows, whatever anyone says. Each has the cheapest test that would settle it.", people: "Made for people", rules: "How the stamps are worked out", rulesSub: "Code works them out from the right and wrong answers. Neither the AI nor the author can pick one.",
+    q1: "Can the AI do it alone?", q2: "Does the AI pick it up by itself?", q3: "What does it save?", not: "Not measured", offered: "times used, when it lay there and nobody mentioned it", tokens: "tokens a task", more: "more", less: "fewer", same: "About the same", seconds: "seconds",
+    task: "The race", sentence: "The sentence", key: "Who set the answers", found: "Found on the way", next: "Next", limits: "What this doesn't show", cheapest: "Cheapest test", needs: "Needs your yes", old: "Raced over 90 days ago. Newer models may do better: race it again.", changed: "Changed",
+    foot: "Made with the ai-demand skill. A race puts every task to a fresh AI in every lane: same model, same words, one thing different.", error: "The data in this page can't be read"
+  },
+  zh: {
+    stamp: { needed: "真需求", sentence: "一句话就够", alone: "AI 自己会", harm: "帮倒忙", unproven: "还没证明", people: "给人的" },
+    why: { "not raced": "还没比过。", "both struggle": "两边都还做不好。", "too close": "太接近，分不出来，要加题。", "one rival missing": "赢了单独的 AI，还没和“一句话”比。", "fewer right": "用了它，AI 反而错得更多。", "more right": "比两个对手都对得多。", cheaper: "和两个对手一样对，至少省 30%。" },
+    rule: { needed: "同时赢过单独的 AI 和“加一句话”的 AI：对得更多，或者一样对但至少省 30% 的 token。", sentence: "赢过单独的 AI，但加一句话也一样好。那就只给那句话。", alone: "没有它，AI 做得一样好，花费也差不多。", harm: "用了它，AI 反而更差。", unproven: "没比过，或者比了分不出来。谁的意见都不算数。", people: "给人用的，不适合这样比。" },
+    finding: (n, m) => (n ? `${m} 个给 AI 的功能，|AI 真需要的|有 ${n} 个` : `${m} 个给 AI 的功能，|还没有一个|证明 AI 真的需要`), none: "这里的东西都是给人的",
+    tally: (r, u, p) => [r && `比过 ${r} 个`, u && `还没比 ${u} 个`, p && `另有 ${p} 个是给人的，不用比`].filter(Boolean).join("，") + "。",
+    lane: { alone: "AI 自己", sentence: "只加一句话", feature: "用上这个功能" }, bar: ["AI 自己", "用上它"], again: "现场再比一次", running: "正在比……", back: "看原来那场",
+    luck: (up, down, p) => `和单独的 AI 比，用上它多对 ${up} 题，多错 ${down} 题。纯靠运气出现这么大差距的机会约 ${p}。`, level: "和单独的 AI 比，用不用它，每一题的结果都一样。",
+    live: (n) => `刚刚当着你的面比的：${n} 道题，每道题、每条跑道都是全新的 AI。题太少，不盖章，只是让你亲眼看一次。`, halted: "比到一半停了：AI 没有回答。过一分钟再试。", yours: "用的是你自己的 Claude，会花一点点额度。",
+    raced: "比过的", unproven: "还没比的", unprovenSub: "谁说都不算数，比过才知道。每一个都写了最便宜的测法。", people: "给人的", rules: "章是怎么盖的", rulesSub: "由代码按对错题数算出来，AI 和作者都不能自己挑。",
+    q1: "AI 自己行不行？", q2: "AI 会不会主动来用？", q3: "省不省？", not: "没测", offered: "次主动用了它（就摆在旁边，没人提醒）", tokens: "token 一题", more: "多花", less: "省下", same: "差不多", seconds: "秒",
+    task: "怎么比的", sentence: "那一句话", key: "答案谁定的", found: "顺带发现", next: "接下来", limits: "说明不了什么", cheapest: "最便宜的测法", needs: "要你点头", old: "这场比赛超过 90 天了，新模型可能更强，该重比了。", changed: "有变化",
+    foot: "用 ai-demand skill 做的。比赛时，每道题在每条跑道上都交给一个全新的 AI：同一个模型，同样的问法，只差一个条件。", error: "这一页的数据读不出来"
+  }
+}
+const $ = (id) => document.getElementById(id)
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c])
+const LANES = ["alone", "sentence", "feature"]
+const count = (s) => ({ right: [...s].filter((c) => c === "1").length, of: [...s].filter((c) => c !== "-").length })
+const percent = (p) => (p >= 0.1 ? `${Math.round(p * 100)}%` : p >= 0.001 ? `${+(p * 100).toFixed(1)}%` : "0.1%")
+const number = (n) => Number(n).toLocaleString("en-US")
+
+const start = () => {
+  const data = JSON.parse($("data").textContent)
+  const t = T[String(data.lang).startsWith("zh") ? "zh" : "en"]
+  document.documentElement.lang = data.lang || "en"
+  let placed = 0
+  const stamp = (kind, extra = "") => `<span class="stamp ${kind} ${extra}" style="--i:${extra ? 0 : placed++}">${t.stamp[kind]}</span>`
+  const all = data.features.map((f) => ({ ...f, result: stampOf(f) }))
+  const people = all.filter((f) => f.result.stamp === "people")
+  const forAi = all.filter((f) => f.result.stamp !== "people")
+  const raced = forAi.filter((f) => f.race && f.race.runs && f.race.runs.length)
+  const open = forAi.filter((f) => !raced.includes(f))
+  const needed = forAi.filter((f) => f.result.stamp === "needed").length
+
+  $("top").textContent = ["AI Demand", data.project, data.date].filter(Boolean).join(" · ")
+  $("finding").innerHTML = esc(forAi.length ? t.finding(needed, forAi.length) : t.none).split("|").map((part) => `<span>${part}</span>`).join("")
+  $("lead").textContent = [t.tally(raced.length, open.length, people.length), data.lead].filter(Boolean).join(" ")
+
+  // The track: the race whose lanes differ most, or the one the data names.
+  const spread = (f) => Math.max(...f.race.runs.map((r) => luck(r.feature, r.alone).up))
+  const star = raced.find((f) => f.id === data.show) || [...raced].sort((a, b) => spread(b) - spread(a))[0]
+  if (star) {
+    const box = $("race")
+    const names = { ...t.lane, ...(star.race.lanes || {}) }
+    let run = star.race.runs[0]
+    let live = null // { lanes, state } while the race runs again in front of the reader
+    let sample = null
+    const draw = () => {
+      const now = live ? live.lanes : run
+      const lanes = LANES.filter((l) => now[l])
+      const score = (i) => lanes.reduce((s, l, k) => s + (now[l][i] === "1" ? 100 + 2 ** k : 0), 0)
+      const order = [...now[lanes[0]]].map((_, i) => i)
+      if (!live) order.sort((a, b) => score(b) - score(a))
+      const d = live ? null : luck(run.feature, run.alone)
+      const said = live ? { running: "", done: t.live(order.length), halted: t.halted }[live.state] : d.up + d.down ? t.luck(d.up, d.down, percent(d.p)) : t.level
+      const busy = live && live.state === "running"
+      box.innerHTML = `<h3>${esc(star.name)}</h3><p class="what">${esc(star.what)}</p>
+        <div class="models">${star.race.runs.map((r, i) => `<button data-run="${i}" aria-pressed="${!live && r === run}">${esc(r.model)}</button>`).join("")}</div>
+        <div class="lanes">${lanes.map((l, k) => { const c = count(now[l].replace(/\?/g, "-")); return `<div class="lane"><span class="no num" aria-hidden="true">${k + 1}</span><div><div class="name">${esc(names[l])}</div><div class="cells" role="img" aria-label="${esc(names[l])}: ${c.right} / ${c.of}">${order.map((i) => `<i class="${now[l][i] === "1" ? "y" : busy && now[l][i] === "?" ? "w" : ""}"></i>`).join("")}</div></div><span class="finish" aria-hidden="true"></span><span class="got num">${c.right}/${live ? now[l].length : c.of}</span></div>` }).join("")}</div>
+        <div class="result">${live ? "" : `<span class="big">${stamp(judge(run).stamp, "seen")}</span>`}<p>${said}</p>${sample && star.live ? `<div><button class="go" id="go" ${busy ? "disabled" : ""}>${busy ? t.running : live ? t.back : t.again}</button>${live ? "" : `<small>${t.yours}</small>`}</div>` : ""}</div>`
+      for (const b of box.querySelectorAll("[data-run]")) b.onclick = () => { if (!busy) { live = null; run = star.race.runs[+b.dataset.run]; draw() } }
+      if ($("go")) $("go").onclick = () => { if (live) { live = null; draw() } else race() }
+    }
+    // A few of the same tasks again, on click: each one goes to a fresh AI, the reader's own Claude, in every lane.
+    const race = async () => {
+      const keys = Object.keys(star.live.prompts)
+      const mine = (live = { lanes: Object.fromEntries(keys.map((l) => [l, "?".repeat(star.live.key.length)])), state: "running" })
+      draw()
+      const jobs = star.live.key.flatMap((_, i) => keys.map((l) => [l, i]))
+      const put = (l, i, c) => { mine.lanes[l] = mine.lanes[l].slice(0, i) + c + mine.lanes[l].slice(i + 1); draw() }
+      const work = async () => {
+        while (jobs.length && mine.state === "running") {
+          const [l, i] = jobs.shift()
+          try {
+            const reply = await sample.json(star.live.prompts[l][i], { modelTier: "quick", cache: false })
+            put(l, i, String(reply && reply[star.live.answer]) === String(star.live.key[i]) ? "1" : "0")
+          } catch (error) {
+            const code = String(error && error.code)
+            if (code === "invalid_json") put(l, i, "0")
+            else {
+              mine.state = "halted"
+              if (/^(not_|sampling_|capability_)/.test(code)) sample = live = null
+            }
+          }
+        }
+      }
+      await Promise.all([work(), work()])
+      if (mine.state === "running") mine.state = "done"
+      draw()
+    }
+    box.hidden = false
+    draw()
+    if (star.live && window.claude && window.claude.use) window.claude.use("sample").then((s) => { sample = s; if (s) draw() }, () => {})
+  }
+
+  const bar = (label, s, kind) => { const c = count(s); return `<div class="bar ${kind}"><span>${esc(label)}</span><b style="--w:${c.of ? (100 * c.right) / c.of : 0}%"></b><span class="num">${c.right}/${c.of}</span></div>` }
+  const line = (label, text) => (text ? `<p><b>${label}</b>　${esc(text)}</p>` : "")
+  const facts = (f) => {
+    const runs = f.race.runs
+    const offered = runs.map((r) => r.offered).filter(Boolean).reduce((s, o) => ({ times: s.times + o.times, used: s.used + o.used }), { times: 0, used: 0 })
+    const priced = runs.find((r) => r.tokens && r.tokens.alone && r.tokens.feature)
+    const change = priced ? priced.tokens.feature / priced.tokens.alone - 1 : 0
+    return `<div class="facts">
+      <div><h4>${t.q1}</h4>${runs.map((r) => `<small>${esc(r.model)}</small>${bar(t.bar[0], r.alone, "")}${bar(t.bar[1], r.feature, "f")}`).join("")}</div>
+      <div><h4>${t.q2}</h4>${offered.times ? `<div class="big-no num">${offered.used}/${offered.times}</div><small>${t.offered}</small>` : `<small>${t.not}</small>`}</div>
+      <div><h4>${t.q3}</h4>${priced ? `<div class="big-no num">${Math.abs(change) < 0.1 ? t.same : `${change > 0 ? t.more : t.less} ${Math.round(Math.abs(change) * 100)}%`}</div><small>${esc(priced.model)}: ${number(priced.tokens.alone)} → ${number(priced.tokens.feature)} ${t.tokens}${priced.seconds ? `, ${priced.seconds.alone} → ${priced.seconds.feature} ${t.seconds}` : ""}</small>` : `<small>${t.not}</small>`}</div>
+    </div>`
+  }
+  const title = (f) => `<h3>${esc(f.name)}${f.in ? ` <span class="in">${esc(f.in)}</span>` : ""}</h3><p>${esc(f.what)}</p>`
+  const changed = (f) => { const past = (data.history || []).filter((h) => h.id === f.id); const a = past[past.length - 2]; return a && past[past.length - 1].stamp === f.result.stamp ? `<p class="note">${t.changed}: ${t.stamp[a.stamp]} (${esc(a.date)}) → ${t.stamp[f.result.stamp]}</p>` : "" }
+  const age = (f) => ((new Date(data.date) - new Date(f.race.date)) / 864e5 > 90 ? `<p class="note">${t.old}</p>` : "")
+  const side = (f) => `<div>${stamp(f.result.stamp)}${t.why[f.result.why] ? `<p class="why">${t.why[f.result.why]}</p>` : ""}</div>`
+
+  $("main").innerHTML =
+    (raced.length ? `<section><h2>${t.raced}</h2>${raced.map((f) => `<article><div class="head"><div>${title(f)}${changed(f)}${age(f)}</div>${side(f)}</div>${facts(f)}${f.do || f.next ? `<p class="do"><b>${t.next}</b>　${esc(f.do || f.next)}</p>` : ""}<div class="lines">${line(t.found, f.found)}${line(t.sentence, f.race.sentence)}</div><div class="lines how">${line(t.task, f.race.task)}${line(t.key, f.race.key)}${line(t.limits, f.race.limits)}</div></article>`).join("")}</section>` : "") +
+    (open.length ? `<section class="rows"><h2>${t.unproven}</h2><p class="sub">${t.unprovenSub}</p>${open.map((f) => `<article><div class="head"><div>${title(f)}${f.next ? `<p><b>${t.cheapest}</b>　${esc(f.next)}</p>` : ""}${f.needs ? `<span class="ask">${t.needs}: ${esc(f.needs)}</span>` : ""}</div>${stamp(f.result.stamp)}</div></article>`).join("")}</section>` : "") +
+    (people.length ? `<section class="rows"><h2>${t.people}</h2>${people.map((f) => `<article><div class="head"><div>${title(f)}</div>${stamp("people")}</div></article>`).join("")}</section>` : "") +
+    `<section><h2>${t.rules}</h2><p class="sub">${t.rulesSub}</p><div class="rules">${Object.keys(t.rule).map((k) => `<div>${stamp(k, "still")}<p>${t.rule[k]}</p></div>`).join("")}</div></section><footer>${t.foot}</footer>`
+}
+try {
+  start()
+} catch (error) {
+  const box = document.createElement("p")
+  box.className = "error"
+  box.textContent = `${T.en.error} / ${T.zh.error}: ${error.message}`
+  document.querySelector("header").append(box)
+}
+}
+</script>
+</body>
+</html>

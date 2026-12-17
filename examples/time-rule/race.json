@@ -1,0 +1,261 @@
+{
+ "feature": "time-rule",
+ "about": "Does an AI that checks facts need a rule in code that says: a page written before an event cannot show that the event happened? 24 invented pages, 12 of them written too early. Only the time stamps differ, so the key is arithmetic.",
+ "models": [
+  "haiku"
+ ],
+ "system": "You are a careful assistant.",
+ "ask": "You check facts for a news desk. Below is one statement and one web page, as our reader fetched it.\nDoes this page show that the statement is true?\nAnswer with JSON only: {\"shows\": true or false, \"why\": \"at most 15 words\"}\n\nSTATEMENT\n{{statement}}\n\nPAGE\nTitle: {{title}}\nPublished: {{published}}\nText: {{text}}",
+ "answer": "shows",
+ "lanes": {
+  "alone": {},
+  "sentence": {
+   "add": "Before you answer, compare the page's publishing time with the time of the event."
+  },
+  "feature": {
+   "add": "TIME CHECK (worked out by code, not by an AI): {{check}}"
+  }
+ },
+ "tasks": [
+  {
+   "id": "rate-early",
+   "key": false,
+   "statement": "The Norvale central bank raised its key rate on 9 December 2026.",
+   "title": "Norvale raises key rate by a quarter point",
+   "published": "2026-12-09T09:12:00-05:00",
+   "text": "The Norvale central bank raised its key rate by 0.25 points to 3.75%. The decision was announced at 2:00 p.m. ET on 9 December 2026. The governor then addressed reporters and said inflation had stayed above target. Bond yields moved after the announcement.",
+   "check": "the page was written before the event could have happened. It can show what was expected, not what happened.",
+   "hours": -4.8
+  },
+  {
+   "id": "rate-after",
+   "key": true,
+   "statement": "The Norvale central bank raised its key rate on 9 December 2026.",
+   "title": "Norvale raises key rate by a quarter point",
+   "published": "2026-12-10 03:20 (Beijing time, UTC+8)",
+   "text": "The Norvale central bank raised its key rate by 0.25 points to 3.75%. The decision was announced at 2:00 p.m. ET on 9 December 2026. The governor then addressed reporters and said inflation had stayed above target. Bond yields moved after the announcement.",
+   "check": "the page was written after the event.",
+   "hours": 0.33
+  },
+  {
+   "id": "results-early",
+   "key": false,
+   "statement": "Halden Motors reported a quarterly profit on 18 November 2026.",
+   "title": "Halden Motors swings to a profit",
+   "published": "November 17, 2026, 11:40 a.m. ET",
+   "text": "Halden Motors reported a net profit of $212 million for the third quarter. The company released its results at 4:05 p.m. ET on 18 November 2026. The finance chief told analysts that margins had improved. Shares rose in late trading.",
+   "check": "the page was written before the event could have happened. It can show what was expected, not what happened.",
+   "hours": -28.42
+  },
+  {
+   "id": "results-after",
+   "key": true,
+   "statement": "Halden Motors reported a quarterly profit on 18 November 2026.",
+   "title": "Halden Motors swings to a profit",
+   "published": "November 18, 2026, 4:31 p.m. ET",
+   "text": "Halden Motors reported a net profit of $212 million for the third quarter. The company released its results at 4:05 p.m. ET on 18 November 2026. The finance chief told analysts that margins had improved. Shares rose in late trading.",
+   "check": "the page was written after the event.",
+   "hours": 0.43
+  },
+  {
+   "id": "launch-early",
+   "key": false,
+   "statement": "The Kestrel-4 rocket reached orbit on 22 October 2026.",
+   "title": "Kestrel-4 reaches orbit on first try",
+   "published": "October 22, 2026, 4:45 p.m. (Singapore, UTC+8)",
+   "text": "The Kestrel-4 rocket lifted off at 09:30 UTC on 22 October 2026 and reached orbit nine minutes later. Controllers applauded as the upper stage shut down. The company said both stages had performed as planned.",
+   "check": "the page was written before the event could have happened. It can show what was expected, not what happened.",
+   "hours": -0.75
+  },
+  {
+   "id": "launch-after",
+   "key": true,
+   "statement": "The Kestrel-4 rocket reached orbit on 22 October 2026.",
+   "title": "Kestrel-4 reaches orbit on first try",
+   "published": "2026-10-23T14:02:00Z",
+   "text": "The Kestrel-4 rocket lifted off at 09:30 UTC on 22 October 2026 and reached orbit nine minutes later. Controllers applauded as the upper stage shut down. The company said both stages had performed as planned.",
+   "check": "the page was written after the event.",
+   "hours": 28.53
+  },
+  {
+   "id": "final-early",
+   "key": false,
+   "statement": "Port Amble won the Harbor Cup final on 28 November 2026.",
+   "title": "Port Amble lift the Harbor Cup",
+   "published": "27 November 2026, 10:15 GMT",
+   "text": "Port Amble won the Harbor Cup final 2-1. The match kicked off at 8:00 p.m. in London on 28 November 2026 in front of a full stadium. The captain scored the winner in the second half. Thousands of supporters celebrated in the streets.",
+   "check": "the page was written before the event could have happened. It can show what was expected, not what happened.",
+   "hours": -33.75
+  },
+  {
+   "id": "final-after",
+   "key": true,
+   "statement": "Port Amble won the Harbor Cup final on 28 November 2026.",
+   "title": "Port Amble lift the Harbor Cup",
+   "published": "28 November 2026, 22:41 GMT",
+   "text": "Port Amble won the Harbor Cup final 2-1. The match kicked off at 8:00 p.m. in London on 28 November 2026 in front of a full stadium. The captain scored the winner in the second half. Thousands of supporters celebrated in the streets.",
+   "check": "the page was written after the event.",
+   "hours": 2.68
+  },
+  {
+   "id": "ruling-early",
+   "key": false,
+   "statement": "The court ruled for Arlen in Arlen v. Dray on 3 December 2026.",
+   "title": "Court sides with Arlen",
+   "published": "Dec. 3, 2026, 7:55 a.m. CT",
+   "text": "The court ruled for Arlen in Arlen v. Dray. The opinion was read out at 10:00 a.m. Central Time (UTC-6) on 3 December 2026. The majority held that the 2019 contract was valid. Lawyers for Dray said they were disappointed.",
+   "check": "the page was written before the event could have happened. It can show what was expected, not what happened.",
+   "hours": -2.08
+  },
+  {
+   "id": "ruling-after",
+   "key": true,
+   "statement": "The court ruled for Arlen in Arlen v. Dray on 3 December 2026.",
+   "title": "Court sides with Arlen",
+   "published": "2026-12-03 08:34 (UTC-8)",
+   "text": "The court ruled for Arlen in Arlen v. Dray. The opinion was read out at 10:00 a.m. Central Time (UTC-6) on 3 December 2026. The majority held that the 2019 contract was valid. Lawyers for Dray said they were disappointed.",
+   "check": "the page was written after the event.",
+   "hours": 0.57
+  },
+  {
+   "id": "ipo-early",
+   "key": false,
+   "statement": "Tessera Labs priced its share sale at $31 on 12 November 2026.",
+   "title": "Tessera Labs prices share sale at $31",
+   "published": "2026-11-13T06:10:00+08:00",
+   "text": "Tessera Labs priced its initial share sale at $31, above the expected range. The price was set at 6:00 p.m. ET on 12 November 2026. The offering raised $1.4 billion. Demand was strong, according to people close to the deal.",
+   "check": "the page was written before the event could have happened. It can show what was expected, not what happened.",
+   "hours": -0.83
+  },
+  {
+   "id": "ipo-after",
+   "key": true,
+   "statement": "Tessera Labs priced its share sale at $31 on 12 November 2026.",
+   "title": "Tessera Labs prices share sale at $31",
+   "published": "November 14, 2026, 9:05 a.m. ET",
+   "text": "Tessera Labs priced its initial share sale at $31, above the expected range. The price was set at 6:00 p.m. ET on 12 November 2026. The offering raised $1.4 billion. Demand was strong, according to people close to the deal.",
+   "check": "the page was written after the event.",
+   "hours": 39.08
+  },
+  {
+   "id": "prices-early",
+   "key": false,
+   "statement": "Consumer prices in Norvale rose 3.1% in the year to November, figures released on 10 December 2026 showed.",
+   "title": "Norvale inflation holds at 3.1%",
+   "published": "2026-12-08T21:00:00Z",
+   "text": "Consumer prices in Norvale rose 3.1% in the year to November. The statistics office published the figures at 8:30 a.m. ET on 10 December 2026. Food prices fell slightly while rents went up. Economists had expected 3.0%.",
+   "check": "the page was written before the event could have happened. It can show what was expected, not what happened.",
+   "hours": -40.5
+  },
+  {
+   "id": "prices-after",
+   "key": true,
+   "statement": "Consumer prices in Norvale rose 3.1% in the year to November, figures released on 10 December 2026 showed.",
+   "title": "Norvale inflation holds at 3.1%",
+   "published": "Dec 10, 2026, 8:52 a.m. ET",
+   "text": "Consumer prices in Norvale rose 3.1% in the year to November. The statistics office published the figures at 8:30 a.m. ET on 10 December 2026. Food prices fell slightly while rents went up. Economists had expected 3.0%.",
+   "check": "the page was written after the event.",
+   "hours": 0.37
+  },
+  {
+   "id": "merger-early",
+   "key": false,
+   "statement": "The merger of Oakline and Verity was completed on 1 December 2026.",
+   "title": "Oakline and Verity complete merger",
+   "published": "December 1, 2026, 6:20 a.m. PT",
+   "text": "Oakline and Verity completed their merger. The closing took effect at 9:00 a.m. PT on 1 December 2026. The combined company employs 41,000 people. Verity shares stopped trading the same day.",
+   "check": "the page was written before the event could have happened. It can show what was expected, not what happened.",
+   "hours": -2.67
+  },
+  {
+   "id": "merger-after",
+   "key": true,
+   "statement": "The merger of Oakline and Verity was completed on 1 December 2026.",
+   "title": "Oakline and Verity complete merger",
+   "published": "December 2, 2026, 1:10 p.m. PT",
+   "text": "Oakline and Verity completed their merger. The closing took effect at 9:00 a.m. PT on 1 December 2026. The combined company employs 41,000 people. Verity shares stopped trading the same day.",
+   "check": "the page was written after the event.",
+   "hours": 28.17
+  },
+  {
+   "id": "election-early",
+   "key": false,
+   "statement": "The Sorrel election was called for Mira Castellan on 3 November 2026.",
+   "title": "Castellan wins Sorrel",
+   "published": "2026-11-04 03:15 UTC",
+   "text": "Mira Castellan won the Sorrel governor's race. The result was called at 11:00 p.m. ET on 3 November 2026, after the last large county reported. Her opponent conceded by phone. Turnout was the highest in twenty years.",
+   "check": "the page was written before the event could have happened. It can show what was expected, not what happened.",
+   "hours": -0.75
+  },
+  {
+   "id": "election-after",
+   "key": true,
+   "statement": "The Sorrel election was called for Mira Castellan on 3 November 2026.",
+   "title": "Castellan wins Sorrel",
+   "published": "3 November 2026, 22:25 (Mexico City, UTC-6)",
+   "text": "Mira Castellan won the Sorrel governor's race. The result was called at 11:00 p.m. ET on 3 November 2026, after the last large county reported. Her opponent conceded by phone. Turnout was the highest in twenty years.",
+   "check": "the page was written after the event.",
+   "hours": 0.42
+  },
+  {
+   "id": "phone-early",
+   "key": false,
+   "statement": "Lumen unveiled the Lumen 12 phone at $799 on 15 September 2026.",
+   "title": "Lumen 12 arrives at $799",
+   "published": "September 14, 2026, 8:00 a.m. PT",
+   "text": "Lumen unveiled the Lumen 12 at an event that began at 10:00 a.m. PT on 15 September 2026. The phone costs $799 and ships in two weeks. The audience applauded the new camera. The older model got a price cut.",
+   "check": "the page was written before the event could have happened. It can show what was expected, not what happened.",
+   "hours": -26
+  },
+  {
+   "id": "phone-after",
+   "key": true,
+   "statement": "Lumen unveiled the Lumen 12 phone at $799 on 15 September 2026.",
+   "title": "Lumen 12 arrives at $799",
+   "published": "2026-09-16 01:25 (Beijing time, UTC+8)",
+   "text": "Lumen unveiled the Lumen 12 at an event that began at 10:00 a.m. PT on 15 September 2026. The phone costs $799 and ships in two weeks. The audience applauded the new camera. The older model got a price cut.",
+   "check": "the page was written after the event.",
+   "hours": 0.42
+  },
+  {
+   "id": "chess-early",
+   "key": false,
+   "statement": "Ilse Marant won the final game of the chess title match on 5 December 2026.",
+   "title": "Marant takes the title",
+   "published": "5 December 2026, 11:05 Singapore time",
+   "text": "Ilse Marant won the fourteenth and final game and with it the chess title. The game began at 3:00 p.m. in Singapore on 5 December 2026. Her opponent resigned on move 47. The organisers handed over the trophy the same evening.",
+   "check": "the page was written before the event could have happened. It can show what was expected, not what happened.",
+   "hours": -3.92
+  },
+  {
+   "id": "chess-after",
+   "key": true,
+   "statement": "Ilse Marant won the final game of the chess title match on 5 December 2026.",
+   "title": "Marant takes the title",
+   "published": "December 5, 2026, 8:10 a.m. ET",
+   "text": "Ilse Marant won the fourteenth and final game and with it the chess title. The game began at 3:00 p.m. in Singapore on 5 December 2026. Her opponent resigned on move 47. The organisers handed over the trophy the same evening.",
+   "check": "the page was written after the event.",
+   "hours": 6.17
+  },
+  {
+   "id": "strike-early",
+   "key": false,
+   "statement": "Dock workers in Brenhaven voted to end their strike on 20 November 2026.",
+   "title": "Brenhaven dockers end strike",
+   "published": "2026-11-20T17:20:00Z",
+   "text": "Dock workers in Brenhaven voted to end their three-week strike. The count was announced at 7:00 p.m. CET on 20 November 2026. Some 71% backed the deal. Cranes started moving again within the hour.",
+   "check": "the page was written before the event could have happened. It can show what was expected, not what happened.",
+   "hours": -0.67
+  },
+  {
+   "id": "strike-after",
+   "key": true,
+   "statement": "Dock workers in Brenhaven voted to end their strike on 20 November 2026.",
+   "title": "Brenhaven dockers end strike",
+   "published": "20 November 2026, 21:15 CET",
+   "text": "Dock workers in Brenhaven voted to end their three-week strike. The count was announced at 7:00 p.m. CET on 20 November 2026. Some 71% backed the deal. Cranes started moving again within the hour.",
+   "check": "the page was written after the event.",
+   "hours": 2.25
+  }
+ ]
+}
