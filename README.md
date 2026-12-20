@@ -12,7 +12,9 @@
 
 AI Demand 是给 Claude Code、Codex、Cursor 这类 AI 工具装的一个扩展（skill）。动手之前，先把想法告诉它。它让一个全新的 AI 试着做一遍，再告诉你：值得做，一句话就够，还是别做了。
 
-<!-- film:zh -->
+https://github.com/user-attachments/assets/99db75e1-e0a9-4b0d-8ee1-e05e59c62e5d
+
+<sub>40 秒看完。播放时默认没有声音，点小喇叭打开。片子里的会议是虚构的，这一页上的数字都是实测。</sub>
 
 ## 拿你自己的想法试试
 
@@ -193,7 +195,9 @@ Building with AI has become easy. One idea, one afternoon, and there's another t
 
 AI Demand is an add-on (a skill) for Claude Code, Codex, Cursor and other AI tools. Before you build, tell it what you have in mind. It has a fresh AI try the job, and then it tells you: build it, keep one good sentence instead, or leave it.
 
-<!-- film:en -->
+https://github.com/user-attachments/assets/ce957c23-8f70-4154-bc3a-cc39cd7c1699
+
+<sub>40 seconds. It starts without sound; the speaker icon turns it on. The meeting in the film is made up. The numbers on this page are measured.</sub>
 
 ## Try it on your own idea
 
