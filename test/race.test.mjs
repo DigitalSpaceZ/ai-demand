@@ -666,6 +666,7 @@ test("the pages switch language in place, and no link in them leads nowhere", ()
     assert.deepEqual(parts.map(([id, open]) => [id, open]), [["zh", false], ["en", true]], page)
     assert.match(parts[0][2], /^<a href="#user-content-en"><img [^>]+><\/a> <picture><img [^>]+><\/picture>$/, page)
     assert.equal(text.split("<details").length, text.split("</details>").length, `${page}: a part is not closed`)
+    assert.doesNotMatch(text, /github\.com\/[\w.-]+\/[\w.-]+#user-content-/, `${page}: link to the file, a home page closes the part again`)
     const [zh, en] = text.split('<details name="lang" open>')
     const han = (t) => (t.match(/[\u4e00-\u9fff]/g) ?? []).length
     assert.ok(han(zh) > 300 && han(en) < 10, `${page}: a language stands in the wrong part`)

@@ -180,7 +180,7 @@ node skills/ai-demand/scripts/race.mjs run examples/time-rule/race.json --models
 
 ## 也值得看看
 
-- [Human Learning Loop](https://github.com/DigitalSpaceZ/human-learning-loop#user-content-zh)：AI 越做越快，你还跟得上吗？它让你一边做项目，一边学会看懂、说准、判断 AI 做的东西。
+- [Human Learning Loop](https://github.com/DigitalSpaceZ/human-learning-loop/blob/main/README.md#user-content-zh)：AI 越做越快，你还跟得上吗？它让你一边做项目，一边学会看懂、说准、判断 AI 做的东西。
 - [Ponytail](https://github.com/DietrichGebert/ponytail) ![stars](https://img.shields.io/github/stars/DietrichGebert/ponytail?style=flat&label=stars)：动手写代码之前，先让 AI 找最省事的办法。能不写的代码，就不写。
 - [promptfoo](https://github.com/promptfoo/promptfoo) ![stars](https://img.shields.io/github/stars/promptfoo/promptfoo?style=flat&label=stars)：要长期、成批地比较提示词、模型和 agent，用它。
 
