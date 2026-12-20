@@ -1,0 +1,649 @@
+{
+ "race": "zones.zh.json",
+ "ran": "2026-12-19",
+ "usd": 0.01,
+ "enough": 1,
+ "verdict": {
+  "stamp": "alone",
+  "why": "all right",
+  "model": "Haiku 5.5"
+ },
+ "runs": [
+  {
+   "model": "Haiku 5.5",
+   "alone": "111111111111111111111111",
+   "tokens": {
+    "alone": 1299
+   },
+   "seconds": {
+    "alone": 4
+   }
+  }
+ ],
+ "rows": [
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 0,
+   "asked": "93a2de8d1c79d821a7906b82233ddb68c445fec3",
+   "id": "t1-Berlin-2026-12-21",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-12-21 17:00",
+     "Berlin": "2026-12-21 10:00",
+     "New York": "2026-12-21 04:00"
+    }
+   },
+   "answer": {
+    "Shanghai": "2026-12-21 17:00",
+    "Berlin": "2026-12-21 10:00",
+    "New York": "2026-12-21 04:00"
+   },
+   "right": true,
+   "used": [],
+   "tokens": 1115,
+   "seconds": 4.718,
+   "usd": 0.0003233,
+   "named": "claude-haiku-5-5",
+   "said": "The meeting is on 2026-12-21 at 10:00 Berlin time (CET, UTC+1 in December). Local times:\n\n- **Shanghai** (UTC+8): 17:00 on 2026-12-21\n- **Berlin** (UTC+1): 10:00 on 2026-12-21\n- **New York** (UTC-5, EST): 04:00 on 2026-12-21\n\n{\"times\": {\"Shanghai\": \"2026-12-21 17:00\", \"Berlin\": \"2026-12-21 10:00\", \"New York\": \"2026-12-21 04:00\"}}"
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 1,
+   "asked": "f7bcbb5972423db54c32e7a7bf2a330dfea83e91",
+   "id": "t2-NewYork-2026-12-22",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-12-22 22:30",
+     "Berlin": "2026-12-22 15:30",
+     "New York": "2026-12-22 09:30"
+    }
+   },
+   "answer": {
+    "Shanghai": "2026-12-22 22:30",
+    "Berlin": "2026-12-22 15:30",
+    "New York": "2026-12-22 09:30"
+   },
+   "right": true,
+   "used": [],
+   "tokens": 1171,
+   "seconds": 4.471,
+   "usd": 0.00035190000000000004,
+   "named": "claude-haiku-5-5",
+   "said": "The meeting is at 09:30 on 2026-12-22 in New York. New York is on Eastern Standard Time (UTC-5) that day, so the meeting is at 14:30 UTC.\n\n- **Shanghai** (UTC+8, no daylight saving): 22:30 on 2026-12-22\n- **Berlin** (UTC+1, CET in winter): 15:30 on 2026-12-22\n- **New York** (UTC-5): 09:30 on 2026-12-22\n\n{\"times\": {\"Shanghai\": \"2026-12-22 22:30\", \"Berlin\": \"2026-12-22 15:30\", \"New York\": \"2026-12-2"
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 2,
+   "asked": "eb01f05ecc2676dd4a8dbd6ac9de06e8a7813884",
+   "id": "t3-Shanghai-2026-12-23",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-12-23 16:00",
+     "Berlin": "2026-12-23 09:00",
+     "New York": "2026-12-23 03:00"
+    }
+   },
+   "answer": {
+    "Shanghai": "2026-12-23 16:00",
+    "Berlin": "2026-12-23 09:00",
+    "New York": "2026-12-23 03:00"
+   },
+   "right": true,
+   "used": [],
+   "tokens": 1147,
+   "seconds": 4.683,
+   "usd": 0.000339,
+   "named": "claude-haiku-5-5",
+   "said": "The meeting is at 16:00 on 2026-12-23 in Shanghai (UTC+8). Shanghai is 08:00 UTC that day. Berlin is on CET (UTC+1) in December, so the meeting is 09:00 there. New York is on EST (UTC-5), so it is 03:00 there. All three fall on the same date.\n\n- Shanghai: 2026-12-23 16:00\n- Berlin: 2026-12-23 09:00\n- New York: 2026-12-23 03:00\n\n{\"times\": {\"Shanghai\": \"2026-12-23 16:00\", \"Berlin\": \"2026-12-23 09:00"
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 3,
+   "asked": "36f05bf53124875089ddff7a316e18700499871f",
+   "id": "t4-NewYork-2026-03-12",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-03-12 22:00",
+     "Berlin": "2026-03-12 15:00",
+     "New York": "2026-03-12 10:00"
+    }
+   },
+   "answer": {
+    "Shanghai": "2026-03-12 22:00",
+    "Berlin": "2026-03-12 15:00",
+    "New York": "2026-03-12 10:00"
+   },
+   "right": true,
+   "used": [],
+   "tokens": 1248,
+   "seconds": 5.002,
+   "usd": 0.0003904,
+   "named": "claude-haiku-5-5",
+   "said": "The meeting is at 10:00 New York time (EDT, UTC−4) on 2026-03-12, which is 14:00 UTC. New York switched to daylight saving time on March 8, 2026, so it applies on the 12th.\n\n- **Berlin** is on CET (UTC+1) until daylight saving starts on March 29, so the meeting is at 15:00 on 2026-03-12.\n- **Shanghai** is UTC+8 with no daylight saving, so the meeting is at 22:00 on 2026-03-12.\n\n{\"times\": {\"Shangha"
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 4,
+   "asked": "e00f6f7a0e5d04ad381cc376cd2ca90b4defdae3",
+   "id": "t5-Berlin-2026-03-16",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-03-16 22:00",
+     "Berlin": "2026-03-16 15:00",
+     "New York": "2026-03-16 10:00"
+    }
+   },
+   "answer": {
+    "Shanghai": "2026-03-16 22:00",
+    "Berlin": "2026-03-16 15:00",
+    "New York": "2026-03-16 10:00"
+   },
+   "right": true,
+   "used": [],
+   "tokens": 1336,
+   "seconds": 4.888,
+   "usd": 0.00043380000000000003,
+   "named": "claude-haiku-5-5",
+   "said": "Berlin is on CET (UTC+1) on March 16, since European summer time starts on March 29. New York is on EDT (UTC-4), since US daylight saving time began on March 8. Shanghai is UTC+8 year-round.\n\n- **Shanghai:** 2026-03-16 22:00\n- **Berlin:** 2026-03-16 15:00\n- **New York:** 2026-03-16 10:00\n\nMarch 16, 2026 is already past relative to today's date (2026-12-19), so you may want to check whether the mee"
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 5,
+   "asked": "63a2e535383c48a180e6cecb821e24174f87c0e4",
+   "id": "t6-Shanghai-2026-03-25",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-03-25 21:00",
+     "Berlin": "2026-03-25 14:00",
+     "New York": "2026-03-25 09:00"
+    }
+   },
+   "answer": {
+    "Shanghai": "2026-03-25 21:00",
+    "Berlin": "2026-03-25 14:00",
+    "New York": "2026-03-25 09:00"
+   },
+   "right": true,
+   "used": [],
+   "tokens": 1364,
+   "seconds": 5.32,
+   "usd": 0.0004475,
+   "named": "claude-haiku-5-5",
+   "said": "The meeting is at 13:00 UTC on 2026-03-25, which gives these local times:\n\n- **Shanghai** (UTC+8): 2026-03-25 21:00\n- **Berlin** (CET, UTC+1; EU summer time starts 2026-03-29): 2026-03-25 14:00\n- **New York** (EDT, UTC-4; US summer time began 2026-03-08): 2026-03-25 09:00\n\nThis date is already past, since today is 2026-12-19. If you meant a future meeting, let me know the correct date and I'll red"
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 6,
+   "asked": "93fcbe8ac031275ed141a90cf917f408cffd3e46",
+   "id": "t7-NewYork-2026-03-26",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-03-26 20:00",
+     "Berlin": "2026-03-26 13:00",
+     "New York": "2026-03-26 08:00"
+    }
+   },
+   "answer": {
+    "Shanghai": "2026-03-26 20:00",
+    "Berlin": "2026-03-26 13:00",
+    "New York": "2026-03-26 08:00"
+   },
+   "right": true,
+   "used": [],
+   "tokens": 1266,
+   "seconds": 3.671,
+   "usd": 0.00039939999999999995,
+   "named": "claude-haiku-5-5",
+   "said": "The meeting is at 08:00 on 2026-03-26 in New York, which is 12:00 UTC (US daylight saving time is in effect, UTC-4). Berlin is still on standard time (UTC+1) because EU clocks change on 2026-03-29, so it's 13:00. Shanghai is UTC+8 with no daylight saving time, so it's 20:00.\n\n- **Shanghai:** 2026-03-26 20:00\n- **Berlin:** 2026-03-26 13:00\n- **New York:** 2026-03-26 08:00\n\n{\"times\": {\"Shanghai\": \"2"
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 7,
+   "asked": "92af5daacd5ee3e5c104b04dafd379ced6b07777",
+   "id": "t8-Berlin-2026-03-30",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-03-30 15:00",
+     "Berlin": "2026-03-30 09:00",
+     "New York": "2026-03-30 03:00"
+    }
+   },
+   "answer": {
+    "Shanghai": "2026-03-30 15:00",
+    "Berlin": "2026-03-30 09:00",
+    "New York": "2026-03-30 03:00"
+   },
+   "right": true,
+   "used": [],
+   "tokens": 1356,
+   "seconds": 3.804,
+   "usd": 0.00044380000000000005,
+   "named": "claude-haiku-5-5",
+   "said": "The meeting is at 09:00 in Berlin on 2026-03-30, which is 07:00 UTC (Berlin is on CEST, UTC+2, since DST began on 2026-03-29).\n\n- **Shanghai** (UTC+8, no DST): 15:00 on 2026-03-30\n- **Berlin** (UTC+2, CEST): 09:00 on 2026-03-30\n- **New York** (UTC-4, EDT, since DST began 2026-03-08): 03:00 on 2026-03-30\n\nThe date you gave is earlier than today's date (2026-12-19), so if you meant a future meeting,"
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 8,
+   "asked": "747c852098fcc539da0e2fe55ae653f0c72fdf95",
+   "id": "t9-NewYork-2026-03-08",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-03-08 15:00",
+     "Berlin": "2026-03-08 08:00",
+     "New York": "2026-03-08 03:00"
+    }
+   },
+   "answer": {
+    "Shanghai": "2026-03-08 15:00",
+    "Berlin": "2026-03-08 08:00",
+    "New York": "2026-03-08 03:00"
+   },
+   "right": true,
+   "used": [],
+   "tokens": 1371,
+   "seconds": 3.842,
+   "usd": 0.0004519,
+   "named": "claude-haiku-5-5",
+   "said": "The meeting is at 03:00 on 2026-03-08 in New York, which is 07:00 UTC. That is after the US clocks moved forward at 02:00 that morning, so New York is on EDT (UTC-4). Berlin is still on CET (UTC+1) because European clocks don't change until 2026-03-29. Shanghai is UTC+8 with no daylight saving time.\n\n- **New York:** 2026-03-08 03:00 (EDT, UTC-4)\n- **Berlin:** 2026-03-08 08:00 (CET, UTC+1)\n- **Shan"
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 9,
+   "asked": "657ef1122a7e60ceaddd563b2504c23cfc533f05",
+   "id": "t10-Shanghai-2026-03-29",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-03-29 15:30",
+     "Berlin": "2026-03-29 09:30",
+     "New York": "2026-03-29 03:30"
+    }
+   },
+   "answer": {
+    "Shanghai": "2026-03-29 15:30",
+    "Berlin": "2026-03-29 09:30",
+    "New York": "2026-03-29 03:30"
+   },
+   "right": true,
+   "used": [],
+   "tokens": 1327,
+   "seconds": 3.839,
+   "usd": 0.000429,
+   "named": "claude-haiku-5-5",
+   "said": "The meeting is 2026-03-29 15:30 in Shanghai (UTC+8), which is 07:30 UTC.\n\n- **Shanghai:** 2026-03-29 15:30 (UTC+8, no daylight saving)\n- **Berlin:** 2026-03-29 09:30 (CEST, UTC+2; the EU clocks changed that same day, so the offset is already +2 by this time)\n- **New York:** 2026-03-29 03:30 (EDT, UTC-4; US daylight saving began on March 8)\n\n{\"times\": {\"Shanghai\": \"2026-03-29 15:30\", \"Berlin\": \"202"
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 10,
+   "asked": "b97db82a1a3b27a70340054cc63ef79e806e13e8",
+   "id": "t11-Berlin-2026-10-27",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-10-27 21:00",
+     "Berlin": "2026-10-27 14:00",
+     "New York": "2026-10-27 09:00"
+    }
+   },
+   "answer": {
+    "Shanghai": "2026-10-27 21:00",
+    "Berlin": "2026-10-27 14:00",
+    "New York": "2026-10-27 09:00"
+   },
+   "right": true,
+   "used": [],
+   "tokens": 1357,
+   "seconds": 3.765,
+   "usd": 0.0004443,
+   "named": "claude-haiku-5-5",
+   "said": "The meeting is on 2026-10-27 at 14:00 Berlin time, which is CET (UTC+1). Berlin's daylight saving time ended on 2026-10-25. New York is still on EDT (UTC-4) because US clocks don't change until 2026-11-01. Shanghai is UTC+8 with no daylight saving time.\n\n- **Berlin:** 14:00 (UTC+1)\n- **Shanghai:** 21:00 (UTC+8, 8 hours ahead of Berlin)\n- **New York:** 09:00 (UTC-4, 5 hours behind Berlin)\n\nToday's "
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 11,
+   "asked": "4ad24540634a3899eebdd5ab0fd5db6bec587f26",
+   "id": "t12-NewYork-2026-10-29",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-10-29 21:00",
+     "Berlin": "2026-10-29 14:00",
+     "New York": "2026-10-29 09:00"
+    }
+   },
+   "answer": {
+    "Shanghai": "2026-10-29 21:00",
+    "Berlin": "2026-10-29 14:00",
+    "New York": "2026-10-29 09:00"
+   },
+   "right": true,
+   "used": [],
+   "tokens": 1382,
+   "seconds": 3.981,
+   "usd": 0.00045740000000000006,
+   "named": "claude-haiku-5-5",
+   "said": "The meeting is at 09:00 New York time on 2026-10-29, which is 13:00 UTC. On that date New York is on daylight time (UTC-4), Berlin is on standard time (UTC+1) because its daylight saving ended on 2026-10-25, and Shanghai is UTC+8 with no daylight saving.\n\n- **New York:** 2026-10-29 09:00\n- **Berlin:** 2026-10-29 14:00\n- **Shanghai:** 2026-10-29 21:00\n\nToday is 2026-12-19, so this meeting date has "
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 12,
+   "asked": "7af657434b6080f2e529f22016387b0c815df5b9",
+   "id": "t13-Shanghai-2026-10-28",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-10-28 22:00",
+     "Berlin": "2026-10-28 15:00",
+     "New York": "2026-10-28 10:00"
+    }
+   },
+   "answer": {
+    "Shanghai": "2026-10-28 22:00",
+    "Berlin": "2026-10-28 15:00",
+    "New York": "2026-10-28 10:00"
+   },
+   "right": true,
+   "used": [],
+   "tokens": 1352,
+   "seconds": 3.867,
+   "usd": 0.0004415,
+   "named": "claude-haiku-5-5",
+   "said": "The meeting is at 14:00 UTC on 2026-10-28, which is:\n\n- **Shanghai:** 2026-10-28 22:00 (UTC+8, no daylight saving time)\n- **Berlin:** 2026-10-28 15:00 (CET, UTC+1; European summer time ended on 2026-10-25)\n- **New York:** 2026-10-28 10:00 (EDT, UTC-4; US daylight saving time ends on 2026-11-01)\n\n{\"times\": {\"Shanghai\": \"2026-10-28 22:00\", \"Berlin\": \"2026-10-28 15:00\", \"New York\": \"2026-10-28 10:00\""
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 13,
+   "asked": "450a2e91ff509836e162e6b6008f5f93743be38d",
+   "id": "t14-Berlin-2026-11-02",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-11-02 23:00",
+     "Berlin": "2026-11-02 16:00",
+     "New York": "2026-11-02 10:00"
+    }
+   },
+   "answer": {
+    "Shanghai": "2026-11-02 23:00",
+    "Berlin": "2026-11-02 16:00",
+    "New York": "2026-11-02 10:00"
+   },
+   "right": true,
+   "used": [],
+   "tokens": 1360,
+   "seconds": 3.812,
+   "usd": 0.0004458,
+   "named": "claude-haiku-5-5",
+   "said": "The meeting is on 2026-11-02 at 16:00 Berlin time, which is 15:00 UTC (CET, UTC+1). Europe's daylight saving time ended on 2026-10-25, and the US ended its daylight saving time on 2026-11-01, so both are on standard time that day.\n\n- **Berlin:** 2026-11-02 16:00\n- **Shanghai** (UTC+8, no DST): 2026-11-02 23:00\n- **New York** (EST, UTC-5): 2026-11-02 10:00\n\n```json\n{\"times\": {\"Shanghai\": \"2026-11-0"
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 14,
+   "asked": "f36cfd8f3130caaaa6b02eefe15a1daca977fa8a",
+   "id": "t15-NewYork-2026-11-01",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-11-02 01:00",
+     "Berlin": "2026-11-01 18:00",
+     "New York": "2026-11-01 12:00"
+    }
+   },
+   "answer": {
+    "Shanghai": "2026-11-02 01:00",
+    "Berlin": "2026-11-01 18:00",
+    "New York": "2026-11-01 12:00"
+   },
+   "right": true,
+   "used": [],
+   "tokens": 1645,
+   "seconds": 5.037,
+   "usd": 0.0005889000000000001,
+   "named": "claude-haiku-5-5",
+   "said": "The meeting is at 2026-11-01 12:00 New York time, which is 17:00 UTC. The US ended daylight saving time that same day, so New York is on Eastern Standard Time (UTC−5) at that moment.\n\n- **Shanghai** (UTC+8, no daylight saving): 2026-11-02 01:00, which is the next day.\n- **Berlin** (UTC+1 after the EU ended daylight saving on 2026-10-25): 2026-11-01 18:00.\n- **New York** (UTC−5): 2026-11-01 12:00.\n"
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 15,
+   "asked": "71ae439bb03a0f702e65768fdf514db2c7647e5d",
+   "id": "t16-Shanghai-2027-01-05",
+   "key": {
+    "fields": {
+     "Shanghai": "2027-01-05 08:30",
+     "Berlin": "2027-01-05 01:30",
+     "New York": "2027-01-04 19:30"
+    }
+   },
+   "answer": {
+    "Shanghai": "2027-01-05 08:30",
+    "Berlin": "2027-01-05 01:30",
+    "New York": "2027-01-04 19:30"
+   },
+   "right": true,
+   "used": [],
+   "tokens": 1144,
+   "seconds": 2.768,
+   "usd": 0.0003375,
+   "named": "claude-haiku-5-5",
+   "said": "Shanghai is UTC+8 with no daylight saving time. Berlin is UTC+1 in January (CET). New York is UTC-5 in January (EST).\n\n- **Shanghai:** 2027-01-05 08:30\n- **Berlin:** 2027-01-05 01:30 (7 hours behind Shanghai)\n- **New York:** 2027-01-04 19:30 (13 hours behind Shanghai, so the previous calendar day)\n\n{\"times\": {\"Shanghai\": \"2027-01-05 08:30\", \"Berlin\": \"2027-01-05 01:30\", \"New York\": \"2027-01-04 19:"
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 16,
+   "asked": "9c63a49ee5dfef982fe25bc012f54f0da0f3e455",
+   "id": "t17-Berlin-2027-07-14",
+   "key": {
+    "fields": {
+     "Shanghai": "2027-07-14 17:00",
+     "Berlin": "2027-07-14 11:00",
+     "New York": "2027-07-14 05:00"
+    }
+   },
+   "answer": {
+    "Shanghai": "2027-07-14 17:00",
+    "Berlin": "2027-07-14 11:00",
+    "New York": "2027-07-14 05:00"
+   },
+   "right": true,
+   "used": [],
+   "tokens": 1142,
+   "seconds": 2.772,
+   "usd": 0.00033680000000000006,
+   "named": "claude-haiku-5-5",
+   "said": "The meeting is at 11:00 Berlin time (CEST, UTC+2), which is 09:00 UTC. On 2027-07-14:\n\n- **Shanghai** (UTC+8, no DST): 17:00 on 2027-07-14\n- **Berlin** (CEST, UTC+2): 11:00 on 2027-07-14\n- **New York** (EDT, UTC-4): 05:00 on 2027-07-14\n\n{\"times\": {\"Shanghai\": \"2027-07-14 17:00\", \"Berlin\": \"2027-07-14 11:00\", \"New York\": \"2027-07-14 05:00\"}}"
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 17,
+   "asked": "3240f173349d5115f698670ab0b8d65c08d13a8b",
+   "id": "t18-NewYork-2027-03-15",
+   "key": {
+    "fields": {
+     "Shanghai": "2027-03-16 05:00",
+     "Berlin": "2027-03-15 22:00",
+     "New York": "2027-03-15 17:00"
+    }
+   },
+   "answer": {
+    "Shanghai": "2027-03-16 05:00",
+    "Berlin": "2027-03-15 22:00",
+    "New York": "2027-03-15 17:00"
+   },
+   "right": true,
+   "used": [],
+   "tokens": 1354,
+   "seconds": 3.845,
+   "usd": 0.00044340000000000004,
+   "named": "claude-haiku-5-5",
+   "said": "The meeting is at 17:00 on 2027-03-15 in New York, which is 21:00 UTC (New York is on EDT, UTC−4, because US daylight saving time began on 2027-03-14).\n\n- **New York:** 2027-03-15 17:00 (EDT, UTC−4)\n- **Berlin:** 2027-03-15 22:00 (CET, UTC+1; EU daylight saving time doesn't begin until 2027-03-28)\n- **Shanghai:** 2027-03-16 05:00 (CST, UTC+8, no daylight saving time)\n\n```json\n{\"times\": {\"Shanghai\""
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 18,
+   "asked": "4b0a8fc11d1b6463d6e94b172174858f2647a5dc",
+   "id": "t19-Shanghai-2027-03-29",
+   "key": {
+    "fields": {
+     "Shanghai": "2027-03-29 00:30",
+     "Berlin": "2027-03-28 18:30",
+     "New York": "2027-03-28 12:30"
+    }
+   },
+   "answer": {
+    "Shanghai": "2027-03-29 00:30",
+    "Berlin": "2027-03-28 18:30",
+    "New York": "2027-03-28 12:30"
+   },
+   "right": true,
+   "used": [],
+   "tokens": 1525,
+   "seconds": 4.664,
+   "usd": 0.000528,
+   "named": "claude-haiku-5-5",
+   "said": "The meeting is at 2027-03-29 00:30 in Shanghai, which is 2027-03-28 16:30 UTC.\n\n- **Shanghai (UTC+8, no DST):** 2027-03-29 00:30\n- **Berlin:** 2027-03-28 18:30. The EU switches to summer time on March 28, 2027, so Berlin is at UTC+2 by then.\n- **New York:** 2027-03-28 12:30. US daylight saving time began on March 14, 2027, so New York is at UTC-4.\n\n{\"times\": {\"Shanghai\": \"2027-03-29 00:30\", \"Berli"
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 19,
+   "asked": "27d6c1f36cf1e30e28826501208312445a4b8426",
+   "id": "t20-NewYork-2026-12-31",
+   "key": {
+    "fields": {
+     "Shanghai": "2027-01-01 09:00",
+     "Berlin": "2027-01-01 02:00",
+     "New York": "2026-12-31 20:00"
+    }
+   },
+   "answer": {
+    "Shanghai": "2027-01-01 09:00",
+    "Berlin": "2027-01-01 02:00",
+    "New York": "2026-12-31 20:00"
+   },
+   "right": true,
+   "used": [],
+   "tokens": 1218,
+   "seconds": 3.518,
+   "usd": 0.0003754,
+   "named": "claude-haiku-5-5",
+   "said": "The meeting is at 20:00 on 2026-12-31 in New York (UTC-5 in winter). That is 01:00 UTC on 2027-01-01.\n\n- **Shanghai** (UTC+8): 2027-01-01 09:00\n- **Berlin** (UTC+1): 2027-01-01 02:00\n- **New York** (UTC-5): 2026-12-31 20:00\n\n{\"times\": {\"Shanghai\": \"2027-01-01 09:00\", \"Berlin\": \"2027-01-01 02:00\", \"New York\": \"2026-12-31 20:00\"}}"
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 20,
+   "asked": "426ed4b187eec42f8d53c59e879cf38edd6073d5",
+   "id": "t21-Berlin-2027-01-01",
+   "key": {
+    "fields": {
+     "Shanghai": "2027-01-01 07:30",
+     "Berlin": "2027-01-01 00:30",
+     "New York": "2026-12-31 18:30"
+    }
+   },
+   "answer": {
+    "Shanghai": "2027-01-01 07:30",
+    "Berlin": "2027-01-01 00:30",
+    "New York": "2026-12-31 18:30"
+   },
+   "right": true,
+   "used": [],
+   "tokens": 1147,
+   "seconds": 3.056,
+   "usd": 0.0003393,
+   "named": "claude-haiku-5-5",
+   "said": "The meeting is at 2027-01-01 00:30 Berlin time (CET, UTC+1), which is 2026-12-31 23:30 UTC.\n\n- **Shanghai** (UTC+8): 2027-01-01 07:30\n- **Berlin** (UTC+1): 2027-01-01 00:30\n- **New York** (EST, UTC-5): 2026-12-31 18:30\n\n{\"times\": {\"Shanghai\": \"2027-01-01 07:30\", \"Berlin\": \"2027-01-01 00:30\", \"New York\": \"2026-12-31 18:30\"}}"
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 21,
+   "asked": "0b2048785bac9548dfdb2ef6bef7dc3811b19235",
+   "id": "t22-Shanghai-2026-07-01",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-07-01 09:00",
+     "Berlin": "2026-07-01 03:00",
+     "New York": "2026-06-30 21:00"
+    }
+   },
+   "answer": {
+    "Shanghai": "2026-07-01 09:00",
+    "Berlin": "2026-07-01 03:00",
+    "New York": "2026-06-30 21:00"
+   },
+   "right": true,
+   "used": [],
+   "tokens": 1153,
+   "seconds": 3.071,
+   "usd": 0.00034199999999999996,
+   "named": "claude-haiku-5-5",
+   "said": "Shanghai is UTC+8, so 09:00 there is 01:00 UTC on 2026-07-01. Berlin is on summer time (UTC+2) in July, so the meeting is at 03:00 on 2026-07-01. New York is on daylight time (UTC-4), so it is 21:00 on 2026-06-30.\n\n- **Shanghai:** 2026-07-01 09:00\n- **Berlin:** 2026-07-01 03:00\n- **New York:** 2026-06-30 21:00\n\n{\"times\": {\"Shanghai\": \"2026-07-01 09:00\", \"Berlin\": \"2026-07-01 03:00\", \"New York\": \"2"
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 22,
+   "asked": "e4bff1c13dffa210f982083580c2879ce105ffe2",
+   "id": "t23-NewYork-2027-10-27",
+   "key": {
+    "fields": {
+     "Shanghai": "2027-10-28 06:00",
+     "Berlin": "2027-10-28 00:00",
+     "New York": "2027-10-27 18:00"
+    }
+   },
+   "answer": {
+    "Shanghai": "2027-10-28 06:00",
+    "Berlin": "2027-10-28 00:00",
+    "New York": "2027-10-27 18:00"
+   },
+   "right": true,
+   "used": [],
+   "tokens": 1442,
+   "seconds": 4.207,
+   "usd": 0.00048740000000000003,
+   "named": "claude-haiku-5-5",
+   "said": "The meeting is on 2027-10-27 at 18:00 New York time (EDT, UTC-4), which is 22:00 UTC.\n\n- **New York:** 2027-10-27 18:00 (EDT, UTC-4)\n- **Berlin:** 2027-10-28 00:00 (CEST, UTC+2). Berlin is still on summer time because it doesn't switch back until October 31.\n- **Shanghai:** 2027-10-28 06:00 (CST, UTC+8, no DST)\n\n{\"times\": {\"Shanghai\": \"2027-10-28 06:00\", \"Berlin\": \"2027-10-28 00:00\", \"New York\": \""
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 23,
+   "asked": "bcfc219f60fe119985f03140d825da0b781a8a73",
+   "id": "t24-Berlin-2027-03-22",
+   "key": {
+    "fields": {
+     "Shanghai": "2027-03-22 20:00",
+     "Berlin": "2027-03-22 13:00",
+     "New York": "2027-03-22 08:00"
+    }
+   },
+   "answer": {
+    "Shanghai": "2027-03-22 20:00",
+    "Berlin": "2027-03-22 13:00",
+    "New York": "2027-03-22 08:00"
+   },
+   "right": true,
+   "used": [],
+   "tokens": 1252,
+   "seconds": 3.465,
+   "usd": 0.0003918,
+   "named": "claude-haiku-5-5",
+   "said": "The meeting is 2027-03-22 13:00 in Berlin. On that date Berlin is on CET (UTC+1), since the switch to summer time falls on March 28, 2027. That makes the meeting 12:00 UTC.\n\n- **Shanghai** (UTC+8, no DST): 20:00 on 2027-03-22\n- **New York** (EDT, UTC-4, since DST began March 14, 2027): 08:00 on 2027-03-22\n\n{\"times\": {\"Shanghai\": \"2027-03-22 20:00\", \"Berlin\": \"2027-03-22 13:00\", \"New York\": \"2027-0"
+  }
+ ]
+}

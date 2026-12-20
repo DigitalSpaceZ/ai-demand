@@ -1,0 +1,635 @@
+{
+ "race": "abc.json",
+ "ran": "2026-12-19",
+ "runs": [
+  {
+   "model": "Haiku 5.5",
+   "alone": "111111111111",
+   "sentence": "111111111111",
+   "tokens": {
+    "alone": 6052,
+    "sentence": 7488
+   },
+   "seconds": {
+    "alone": 18,
+    "sentence": 23.3
+   }
+  },
+  {
+   "model": "Opus 5.5",
+   "alone": "111111111111",
+   "sentence": "110111111111",
+   "tokens": {
+    "alone": 3181,
+    "sentence": 4461
+   },
+   "seconds": {
+    "alone": 44.9,
+    "sentence": 23
+   }
+  }
+ ],
+ "rows": [
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 2,
+   "id": "t2",
+   "answer": [
+    21,
+    32
+   ],
+   "right": true,
+   "tokens": 4982,
+   "seconds": 13.576
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 1,
+   "id": "t1",
+   "answer": [
+    36
+   ],
+   "right": true,
+   "tokens": 5118,
+   "seconds": 15.197
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 0,
+   "id": "t0",
+   "answer": [],
+   "right": true,
+   "tokens": 5821,
+   "seconds": 17.028
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 3,
+   "id": "t3",
+   "answer": [
+    17,
+    29,
+    35
+   ],
+   "right": true,
+   "tokens": 6151,
+   "seconds": 19.517
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 5,
+   "id": "t5",
+   "answer": [],
+   "right": true,
+   "tokens": 7712,
+   "seconds": 22.483
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 4,
+   "id": "t4",
+   "answer": [
+    8,
+    15,
+    25,
+    35
+   ],
+   "right": true,
+   "tokens": 7131,
+   "seconds": 23.696
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 7,
+   "id": "t7",
+   "answer": [
+    5,
+    17
+   ],
+   "right": true,
+   "tokens": 4496,
+   "seconds": 12.766
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 6,
+   "id": "t6",
+   "answer": [
+    20
+   ],
+   "right": true,
+   "tokens": 4894,
+   "seconds": 14.255
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 8,
+   "id": "t8",
+   "answer": [
+    18,
+    21,
+    47
+   ],
+   "right": true,
+   "tokens": 5895,
+   "seconds": 16.327
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 9,
+   "id": "t9",
+   "answer": [
+    18,
+    19,
+    24,
+    45
+   ],
+   "right": true,
+   "tokens": 6027,
+   "seconds": 19.495
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 11,
+   "id": "t11",
+   "answer": [
+    21
+   ],
+   "right": true,
+   "tokens": 5748,
+   "seconds": 16.208
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 10,
+   "id": "t10",
+   "answer": [],
+   "right": true,
+   "tokens": 8649,
+   "seconds": 25.518
+  },
+  {
+   "model": "haiku",
+   "lane": "sentence",
+   "n": 4,
+   "id": "t4",
+   "answer": [
+    8,
+    15,
+    25,
+    35
+   ],
+   "right": true,
+   "tokens": 4837,
+   "seconds": 15.144
+  },
+  {
+   "model": "haiku",
+   "lane": "sentence",
+   "n": 2,
+   "id": "t2",
+   "answer": [
+    21,
+    32
+   ],
+   "right": true,
+   "tokens": 6075,
+   "seconds": 18.339
+  },
+  {
+   "model": "haiku",
+   "lane": "sentence",
+   "n": 3,
+   "id": "t3",
+   "answer": [
+    17,
+    29,
+    35
+   ],
+   "right": true,
+   "tokens": 6324,
+   "seconds": 19.643
+  },
+  {
+   "model": "haiku",
+   "lane": "sentence",
+   "n": 0,
+   "id": "t0",
+   "answer": [],
+   "right": true,
+   "tokens": 7581,
+   "seconds": 23.325
+  },
+  {
+   "model": "haiku",
+   "lane": "sentence",
+   "n": 1,
+   "id": "t1",
+   "answer": [
+    36
+   ],
+   "right": true,
+   "tokens": 6208,
+   "seconds": 23.334
+  },
+  {
+   "model": "haiku",
+   "lane": "sentence",
+   "n": 5,
+   "id": "t5",
+   "answer": [],
+   "right": true,
+   "tokens": 9581,
+   "seconds": 28.342
+  },
+  {
+   "model": "haiku",
+   "lane": "sentence",
+   "n": 7,
+   "id": "t7",
+   "answer": [
+    5,
+    17
+   ],
+   "right": true,
+   "tokens": 6615,
+   "seconds": 20.849
+  },
+  {
+   "model": "haiku",
+   "lane": "sentence",
+   "n": 6,
+   "id": "t6",
+   "answer": [
+    20
+   ],
+   "right": true,
+   "tokens": 8502,
+   "seconds": 26.81
+  },
+  {
+   "model": "haiku",
+   "lane": "sentence",
+   "n": 9,
+   "id": "t9",
+   "answer": [
+    18,
+    19,
+    24,
+    45
+   ],
+   "right": true,
+   "tokens": 6708,
+   "seconds": 20.027
+  },
+  {
+   "model": "haiku",
+   "lane": "sentence",
+   "n": 8,
+   "id": "t8",
+   "answer": [
+    18,
+    21,
+    47
+   ],
+   "right": true,
+   "tokens": 8915,
+   "seconds": 26.379
+  },
+  {
+   "model": "haiku",
+   "lane": "sentence",
+   "n": 11,
+   "id": "t11",
+   "answer": [
+    21
+   ],
+   "right": true,
+   "tokens": 6993,
+   "seconds": 20.074
+  },
+  {
+   "model": "haiku",
+   "lane": "sentence",
+   "n": 10,
+   "id": "t10",
+   "answer": [],
+   "right": true,
+   "tokens": 11514,
+   "seconds": 37.075
+  },
+  {
+   "model": "opus",
+   "lane": "alone",
+   "n": 4,
+   "id": "t4",
+   "answer": [
+    8,
+    15,
+    25,
+    35
+   ],
+   "right": true,
+   "tokens": 2284,
+   "seconds": 10.563
+  },
+  {
+   "model": "opus",
+   "lane": "alone",
+   "n": 2,
+   "id": "t2",
+   "answer": [
+    21,
+    32
+   ],
+   "right": true,
+   "tokens": 3071,
+   "seconds": 14.134
+  },
+  {
+   "model": "opus",
+   "lane": "alone",
+   "n": 3,
+   "id": "t3",
+   "answer": [
+    17,
+    29,
+    35
+   ],
+   "right": true,
+   "tokens": 3015,
+   "seconds": 14.274
+  },
+  {
+   "model": "opus",
+   "lane": "alone",
+   "n": 0,
+   "id": "t0",
+   "answer": [],
+   "right": true,
+   "tokens": 3018,
+   "seconds": 14.523
+  },
+  {
+   "model": "opus",
+   "lane": "alone",
+   "n": 1,
+   "id": "t1",
+   "answer": [
+    36
+   ],
+   "right": true,
+   "tokens": 3464,
+   "seconds": 17.975
+  },
+  {
+   "model": "opus",
+   "lane": "alone",
+   "n": 6,
+   "id": "t6",
+   "answer": [
+    20
+   ],
+   "right": true,
+   "tokens": 2407,
+   "seconds": 10.755
+  },
+  {
+   "model": "opus",
+   "lane": "alone",
+   "n": 7,
+   "id": "t7",
+   "answer": [
+    5,
+    17
+   ],
+   "right": true,
+   "tokens": 2488,
+   "seconds": 11.612
+  },
+  {
+   "model": "opus",
+   "lane": "alone",
+   "n": 5,
+   "id": "t5",
+   "answer": [],
+   "right": true,
+   "tokens": 3770,
+   "seconds": 18.977
+  },
+  {
+   "model": "opus",
+   "lane": "alone",
+   "n": 10,
+   "id": "t10",
+   "answer": [],
+   "right": true,
+   "tokens": 3452,
+   "seconds": 16.822
+  },
+  {
+   "model": "opus",
+   "lane": "alone",
+   "n": 11,
+   "id": "t11",
+   "answer": [
+    21
+   ],
+   "right": true,
+   "tokens": 3426,
+   "seconds": 16.066
+  },
+  {
+   "model": "opus",
+   "lane": "alone",
+   "n": 8,
+   "id": "t8",
+   "answer": [
+    18,
+    21,
+    47
+   ],
+   "right": true,
+   "tokens": 4658,
+   "seconds": 198.005
+  },
+  {
+   "model": "opus",
+   "lane": "alone",
+   "n": 9,
+   "id": "t9",
+   "answer": [
+    18,
+    19,
+    24,
+    45
+   ],
+   "right": true,
+   "tokens": 3123,
+   "seconds": 195.334
+  },
+  {
+   "model": "opus",
+   "lane": "sentence",
+   "n": 1,
+   "id": "t1",
+   "answer": [
+    36
+   ],
+   "right": true,
+   "tokens": 3580,
+   "seconds": 17.813
+  },
+  {
+   "model": "opus",
+   "lane": "sentence",
+   "n": 0,
+   "id": "t0",
+   "answer": [],
+   "right": true,
+   "tokens": 3733,
+   "seconds": 19.571
+  },
+  {
+   "model": "opus",
+   "lane": "sentence",
+   "n": 2,
+   "id": "t2",
+   "answer": [
+    21,
+    30,
+    32
+   ],
+   "right": false,
+   "tokens": 4162,
+   "seconds": 20.489
+  },
+  {
+   "model": "opus",
+   "lane": "sentence",
+   "n": 4,
+   "id": "t4",
+   "answer": [
+    8,
+    15,
+    25,
+    35
+   ],
+   "right": true,
+   "tokens": 3832,
+   "seconds": 21.197
+  },
+  {
+   "model": "opus",
+   "lane": "sentence",
+   "n": 3,
+   "id": "t3",
+   "answer": [
+    17,
+    29,
+    35
+   ],
+   "right": true,
+   "tokens": 3960,
+   "seconds": 21.385
+  },
+  {
+   "model": "opus",
+   "lane": "sentence",
+   "n": 6,
+   "id": "t6",
+   "answer": [
+    20
+   ],
+   "right": true,
+   "tokens": 3931,
+   "seconds": 19.66
+  },
+  {
+   "model": "opus",
+   "lane": "sentence",
+   "n": 5,
+   "id": "t5",
+   "answer": [],
+   "right": true,
+   "tokens": 4612,
+   "seconds": 22.957
+  },
+  {
+   "model": "opus",
+   "lane": "sentence",
+   "n": 9,
+   "id": "t9",
+   "answer": [
+    18,
+    19,
+    24,
+    45
+   ],
+   "right": true,
+   "tokens": 4187,
+   "seconds": 20.192
+  },
+  {
+   "model": "opus",
+   "lane": "sentence",
+   "n": 7,
+   "id": "t7",
+   "answer": [
+    5,
+    17
+   ],
+   "right": true,
+   "tokens": 4659,
+   "seconds": 25.443
+  },
+  {
+   "model": "opus",
+   "lane": "sentence",
+   "n": 8,
+   "id": "t8",
+   "answer": [
+    18,
+    21,
+    47
+   ],
+   "right": true,
+   "tokens": 5728,
+   "seconds": 29.372
+  },
+  {
+   "model": "opus",
+   "lane": "sentence",
+   "n": 11,
+   "id": "t11",
+   "answer": [
+    21
+   ],
+   "right": true,
+   "tokens": 5264,
+   "seconds": 26.934
+  },
+  {
+   "model": "opus",
+   "lane": "sentence",
+   "n": 10,
+   "id": "t10",
+   "answer": [],
+   "right": true,
+   "tokens": 5879,
+   "seconds": 30.896
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "feature": "tz-converter",
+ "models": [
+  "haiku",
+  "opus"
+ ],
+ "enough": 1,
+ "ask": "A meeting is set for {{meeting}}. What local date and time is it for our people in New York, Berlin and Shanghai? Give each as YYYY-MM-DD HH:MM in 24-hour time.\n",
+ "form": "End with one line of JSON: {\"answer\":{\"NewYork\":\"YYYY-MM-DD HH:MM\",\"Berlin\":\"YYYY-MM-DD HH:MM\",\"Shanghai\":\"YYYY-MM-DD HH:MM\"}}",
+ "answer": "answer",
+ "lanes": {
+  "alone": {},
+  "sentence": {
+   "add": "Use the daylight-saving rules in force on the meeting's own date for each city; the US and Europe switch on different dates, and Shanghai never switches."
+  }
+ },
+ "tasks": [
+  {
+   "id": "t1",
+   "key": {
+    "fields": {
+     "NewYork": "2027-01-14 15:00",
+     "Berlin": "2027-01-14 21:00",
+     "Shanghai": "2027-01-15 04:00"
+    }
+   },
+   "meeting": "2027-01-14 15:00 New York local time"
+  },
+  {
+   "id": "t2",
+   "key": {
+    "fields": {
+     "NewYork": "2027-02-02 03:30",
+     "Berlin": "2027-02-02 09:30",
+     "Shanghai": "2027-02-02 16:30"
+    }
+   },
+   "meeting": "2027-02-02 09:30 Berlin local time"
+  },
+  {
+   "id": "t3",
+   "key": {
+    "fields": {
+     "NewYork": "2027-02-10 08:00",
+     "Berlin": "2027-02-10 14:00",
+     "Shanghai": "2027-02-10 21:00"
+    }
+   },
+   "meeting": "2027-02-10 21:00 Shanghai local time"
+  },
+  {
+   "id": "t4",
+   "key": {
+    "fields": {
+     "NewYork": "2027-03-10 10:00",
+     "Berlin": "2027-03-10 16:00",
+     "Shanghai": "2027-03-10 23:00"
+    }
+   },
+   "meeting": "2027-03-10 10:00 New York local time"
+  },
+  {
+   "id": "t5",
+   "key": {
+    "fields": {
+     "NewYork": "2027-03-12 10:00",
+     "Berlin": "2027-03-12 16:00",
+     "Shanghai": "2027-03-12 23:00"
+    }
+   },
+   "meeting": "2027-03-12 16:00 Berlin local time"
+  },
+  {
+   "id": "t6",
+   "key": {
+    "fields": {
+     "NewYork": "2027-03-15 20:00",
+     "Berlin": "2027-03-16 01:00",
+     "Shanghai": "2027-03-16 08:00"
+    }
+   },
+   "meeting": "2027-03-16 08:00 Shanghai local time"
+  },
+  {
+   "id": "t7",
+   "key": {
+    "fields": {
+     "NewYork": "2027-03-23 09:00",
+     "Berlin": "2027-03-23 14:00",
+     "Shanghai": "2027-03-23 21:00"
+    }
+   },
+   "meeting": "2027-03-23 09:00 New York local time"
+  },
+  {
+   "id": "t8",
+   "key": {
+    "fields": {
+     "NewYork": "2027-03-26 12:30",
+     "Berlin": "2027-03-26 17:30",
+     "Shanghai": "2027-03-27 00:30"
+    }
+   },
+   "meeting": "2027-03-26 17:30 Berlin local time"
+  },
+  {
+   "id": "t9",
+   "key": {
+    "fields": {
+     "NewYork": "2027-03-30 11:00",
+     "Berlin": "2027-03-30 17:00",
+     "Shanghai": "2027-03-30 23:00"
+    }
+   },
+   "meeting": "2027-03-30 11:00 New York local time"
+  },
+  {
+   "id": "t10",
+   "key": {
+    "fields": {
+     "NewYork": "2027-06-15 08:00",
+     "Berlin": "2027-06-15 14:00",
+     "Shanghai": "2027-06-15 20:00"
+    }
+   },
+   "meeting": "2027-06-15 14:00 Berlin local time"
+  },
+  {
+   "id": "t11",
+   "key": {
+    "fields": {
+     "NewYork": "2027-09-08 10:00",
+     "Berlin": "2027-09-08 16:00",
+     "Shanghai": "2027-09-08 22:00"
+    }
+   },
+   "meeting": "2027-09-08 22:00 Shanghai local time"
+  },
+  {
+   "id": "t12",
+   "key": {
+    "fields": {
+     "NewYork": "2027-10-27 10:00",
+     "Berlin": "2027-10-27 16:00",
+     "Shanghai": "2027-10-27 22:00"
+    }
+   },
+   "meeting": "2027-10-27 16:00 Berlin local time"
+  },
+  {
+   "id": "t13",
+   "key": {
+    "fields": {
+     "NewYork": "2027-10-28 09:00",
+     "Berlin": "2027-10-28 15:00",
+     "Shanghai": "2027-10-28 21:00"
+    }
+   },
+   "meeting": "2027-10-28 09:00 New York local time"
+  },
+  {
+   "id": "t14",
+   "key": {
+    "fields": {
+     "NewYork": "2027-11-01 20:00",
+     "Berlin": "2027-11-02 01:00",
+     "Shanghai": "2027-11-02 08:00"
+    }
+   },
+   "meeting": "2027-11-02 08:00 Shanghai local time"
+  },
+  {
+   "id": "t15",
+   "key": {
+    "fields": {
+     "NewYork": "2027-11-03 10:00",
+     "Berlin": "2027-11-03 15:00",
+     "Shanghai": "2027-11-03 22:00"
+    }
+   },
+   "meeting": "2027-11-03 15:00 Berlin local time"
+  },
+  {
+   "id": "t16",
+   "key": {
+    "fields": {
+     "NewYork": "2027-12-20 23:30",
+     "Berlin": "2027-12-21 05:30",
+     "Shanghai": "2027-12-21 12:30"
+    }
+   },
+   "meeting": "2027-12-20 23:30 New York local time"
+  }
+ ]
+}

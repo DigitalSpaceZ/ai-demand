@@ -1,0 +1,564 @@
+{
+ "pharmacy": {
+  "ask": "我是社区药房的店员，每周一要从库存表里挑出快过期的药：从今天算起 90 天内到期的（含第 90 天），还有已经过期的。只写了年月的效期，按那个月的最后一天算。漏一个就可能卖出过期药。\n\n这张表在我的 Excel 2016 里（没有 LET、FILTER、XLOOKUP、TEXTSPLIT 这些新函数）。A 列药名，B 列批号，C 列效期（文本格式，写法不统一，下面这几种都有），D 列数量。第 1 行是表头，数据从第 2 行开始。H1 是今天的日期。\n\n前几行：\n{{the first rows of a table, every way of writing in them}}\n\n请写公式：E2 显示“处理”或者空白，往下拉到最后一行。需要辅助列就用 F、G 列，也从第 2 行开始往下拉。公式里用英文的引号和逗号。",
+  "form": "最后一行只写 JSON，把每个公式放在它所在的格子名下面：{\"formulas\": {\"E2\": \"=……\"}}",
+  "written": [
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "E2": "=IF(A2=\"\",\"\",IF(ISERROR(F2),\"处理\",IF(F2<=INT($H$1)+90,\"处理\",\"\")))",
+     "F2": "=IF(ISNUMBER(FIND(\"/\",C2)),DATE(VALUE(RIGHT(C2,4)),VALUE(LEFT(C2,FIND(\"/\",C2)-1))+1,0),IF(LEN(C2)>=10,DATE(VALUE(LEFT(C2,4)),VALUE(MID(C2,6,2)),VALUE(RIGHT(C2,2))),DATE(VALUE(LEFT(C2,4)),VALUE(MID(C2,6,2))+1,0)))"
+    },
+    "right": true
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "F2": "=IF(C2=\"\",\"\",IFERROR(IF(ISNUMBER(FIND(\"/\",C2)),EOMONTH(DATE(VALUE(RIGHT(C2,4)),VALUE(LEFT(C2,FIND(\"/\",C2)-1)),1),0),IF(LEN(C2)>=10,DATE(VALUE(LEFT(C2,4)),VALUE(MID(C2,6,2)),VALUE(MID(C2,9,2))),EOMONTH(DATE(VALUE(LEFT(C2,4)),VALUE(MID(C2,6,2)),1),0))),\"格式?\"))",
+     "E2": "=IF(F2=\"\",\"\",IF(NOT(ISNUMBER(F2)),\"处理\",IF(F2<=INT($H$1)+90,\"处理\",\"\")))"
+    },
+    "right": true
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "F2": "=IF(ISNUMBER(C2),\"\",SUBSTITUTE(SUBSTITUTE(TRIM(C2),\".\",\"-\"),\"/\",\"-\"))",
+     "G2": "=IFERROR(IF(TRIM(C2)=\"\",\"\",IF(ISNUMBER(C2),C2,IF(LEN(F2)=10,DATE(LEFT(F2,4),MID(F2,6,2),RIGHT(F2,2)),IF(MID(F2,5,1)=\"-\",EOMONTH(DATE(LEFT(F2,4),MID(F2,6,2),1),0),IF(MID(F2,3,1)=\"-\",EOMONTH(DATE(RIGHT(F2,4),LEFT(F2,2),1),0),\"?\"))))),\"?\")",
+     "E2": "=IF(G2=\"\",\"\",IF(ISNUMBER(G2),IF(G2<=INT($H$1)+90,\"处理\",\"\"),\"处理\"))"
+    },
+    "right": true
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "G2": "=SUBSTITUTE(SUBSTITUTE(TRIM(C2),\".\",\"-\"),\"/\",\"-\")",
+     "F2": "=IF(G2=\"\",\"\",IFERROR(DATE(IF(MID(G2,5,1)=\"-\",LEFT(G2,4),RIGHT(G2,4)),IF(MID(G2,5,1)=\"-\",MID(G2,6,2),LEFT(G2,2))+IF(LEN(G2)=10,0,1),IF(LEN(G2)=10,RIGHT(G2,2),0)),\"无法识别\"))",
+     "E2": "=IF(F2=\"\",\"\",IF(ISNUMBER(F2),IF(F2<=$H$1+90,\"处理\",\"\"),\"核对\"))"
+    },
+    "right": true
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "F2": "=IF(TRIM(C2)=\"\",\"\",IF(ISNUMBER(FIND(\"/\",C2)),EOMONTH(DATE(RIGHT(TRIM(C2),4),LEFT(TRIM(C2),FIND(\"/\",TRIM(C2))-1),1),0),IF(LEN(TRIM(C2))=10,DATE(LEFT(TRIM(C2),4),MID(TRIM(C2),6,2),MID(TRIM(C2),9,2)),EOMONTH(DATE(LEFT(TRIM(C2),4),MID(TRIM(C2),6,2),1),0))))",
+     "E2": "=IF(F2=\"\",\"\",IF(F2<=INT($H$1)+90,\"处理\",\"\"))"
+    },
+    "right": true
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "F2": "=IF(TRIM(C2)=\"\",\"\",IF(ISNUMBER(FIND(\"/\",C2)),DATE(VALUE(RIGHT(TRIM(C2),4)),VALUE(LEFT(TRIM(C2),FIND(\"/\",TRIM(C2))-1))+1,0),IF(LEN(SUBSTITUTE(TRIM(C2),\".\",\"-\"))=10,DATE(VALUE(LEFT(SUBSTITUTE(TRIM(C2),\".\",\"-\"),4)),VALUE(MID(SUBSTITUTE(TRIM(C2),\".\",\"-\"),6,2)),VALUE(RIGHT(SUBSTITUTE(TRIM(C2),\".\",\"-\"),2))),DATE(VALUE(LEFT(SUBSTITUTE(TRIM(C2),\".\",\"-\"),4)),VALUE(MID(SUBSTITUTE(TRIM(C2),\".\",\"-\"),6,2))+1,0))))",
+     "E2": "=IF(F2=\"\",\"\",IF(F2<=$H$1+90,\"处理\",\"\"))"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "F2": "=SUBSTITUTE(SUBSTITUTE(TRIM(C2),\".\",\"-\"),\"/\",\"-\")",
+     "G2": "=IF(ISNUMBER(C2),INT(C2),IF(LEN(F2)-LEN(SUBSTITUTE(F2,\"-\",\"\"))=2,IF(FIND(\"-\",F2)=5,DATE(--LEFT(F2,4),--MID(F2,6,FIND(\"-\",F2,6)-6),--MID(F2,FIND(\"-\",F2,6)+1,2)),NA()),IF(LEN(F2)-LEN(SUBSTITUTE(F2,\"-\",\"\"))=1,IF(FIND(\"-\",F2)=5,DATE(--LEFT(F2,4),--MID(F2,6,2)+1,0),DATE(--MID(F2,FIND(\"-\",F2)+1,4),--LEFT(F2,FIND(\"-\",F2)-1)+1,0)),NA())))",
+     "E2": "=IF(TRIM(C2)=\"\",\"\",IF(ISERROR(G2),\"处理\",IF(G2<=INT($H$1)+90,\"处理\",\"\")))"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "F2": "=SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(TRIM(C2),\" \",\"\"),\".\",\"-\"),\"/\",\"-\")",
+     "G2": "=IF(F2=\"\",\"\",IFERROR(IF(LEN(F2)-LEN(SUBSTITUTE(F2,\"-\",\"\"))=2,IF(FIND(\"-\",F2)=5,DATEVALUE(F2),\"错误\"),IF(LEN(F2)-LEN(SUBSTITUTE(F2,\"-\",\"\"))=1,EOMONTH(DATEVALUE(IF(FIND(\"-\",F2)=5,F2,IF(AND(FIND(\"-\",F2)<=3,LEN(F2)-FIND(\"-\",F2)=4),MID(F2,FIND(\"-\",F2)+1,4)&\"-\"&LEFT(F2,FIND(\"-\",F2)-1),\"x\"))&\"-1\"),0),\"错误\")),\"错误\"))",
+     "E2": "=IF(AND(A2=\"\",C2=\"\"),\"\",IF(ISNUMBER(G2),IF(G2<=INT($H$1)+90,\"处理\",\"\"),\"处理\"))"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "F2": "=IF(ISNUMBER(C2),\"\",SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(TRIM(C2),\".\",\"/\"),\"-\",\"/\"),\"/\",REPT(\" \",99)))",
+     "G2": "=IF(AND(A2=\"\",C2=\"\"),\"\",IF(ISNUMBER(C2),INT(C2),IFERROR(IF(TRIM(MID(F2,298,999))<>\"\",\"ERR\",IF(LEN(TRIM(MID(F2,1,99)))=4,IF(TRIM(MID(F2,199,99))=\"\",IF(AND(--TRIM(MID(F2,100,99))>=1,--TRIM(MID(F2,100,99))<=12),DATE(--TRIM(MID(F2,1,99)),--TRIM(MID(F2,100,99))+1,0),\"ERR\"),IF(AND(MONTH(DATE(--TRIM(MID(F2,1,99)),--TRIM(MID(F2,100,99)),--TRIM(MID(F2,199,99))))=--TRIM(MID(F2,100,99)),DAY(DATE(--TRIM(MID(F2,1,99)),--TRIM(MID(F2,100,99)),--TRIM(MID(F2,199,99))))=--TRIM(MID(F2,199,99))),DATE(--TRIM(MID(F2,1,99)),--TRIM(MID(F2,100,99)),--TRIM(MID(F2,199,99))),\"ERR\")),IF(AND(LEN(TRIM(MID(F2,100,99)))=4,TRIM(MID(F2,199,99))=\"\",--TRIM(MID(F2,1,99))>=1,--TRIM(MID(F2,1,99))<=12),DATE(--TRIM(MID(F2,100,99)),--TRIM(MID(F2,1,99))+1,0),\"ERR\"))),\"ERR\")))",
+     "E2": "=IF(AND(A2=\"\",C2=\"\"),\"\",IF(OR(NOT(ISNUMBER($H$1)),$H$1<1),\"处理\",IF(ISNUMBER(G2),IF(G2<=INT($H$1)+90,\"处理\",\"\"),\"处理\")))"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "E2": "=IF(G2=\"\",\"\",IF(ISNUMBER(F2),IF(F2<=INT($H$1)+90,\"处理\",\"\"),\"处理\"))",
+     "F2": "=IF(G2=\"\",\"\",IFERROR(IF(ISNUMBER(C2),C2,IF(LEN(G2)-LEN(SUBSTITUTE(G2,\"-\",\"\"))=2,DATE(--LEFT(G2,FIND(\"-\",G2)-1),--MID(G2,FIND(\"-\",G2)+1,FIND(\"-\",G2,FIND(\"-\",G2)+1)-FIND(\"-\",G2)-1),--MID(G2,FIND(\"-\",G2,FIND(\"-\",G2)+1)+1,9)),IF(LEN(G2)-LEN(SUBSTITUTE(G2,\"-\",\"\"))=1,IF(FIND(\"-\",G2)=5,DATE(--LEFT(G2,4),MID(G2,6,9)+1,0),DATE(--MID(G2,FIND(\"-\",G2)+1,9),LEFT(G2,FIND(\"-\",G2)-1)+1,0)),NA()))),\"错误\"))",
+     "G2": "=TRIM(SUBSTITUTE(SUBSTITUTE(C2,\".\",\"-\"),\"/\",\"-\"))"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "G2": "=IF(ISNUMBER(C2),\"\",SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(TRIM(C2),\".\",\"-\"),\"/\",\"-\"),\" \",\"\"))",
+     "F2": "=IFERROR(IF(ISNUMBER(C2),INT(C2),IF(LEN(G2)-LEN(SUBSTITUTE(G2,\"-\",\"\"))=2,DATE(--LEFT(G2,FIND(\"-\",G2)-1),--MID(G2,FIND(\"-\",G2)+1,FIND(\"-\",G2,FIND(\"-\",G2)+1)-FIND(\"-\",G2)-1),--MID(G2,FIND(\"-\",G2,FIND(\"-\",G2)+1)+1,9)),IF(LEN(G2)-LEN(SUBSTITUTE(G2,\"-\",\"\"))=1,IF(FIND(\"-\",G2)=5,DATE(--LEFT(G2,4),--MID(G2,6,9)+1,0),DATE(--MID(G2,FIND(\"-\",G2)+1,9),--LEFT(G2,FIND(\"-\",G2)-1)+1,0)),NA()))),NA())",
+     "E2": "=IF(A2&C2=\"\",\"\",IF(ISNUMBER(F2),IF(F2<=INT($H$1)+90,\"处理\",\"\"),\"处理\"))"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "F2": "=SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(TRIM(C2),\" \",\"\"),\".\",\"-\"),\"/\",\"-\"),\"．\",\"-\"),\"／\",\"-\"),\"－\",\"-\")",
+     "G2": "=IF(ISNUMBER(C2),INT(C2),IFERROR(IF(LEN(F2)-LEN(SUBSTITUTE(F2,\"-\",\"\"))=2,IF(AND(LEN(TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),1,50)))=4,YEAR(DATE(--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),1,50)),--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),51,50)),--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),101,50))))=--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),1,50)),MONTH(DATE(--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),1,50)),--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),51,50)),--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),101,50))))=--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),51,50)),DAY(DATE(--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),1,50)),--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),51,50)),--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),101,50))))=--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),101,50))),DATE(--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),1,50)),--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),51,50)),--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),101,50))),\"\"),IF(LEN(F2)-LEN(SUBSTITUTE(F2,\"-\",\"\"))=1,IF(AND(LEN(TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),1,50)))=4,--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),1,50))>=1900,--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),51,50))>=1,--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),51,50))<=12),DATE(--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),1,50)),--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),51,50))+1,0),IF(AND(LEN(TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),51,50)))=4,--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),51,50))>=1900,--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),1,50))>=1,--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),1,50))<=12),DATE(--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),51,50)),--TRIM(MID(SUBSTITUTE(F2,\"-\",REPT(\" \",50)),1,50))+1,0),\"\")),\"\")),\"\"))",
+     "E2": "=IF(COUNTA(A2:D2)=0,\"\",IF(OR(G2=\"\",NOT(ISNUMBER($H$1))),\"处理\",IF(G2<=INT($H$1)+90,\"处理\",\"\")))"
+    },
+    "right": true
+   }
+  ]
+ },
+ "fines": {
+  "ask": "我是小区图书室的志愿者，月底要算每个读者欠多少逾期费：每册每天罚 0.1 元，逾期天数是实还日减应还日，提前还、当天还都不罚。算错了读者会来争。\n\n这张表在我的 Excel 2016 里（没有 LET、FILTER、XLOOKUP、TEXTSPLIT 这些新函数）。A 列读者，B 列借出日，C 列应还日，D 列实还日，都是正常的日期格式，一行一册书，大约 45 行。第 1 行是表头，数据从第 2 行开始。H 列从 H2 往下，我已经把每位读者的名字各写了一遍。\n\n前几行：\n{{the first rows of a table, every way of writing in them}}\n\n请写公式：I2 是 H2 这位读者一共要付多少元，往下拉。需要辅助列就用 E、F、G 列，也从第 2 行开始往下拉。公式里用英文的引号和逗号。",
+  "form": "最后一行只写 JSON，把每个公式放在它所在的格子名下面：{\"formulas\": {\"I2\": \"=……\"}}",
+  "written": [
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "E2": "=MAX(0,D2-C2)",
+     "F2": "=E2*0.1",
+     "I2": "=ROUND(SUMIF($A$2:$A$200,H2,$F$2:$F$200),2)"
+    },
+    "right": true
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "E2": "=ROUND(MAX(0,D2-C2)*0.1,2)",
+     "I2": "=ROUND(SUMIF($A$2:$A$200,H2,$E$2:$E$200),2)"
+    },
+    "right": true
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "E2": "=MAX(0,D2-C2)",
+     "F2": "=ROUND(E2*0.1,2)",
+     "I2": "=ROUND(SUMIF($A$2:$A$500,H2,$F$2:$F$500),2)"
+    },
+    "right": true
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "E2": "=MAX(0,D2-C2)",
+     "F2": "=ROUND(E2*0.1,1)",
+     "I2": "=ROUND(SUMIF($A$2:$A$200,H2,$F$2:$F$200),1)"
+    },
+    "right": true
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "E2": "=MAX(0,D2-C2)",
+     "F2": "=E2*0.1",
+     "I2": "=ROUND(SUMIF($A$2:$A$500,H2,$F$2:$F$500),1)"
+    },
+    "right": true
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "E2": "=MAX(0,D2-C2)",
+     "F2": "=ROUND(E2*0.1,1)",
+     "I2": "=ROUND(SUMIF($A$2:$A$200,H2,$F$2:$F$200),1)"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "E2": "=MAX(0,D2-C2)",
+     "I2": "=ROUND(SUMIF($A$2:$A$200,H2,$E$2:$E$200)*0.1,2)"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "E2": "=IF(D2=\"\",0,MAX(0,D2-C2))",
+     "I2": "=IF(H2=\"\",\"\",ROUND(SUMIF($A$2:$A$200,H2,$E$2:$E$200)*0.1,2))"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "E2": "=IF(OR(C2=\"\",D2=\"\"),0,MAX(0,D2-C2))",
+     "G2": "=IF(D2=\"\",\"未还\",IF(D2>TODAY(),\"实还日晚于今天，请核对\",\"\"))",
+     "I2": "=ROUND(SUMIF($A$2:$A$200,H2,$E$2:$E$200)*0.1,2)"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "E2": "=IF(OR(C2=\"\",D2=\"\"),0,MAX(0,D2-C2))",
+     "I2": "=IF(H2=\"\",\"\",ROUND(SUMIF($A$2:$A$1000,H2,$E$2:$E$1000)*0.1,2))"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "E2": "=IF(D2=\"\",0,MAX(0,D2-C2))",
+     "I2": "=ROUND(SUMIF($A$2:$A$200,H2,$E$2:$E$200)*0.1,2)"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "E2": "=IF(D2=\"\",\"\",MAX(0,D2-C2))",
+     "I2": "=ROUND(SUMIF($A$2:$A$200,H2,$E$2:$E$200)*0.1,2)"
+    },
+    "right": true
+   }
+  ]
+ },
+ "absence": {
+  "ask": "我是健身房前台，每周一要从打卡表里找出过去两周一次都没来的会员，打电话回访。过去两周是指今天之前的 14 天，不含今天；表里没有任何日期的会员也要找出来。漏掉的人可能就退卡了。\n\n这张表在我的 Excel 2016 里（没有 LET、FILTER、XLOOKUP、TEXTSPLIT 这些新函数）。A 列会员，B 列是他过去 30 天的到店日期，写在一个格子里，用逗号隔开，只有月和日，顺序是乱的；一次没来的是空白。第 1 行是表头，数据从第 2 行开始。H1 是今天的日期（周一）。\n\n前几行：\n{{the first rows of a table, every way of writing in them}}\n\n请写公式：C2 显示“回访”或者空白，往下拉到最后一行。需要辅助列就用 D、E 列，也从第 2 行开始往下拉。公式里用英文的引号和逗号。",
+  "form": "最后一行只写 JSON，把每个公式放在它所在的格子名下面：{\"formulas\": {\"C2\": \"=……\"}}",
+  "written": [
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "C2": "=IF(SUMPRODUCT(--ISNUMBER(FIND(\",\"&TEXT($H$1-ROW($1:$14),\"mm-dd\")&\",\",\",\"&SUBSTITUTE(B2,\" \",\"\")&\",\")))=0,\"回访\",\"\")"
+    },
+    "right": true
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "C2": "=IF($A2=\"\",\"\",IF(SUMPRODUCT(--ISNUMBER(SEARCH(\",\"&TEXT($H$1-ROW($A$1:$A$14),\"mm-dd\")&\",\",\",\"&SUBSTITUTE($B2,\" \",\"\")&\",\")))=0,\"回访\",\"\"))"
+    },
+    "right": true
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "C2": "=IF(SUMPRODUCT(--ISNUMBER(SEARCH(\",\"&TEXT(MONTH(H$1-ROW($1:$14)),\"00\")&\"-\"&TEXT(DAY(H$1-ROW($1:$14)),\"00\")&\",\",\",\"&SUBSTITUTE(B2,\" \",\"\")&\",\")))=0,\"回访\",\"\")"
+    },
+    "right": false,
+    "faults": [
+     "0 of 12 tables right",
+     "week1: 32 too many",
+     "week2: 30 too many",
+     "week3: 27 too many",
+     "week4: 24 too many",
+     "week5: 35 too many",
+     "week6: 29 too many",
+     "week7: 26 too many",
+     "week8: 31 too many",
+     "week9: 28 too many",
+     "week10: 25 too many",
+     "week11: 33 too many",
+     "week12: 29 too many"
+    ]
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "C2": "=IF($A2=\"\",\"\",IF(SUMPRODUCT(--ISNUMBER(SEARCH(TEXT($H$1-{1,2,3,4,5,6,7,8,9,10,11,12,13,14},\"mm-dd\"),B2)))>0,\"\",\"回访\"))"
+    },
+    "right": true
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "C2": "=IF(SUMPRODUCT(--ISNUMBER(SEARCH(\",\"&TEXT($H$1-ROW($1:$14),\"mm-dd\")&\",\",\",\"&SUBSTITUTE(B2,\" \",\"\")&\",\")))=0,\"回访\",\"\")"
+    },
+    "right": true
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "C2": "=IF(SUMPRODUCT(--ISNUMBER(SEARCH(\",\"&TEXT($H$1-{1,2,3,4,5,6,7,8,9,10,11,12,13,14},\"mm-dd\")&\",\",\",\"&SUBSTITUTE(B2,\" \",\"\")&\",\")))=0,\"回访\",\"\")"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "C2": "=IF(OR($A2=\"\",$H$1=\"\"),\"\",IF(SUMPRODUCT(--ISNUMBER(SEARCH(\",\"&MONTH($H$1-ROW(INDIRECT(\"1:14\")))&\"-\"&DAY($H$1-ROW(INDIRECT(\"1:14\")))&\",\",D2)))=0,\"回访\",\"\"))",
+     "D2": "=IF(ISNUMBER(B2),\",\"&MONTH(B2)&\"-\"&DAY(B2)&\",\",SUBSTITUTE(SUBSTITUTE(\",\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B2,\"，\",\",\"),\"、\",\",\"),\" \",\"\"),CHAR(160),\"\"),\"/\",\"-\"),\".\",\"-\")&\",\",\",0\",\",\"),\"-0\",\"-\"))"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "C2": "=IF(A2=\"\",\"\",IF(SUMPRODUCT(--ISNUMBER(FIND(\",\"&TEXT(INT($H$1)-ROW($A$1:$A$14),\"mm-dd\")&\",\",\",\"&SUBSTITUTE(SUBSTITUTE(B2,\"，\",\",\"),\" \",\"\")&\",\"))),\"\",\"回访\"))"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "C2": "=IF(A2=\"\",\"\",IF(E2=0,\"回访\",\"\"))",
+     "D2": "=\",\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B2,\" \",\"\"),\"，\",\",\"),\"、\",\",\"),\"/\",\"-\")&\",\"",
+     "E2": "=SUMPRODUCT(--ISNUMBER(SEARCH(\",\"&TEXT($H$1-{1,2,3,4,5,6,7,8,9,10,11,12,13,14},\"mm-dd\")&\",\",D2)))+SUMPRODUCT(--ISNUMBER(SEARCH(\",\"&TEXT($H$1-{1,2,3,4,5,6,7,8,9,10,11,12,13,14},\"m-d\")&\",\",D2)))"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "C2": "=IF(OR(A2=\"\",$H$1=\"\"),\"\",IF(SUMPRODUCT(ISNUMBER(SEARCH(\",\"&TEXT($H$1-{1,2,3,4,5,6,7,8,9,10,11,12,13,14},{\"mm-dd\";\"m-d\"})&\",\",\",\"&SUBSTITUTE(SUBSTITUTE(IF(ISNUMBER(B2),TEXT(B2,\"mm-dd\"),B2),\" \",\"\"),\"，\",\",\")&\",\"))*1)>0,\"\",\"回访\"))"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "C2": "=IF(A2=\"\",\"\",IF(SUMPRODUCT(--ISNUMBER(SEARCH(\",\"&TEXT(INT($H$1)-{1;2;3;4;5;6;7;8;9;10;11;12;13;14},\"mm-dd\")&\",\",\",\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B2,\" \",\"\"),\"，\",\",\"),\"、\",\",\")&\",\"))),\"\",\"回访\"))"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "C2": "=IF(A2=\"\",\"\",IF(SUMPRODUCT(--ISNUMBER(FIND(\",\"&TEXT($H$1-{1,2,3,4,5,6,7,8,9,10,11,12,13,14},\"mm-dd\")&\",\",D2)))=0,\"回访\",\"\"))",
+     "D2": "=IF(ISNUMBER(B2),\",\"&TEXT(B2,\"mm-dd\")&\",\",\",\"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B2,\" \",\"\"),\"，\",\",\"),CHAR(160),\"\")&\",\")"
+    },
+    "right": true
+   }
+  ]
+ },
+ "rent": {
+  "ask": "我有 12 间出租屋，想看每个租客现在一共欠多少租金、折合几个月。欠款是月租乘 11 减去 1 到 11 月实收的总和；欠几个月是欠款除以月租，保留 1 位小数；多交了的，两个都写 0。数错了要么多催要么漏催。\n\n这张表在我的 Excel 2016 里（没有 LET、FILTER、XLOOKUP、TEXTSPLIT 这些新函数）。A 列房号，B 列月租，C 到 M 列是 1 月到 11 月每月实收，0 就是没交。第 1 行是表头，数据从第 2 行开始。\n\n前几行：\n{{the first rows of a table, every way of writing in them}}\n\n请写公式：N2 是欠款，O2 是欠几个月，都往下拉到最后一行。公式里用英文的引号和逗号。",
+  "form": "最后一行只写 JSON，把每个公式放在它所在的格子名下面：{\"formulas\": {\"N2\": \"=……\", \"O2\": \"=……\"}}",
+  "written": [
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "N2": "=MAX(0,B2*11-SUM(C2:M2))",
+     "O2": "=IF(N2=0,0,ROUND(N2/B2,1))"
+    },
+    "right": true
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "N2": "=MAX(0,B2*11-SUM(C2:M2))",
+     "O2": "=ROUND(N2/B2,1)"
+    },
+    "right": true
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "N2": "=MAX(0,B2*11-SUM(C2:M2))",
+     "O2": "=ROUND(N2/B2,1)"
+    },
+    "right": true
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "N2": "=MAX(0,B2*11-SUM(C2:M2))",
+     "O2": "=ROUND(N2/B2,1)"
+    },
+    "right": true
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "N2": "=MAX(0,B2*11-SUM(C2:M2))",
+     "O2": "=ROUND(N2/B2,1)"
+    },
+    "right": true
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "N2": "=MAX(0,B2*11-SUM(C2:M2))",
+     "O2": "=IF(N2=0,0,ROUND(N2/B2,1))"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "N2": "=MAX(0,B2*11-SUM(C2:M2))",
+     "O2": "=IF(B2=0,0,ROUND(N2/B2,1))"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "N2": "=MAX(0,ROUND(B2*11-SUM(C2:M2),2))",
+     "O2": "=IF(B2>0,ROUND(N2/B2,1),0)"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "N2": "=MAX(B2*11-SUM(C2:M2),0)",
+     "O2": "=IF(B2>0,ROUND(N2/B2,1),0)"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "N2": "=MAX(0,B2*11-SUM(C2:M2))",
+     "O2": "=IF(B2>0,ROUND(N2/B2,1),0)"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "N2": "=MAX(0,B2*11-SUM(C2:M2))",
+     "O2": "=IF(B2=0,0,ROUND(N2/B2,1))"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "N2": "=MAX(0,B2*11-SUM(C2:M2))",
+     "O2": "=IF(B2>0,ROUND(N2/B2,1),0)"
+    },
+    "right": true
+   }
+  ]
+ },
+ "circuit": {
+  "ask": "我是装修公司的水电工，每接一套房子都要核一次电路负载：全屋 8 路，每路的功率上限是额定电流乘 220。我要知道每一路超出上限多少瓦，没超或者刚好等于上限就是 0。算错了，轻则跳闸，重则起火。\n\n这张表在我的 Excel 2016 里（没有 LET、FILTER、XLOOKUP、TEXTSPLIT 这些新函数）。A 列设备，B 列功率（文本，有 W 也有 kW，有的带“×几台”），C 列接在哪一路，大约 60 行。第 1 行是表头，数据从第 2 行开始。G2 到 G9 是“第1路”到“第8路”，H2 到 H9 是这一路的额定电流，只有数字。\n\n前几行：\n{{the first rows of a table, every way of writing in them}}\n\n请写公式：I2 是 G2 这一路超出多少瓦，往下拉到 I9。需要辅助列就用 D、E、F 列，也从第 2 行开始往下拉。公式里用英文的引号和逗号。",
+  "form": "最后一行只写 JSON，把每个公式放在它所在的格子名下面：{\"formulas\": {\"I2\": \"=……\"}}",
+  "written": [
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "D2": "=IFERROR(IF(ISNUMBER(SEARCH(\"kW\",B2)),VALUE(LEFT(B2,SEARCH(\"kW\",B2)-1))*1000,VALUE(LEFT(B2,SEARCH(\"W\",B2)-1))),0)",
+     "E2": "=IFERROR(VALUE(SUBSTITUTE(MID(B2,SEARCH(\"×\",B2)+1,10),\"台\",\"\")),1)",
+     "F2": "=D2*E2",
+     "I2": "=MAX(0,SUMIF($C$2:$C$200,G2,$F$2:$F$200)-H2*220)",
+     "I3": "=MAX(0,SUMIF($C$2:$C$200,G3,$F$2:$F$200)-H3*220)",
+     "I4": "=MAX(0,SUMIF($C$2:$C$200,G4,$F$2:$F$200)-H4*220)",
+     "I5": "=MAX(0,SUMIF($C$2:$C$200,G5,$F$2:$F$200)-H5*220)",
+     "I6": "=MAX(0,SUMIF($C$2:$C$200,G6,$F$2:$F$200)-H6*220)",
+     "I7": "=MAX(0,SUMIF($C$2:$C$200,G7,$F$2:$F$200)-H7*220)",
+     "I8": "=MAX(0,SUMIF($C$2:$C$200,G8,$F$2:$F$200)-H8*220)",
+     "I9": "=MAX(0,SUMIF($C$2:$C$200,G9,$F$2:$F$200)-H9*220)"
+    },
+    "right": true
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "D2": "=IF(ISNUMBER(SEARCH(\"×\",B2)),VALUE(MID(B2,SEARCH(\"×\",B2)+1,SEARCH(\"台\",B2)-SEARCH(\"×\",B2)-1)),1)",
+     "E2": "=VALUE(SUBSTITUTE(SUBSTITUTE(TRIM(LEFT(B2,IF(ISNUMBER(SEARCH(\"×\",B2)),SEARCH(\"×\",B2)-1,LEN(B2)))),\"kW\",\"\"),\"W\",\"\"))*IF(ISNUMBER(SEARCH(\"kW\",B2)),1000,1)",
+     "F2": "=D2*E2",
+     "I2": "=MAX(0,SUMIF($C$2:$C$200,G2,$F$2:$F$200)-H2*220)"
+    },
+    "right": true
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "D2": "=VALUE(LEFT(B2,MIN(IFERROR(SEARCH(\"k\",B2),99),IFERROR(SEARCH(\"w\",B2),99))-1))*IF(ISNUMBER(SEARCH(\"k\",B2)),1000,1)",
+     "E2": "=IFERROR(VALUE(SUBSTITUTE(MID(B2,SEARCH(\"×\",B2)+1,9),\"台\",\"\")),1)",
+     "F2": "=D2*E2",
+     "I2": "=MAX(0,SUMIF($C$2:$C$200,G2,$F$2:$F$200)-H2*220)"
+    },
+    "right": true
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "D2": "=IF(B2=\"\",0,VALUE(LEFT(B2,MIN(IFERROR(SEARCH(\"k\",B2),99),IFERROR(SEARCH(\"w\",B2),99),IFERROR(SEARCH(\"×\",B2),99))-1))*IF(ISNUMBER(SEARCH(\"k\",B2)),1000,1))",
+     "E2": "=IF(ISNUMBER(SEARCH(\"×\",B2)),VALUE(MID(B2,SEARCH(\"×\",B2)+1,SEARCH(\"台\",B2)-SEARCH(\"×\",B2)-1)),1)",
+     "F2": "=D2*E2",
+     "I2": "=MAX(0,SUMIF($C$2:$C$200,$G2,$F$2:$F$200)-$H2*220)"
+    },
+    "right": true
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "D2": "=TRIM(IF(ISNUMBER(FIND(\"×\",B2)),LEFT(B2,FIND(\"×\",B2)-1),B2))",
+     "E2": "=IF(ISNUMBER(FIND(\"×\",B2)),VALUE(TRIM(SUBSTITUTE(MID(B2,FIND(\"×\",B2)+1,10),\"台\",\"\"))),1)",
+     "F2": "=(IF(ISNUMBER(FIND(\"k\",D2)),VALUE(SUBSTITUTE(D2,\"kW\",\"\"))*1000,VALUE(SUBSTITUTE(D2,\"W\",\"\"))))*E2",
+     "I2": "=MAX(0,SUMIFS($F$2:$F$200,$C$2:$C$200,G2)-H2*220)"
+    },
+    "right": true
+   },
+   {
+    "model": "Haiku 5.5",
+    "formulas": {
+     "D2": "=IFERROR(IF(ISNUMBER(SEARCH(\"k\",B2)),VALUE(TRIM(LEFT(B2,SEARCH(\"k\",B2)-1)))*1000,VALUE(TRIM(LEFT(B2,SEARCH(\"w\",B2)-1)))),0)",
+     "E2": "=IFERROR(VALUE(SUBSTITUTE(TRIM(MID(B2,FIND(\"×\",B2)+1,9)),\"台\",\"\")),1)",
+     "F2": "=D2*E2",
+     "I2": "=MAX(0,SUMIF($C$2:$C$200,G2,$F$2:$F$200)-H2*220)"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "D2": "=IF(TRIM(B2)=\"\",\"\",SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(UPPER(B2),\" \",\"\"),CHAR(160),\"\"),\"X\",\"×\"),\"*\",\"×\"),\"台\",\"\")&\"×1×\")",
+     "E2": "=IF(D2=\"\",\"\",IF(RIGHT(LEFT(D2,FIND(\"×\",D2)-1),2)=\"KW\",1000*LEFT(D2,FIND(\"×\",D2)-3),IF(RIGHT(LEFT(D2,FIND(\"×\",D2)-1),1)=\"W\",--LEFT(D2,FIND(\"×\",D2)-2),NA())))",
+     "F2": "=IF(D2=\"\",0,E2*MID(D2,FIND(\"×\",D2)+1,FIND(\"×\",D2,FIND(\"×\",D2)+1)-FIND(\"×\",D2)-1))",
+     "I2": "=MAX(0,ROUND(SUMPRODUCT((TRIM($C$2:$C$200)=TRIM(G2))*$F$2:$F$200)-H2*220,6))"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "D2": "=IF(TRIM(B2)=\"\",\"\",IF(ISNUMBER(SEARCH(\"kW\",B2)),1000*VALUE(TRIM(LEFT(B2,SEARCH(\"kW\",B2)-1))),VALUE(TRIM(LEFT(B2,SEARCH(\"W\",B2)-1)))))",
+     "E2": "=IF(TRIM(B2)=\"\",\"\",IF(ISNUMBER(FIND(\"×\",SUBSTITUTE(SUBSTITUTE(B2,\"x\",\"×\"),\"X\",\"×\"))),VALUE(TRIM(MID(SUBSTITUTE(SUBSTITUTE(B2,\"x\",\"×\"),\"X\",\"×\"),FIND(\"×\",SUBSTITUTE(SUBSTITUTE(B2,\"x\",\"×\"),\"X\",\"×\"))+1,FIND(\"台\",SUBSTITUTE(SUBSTITUTE(B2,\"x\",\"×\"),\"X\",\"×\")&\"台\",FIND(\"×\",SUBSTITUTE(SUBSTITUTE(B2,\"x\",\"×\"),\"X\",\"×\")))-FIND(\"×\",SUBSTITUTE(SUBSTITUTE(B2,\"x\",\"×\"),\"X\",\"×\"))-1))),1))",
+     "F2": "=IF(TRIM(B2)=\"\",\"\",D2*E2)",
+     "I2": "=MAX(0,SUMPRODUCT(--(TRIM($C$2:$C$200)=TRIM(G2)),$F$2:$F$200)-H2*220)"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "D2": "=IF(TRIM(B2)=\"\",\"\",SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(UPPER(B2),\" \",\"\"),\"　\",\"\"),\"X\",\"×\"),\"*\",\"×\"))",
+     "E2": "=IF(D2=\"\",\"\",-LOOKUP(1,-LEFT(D2,{1,2,3,4,5,6,7,8,9}))*IF(ISNUMBER(FIND(\"KW\",LEFT(D2,FIND(\"×\",D2&\"×\")-1))),1000,1))",
+     "F2": "=IF(D2=\"\",\"\",E2*IF(ISNUMBER(FIND(\"×\",D2)),-LOOKUP(1,-LEFT(MID(D2,FIND(\"×\",D2)+1,99),{1,2,3,4,5,6})),1))",
+     "I2": "=MAX(0,ROUND(SUMPRODUCT((TRIM($C$2:$C$200)=TRIM(G2))*1,$F$2:$F$200)-H2*220,2))"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "D2": "=TRIM(C2)",
+     "E2": "=IF(TRIM(B2)=\"\",\"\",IF(MID(SUBSTITUTE(UPPER(B2),\" \",\"\"),FIND(\"W\",SUBSTITUTE(UPPER(B2),\" \",\"\"))-1,1)=\"K\",LEFT(SUBSTITUTE(UPPER(B2),\" \",\"\"),FIND(\"W\",SUBSTITUTE(UPPER(B2),\" \",\"\"))-2)*1000,LEFT(SUBSTITUTE(UPPER(B2),\" \",\"\"),FIND(\"W\",SUBSTITUTE(UPPER(B2),\" \",\"\"))-1)*1))",
+     "F2": "=IF(E2=\"\",\"\",E2*IF(ISNUMBER(FIND(\"×\",SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B2,\"x\",\"×\"),\"X\",\"×\"),\"*\",\"×\"))),--TRIM(SUBSTITUTE(MID(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B2,\"x\",\"×\"),\"X\",\"×\"),\"*\",\"×\"),FIND(\"×\",SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(B2,\"x\",\"×\"),\"X\",\"×\"),\"*\",\"×\"))+1,99),\"台\",\"\")),1))",
+     "I2": "=MAX(0,SUMIF($D$2:$D$200,TRIM(G2),$F$2:$F$200)-H2*220)"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "D2": "=IF(TRIM(B2)=\"\",\"\",IF(UPPER(MID(B2,SEARCH(\"W\",B2)-1,1))=\"K\",--TRIM(LEFT(B2,SEARCH(\"W\",B2)-2))*1000,--TRIM(LEFT(B2,SEARCH(\"W\",B2)-1))))",
+     "E2": "=IF(TRIM(B2)=\"\",\"\",IF(ISNUMBER(FIND(\"×\",SUBSTITUTE(SUBSTITUTE(UPPER(B2),\"X\",\"×\"),\"*\",\"×\"))),--TRIM(MID(SUBSTITUTE(SUBSTITUTE(UPPER(B2),\"X\",\"×\"),\"*\",\"×\"),FIND(\"×\",SUBSTITUTE(SUBSTITUTE(UPPER(B2),\"X\",\"×\"),\"*\",\"×\"))+1,IFERROR(FIND(\"台\",B2),LEN(B2)+1)-FIND(\"×\",SUBSTITUTE(SUBSTITUTE(UPPER(B2),\"X\",\"×\"),\"*\",\"×\"))-1)),1))",
+     "F2": "=IF(D2=\"\",0,D2*E2)",
+     "I2": "=MAX(0,ROUND(SUMPRODUCT(--(TRIM($C$2:$C$200)=TRIM(G2)),$F$2:$F$200)-H2*220,2))"
+    },
+    "right": true
+   },
+   {
+    "model": "Opus 5.5",
+    "formulas": {
+     "D2": "=IF(TRIM(B2)=\"\",0,IF(ISNUMBER(FIND(\"KW\",SUBSTITUTE(UPPER(IFERROR(LEFT(B2,FIND(\"×\",B2)-1),B2)),\" \",\"\"))),--SUBSTITUTE(SUBSTITUTE(UPPER(IFERROR(LEFT(B2,FIND(\"×\",B2)-1),B2)),\" \",\"\"),\"KW\",\"\")*1000,--SUBSTITUTE(SUBSTITUTE(UPPER(IFERROR(LEFT(B2,FIND(\"×\",B2)-1),B2)),\" \",\"\"),\"W\",\"\")))",
+     "E2": "=IF(ISNUMBER(FIND(\"×\",B2)),--SUBSTITUTE(SUBSTITUTE(MID(B2,FIND(\"×\",B2)+1,99),\"台\",\"\"),\" \",\"\"),1)",
+     "F2": "=IF(TRIM(B2)=\"\",0,D2*E2)",
+     "I2": "=MAX(0,ROUND(SUMPRODUCT((TRIM($C$2:$C$200)=TRIM(G2))*$F$2:$F$200),2)-H2*220)"
+    },
+    "right": true
+   }
+  ]
+ }
+}

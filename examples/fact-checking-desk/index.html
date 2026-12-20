@@ -307,46 +307,100 @@ footer{color:var(--soft);font-size:14px;margin-top:clamp(36px,5vw,60px);max-widt
 </script>
 <script>
 /* stamps:start */
-// Two lanes ran the same tasks. Count where they differ, and how often luck alone would make a gap this big
-// (a two-sided exact sign test; tasks marked "-" could not be judged and are left out).
+// One character a task: 1 right, 0 wrong, x asked and no answer came, - not asked.
+// Two lanes ran the same tasks. Count where they differ, and how often luck alone would make a gap this big (a two-sided
+// exact sign test). An answer that never came is a failure like any other: whoever needed it hasn't got it. Only what
+// wasn't asked is left out.
 function luck(a, b) {
-  let up = 0, down = 0, tail = 0, c = 1
-  for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i] !== "-" && b[i] !== "-" && a[i] !== b[i]) a[i] === "1" ? up++ : down++
+  let up = 0, down = 0, both = 0, tail = 0, c = 1
+  for (let i = 0; i < Math.min(a.length, b.length); i++) {
+    if (a[i] === "-" || b[i] === "-") continue
+    both++
+    if ((a[i] === "1") !== (b[i] === "1")) a[i] === "1" ? up++ : down++
+  }
   const n = up + down
   for (let j = 0; j <= n; j++) {
     if (j) c = (c * (n - j + 1)) / j
     if (j >= Math.max(up, down)) tail += c
   }
-  return { up, down, p: n ? Math.min(1, (2 * tail) / 2 ** n) : 1 }
+  return { up, down, both, p: n ? Math.min(1, (2 * tail) / 2 ** n) : 1 }
 }
-// One model's race, stamped. The feature has two rivals: the AI alone, and the AI with one good sentence.
-function judge(run) {
-  const rate = (s) => { const seen = [...s].filter((x) => x !== "-"); return seen.length ? seen.filter((x) => x === "1").length / seen.length : 0 }
-  if (!run || !run.alone || !run.feature) return { stamp: "unproven", why: "not raced" }
+// Cheaper only counts when the answers stay as good, and a few tasks can't show that. True when so few spoiled answers
+// would be a surprise (5%) for a feature that spoils one in ten. Without a single slip, that takes 29 tasks.
+function asGood({ down, both }) {
+  let chance = 0, term = 0.9 ** both
+  for (let k = 0; k <= down; k++) {
+    chance += term
+    term *= (both - k) / (k + 1) / 9
+  }
+  return chance <= 0.05
+}
+// Every task right, six at the least. Nothing can beat that.
+function flawless(s) { return /^1{6,}$/.test(s || "") }
+// Good enough, and out of reach: every task asked, enough of them right, and fewer than six slips. It takes six tasks that
+// go one way to show that something is better, so on these tasks nothing can be shown to beat it.
+function holds(s, enough) {
+  const slips = [...(s || "-")].filter((x) => x !== "1").length
+  return !(s || "-").includes("-") && s.length >= 6 && slips < 6 && (s.length - slips) / s.length >= (enough || 0.9)
+}
+// One model's race, stamped. The feature has two rivals: the AI alone, and the AI with one good sentence. Being better isn't
+// enough. A stamp that says "hand it over" or "build it" also says that the job gets done: nine in ten right, or as many as
+// the race asks for ("enough"). Saving tokens counts only where that was the goal from the start ("goal": "cheaper").
+function judge(run, race) {
+  const enough = (race && race.enough) || 0.9, saving = Boolean(race && race.goal === "cheaper")
+  const unproven = (why) => ({ stamp: "unproven", why })
+  const rate = (s) => { const asked = [...s].filter((x) => x !== "-").length; return asked ? [...s].filter((x) => x === "1").length / asked : 0 }
+  const good = (s) => Boolean(s) && rate(s) >= enough
+  if (!run || (saving && !run.feature)) return unproven("not raced")
   const against = (rival) => {
     const d = luck(run.feature, run[rival])
     const cost = run.tokens || {}
-    const cheaper = cost.feature > 0 && cost[rival] > 0 && cost.feature <= 0.7 * cost[rival]
-    return { more: d.p <= 0.05 && d.up > d.down, less: d.p <= 0.05 && d.down > d.up, cheaper, level: rate(run[rival]) >= rate(run.feature) - 0.05 }
+    const cheap = saving && cost.feature > 0 && cost[rival] > 0 && cost.feature <= 0.7 * cost[rival] && good(run.feature)
+    return { both: d.both, more: d.p <= 0.05 && d.up > d.down, less: d.p <= 0.05 && d.down > d.up, cheaper: cheap && asGood(d), perhaps: cheap && rate(run.feature) >= rate(run[rival]) - 0.05, level: rate(run[rival]) >= rate(run.feature) - 0.05 }
   }
   const beats = (d) => d.more || (d.cheaper && !d.less)
-  const a = against("alone")
-  if (a.less) return { stamp: "harm", why: "fewer right" }
-  if (!beats(a)) {
-    if (rate(run.alone) < 0.6) return { stamp: "unproven", why: "both struggle" }
-    return a.level ? { stamp: "alone", why: "" } : { stamp: "unproven", why: "too close" }
+  const a = run.feature && run.alone ? against("alone") : null
+  if (a && a.both >= 6 && a.less) return { stamp: "harm", why: "fewer right" }
+  // A flawless rival settles it, whether the feature ran or not. So a race that ends early says the same as one run in full.
+  if (!saving && flawless(run.alone)) return { stamp: "alone", why: "all right" }
+  if (!saving && flawless(run.sentence)) return { stamp: "sentence", why: "all right" }
+  if (!run.alone) return unproven("not raced")
+  const firm = ["alone", "sentence"].filter((lane) => !saving && holds(run[lane], enough)).sort((x, y) => rate(run[y]) - rate(run[x]))[0]
+  if (firm) return { stamp: firm, why: "enough" }
+  if (!a) return unproven((run.alone + (run.sentence || "")).includes("-") ? "cut short" : "stopped")
+  if (a.both < 6) return unproven("too few")
+  if (beats(a)) {
+    if (!run.sentence) return unproven("one rival missing")
+    const s = against("sentence")
+    if (s.both < 6) return unproven("too few")
+    if (beats(s)) return good(run.feature) ? { stamp: "needed", why: a.more ? "more right" : "cheaper" } : unproven("helps")
+    if (s.level && good(run.sentence)) return { stamp: "sentence", why: "" }
+    return unproven(good(run.feature) ? "too close" : "helps")
   }
-  if (!run.sentence) return { stamp: "unproven", why: "one rival missing" }
-  const s = against("sentence")
-  if (beats(s)) return { stamp: "needed", why: a.more ? "more right" : "cheaper" }
-  return s.level ? { stamp: "sentence", why: "" } : { stamp: "unproven", why: "too close" }
+  // The feature didn't help and the sentence did: that is an answer too.
+  const told = run.sentence ? luck(run.sentence, run.alone) : { p: 1 }
+  if (told.p <= 0.05 && told.up > told.down) return good(run.sentence) ? { stamp: "sentence", why: "" } : unproven("helps")
+  if (!good(run.alone)) return unproven(good(run.feature) || good(run.sentence) ? "too close" : "both struggle")
+  if (a.perhaps) return unproven("perhaps cheaper")
+  return a.level ? { stamp: "alone", why: "" } : unproven("too close")
 }
-// A feature raced on several models gets the stamp of the model that needs it most.
+// A feature raced on several models, small to strong, each of them one that the person can use. If one does the job without
+// the feature, nothing has to be built, and the stamp names that model: a flawless one before the best of the good ones, the
+// smaller first. Otherwise the model that needs the feature most decides.
 function stampOf(feature) {
-  if (feature.for === "people") return { stamp: "people", why: "" }
-  const runs = feature.race && feature.race.runs && feature.race.runs.length ? feature.race.runs : [null]
+  if (feature.for === "people") return { stamp: "people", why: "", model: "" }
+  const race = feature.race || {}
+  const runs = race.runs && race.runs.length ? race.runs : [null]
+  const all = runs.map((run) => ({ ...judge(run, race), model: (run && run.model) || "" }))
+  if (runs.length > 1 && race.goal !== "cheaper") {
+    const first = runs.find((run) => flawless(run.alone) || flawless(run.sentence))
+    if (first) return { stamp: flawless(first.alone) ? "alone" : "sentence", why: "all right", model: first.model || "" }
+    const right = (v) => { const s = runs.find((run) => run.model === v.model)[v.stamp]; return s.split("1").length / s.length }
+    const without = all.filter((v) => v.stamp === "alone" || v.stamp === "sentence").sort((x, y) => right(y) - right(x))[0]
+    if (without) return without
+  }
   const order = ["needed", "sentence", "unproven", "harm", "alone"]
-  return runs.map(judge).sort((x, y) => order.indexOf(x.stamp) - order.indexOf(y.stamp))[0]
+  return all.sort((x, y) => order.indexOf(x.stamp) - order.indexOf(y.stamp))[0]
 }
 /* stamps:end */
 </script>
@@ -355,29 +409,31 @@ function stampOf(feature) {
 const T = {
   en: {
     stamp: { needed: "NEEDED", sentence: "ONE SENTENCE WILL DO", alone: "THE AI DOES IT", harm: "GETS IN THE WAY", unproven: "NOT PROVEN", people: "ASK PEOPLE" },
-    why: { "not raced": "Not raced yet.", "both struggle": "Neither side does well yet.", "too close": "Too close to call. It needs more tasks.", "one rival missing": "It beat the AI alone. One good sentence hasn't been tried yet.", "fewer right": "The AI got fewer right with it.", "more right": "More right than both rivals.", cheaper: "As good as both rivals, for at least 30% less." },
-    rule: { needed: "It beats the AI on its own and the AI with one good sentence: more right, or as good for at least 30% fewer tokens.", sentence: "It beats the AI alone, but one good sentence does as well. Ship the sentence.", alone: "The AI does as well without it, for about the same cost.", harm: "The AI does worse with it.", unproven: "Not raced, or the race didn't settle it. An opinion doesn't count.", people: "The experience is the point: a game, a video, a personal site. Only people can judge it." },
+    why: { "not raced": "Not raced yet.", "both struggle": "Neither side does well yet.", "too close": "Too close to call. It needs more tasks.", "one rival missing": "It beat the AI alone. One good sentence hasn't been tried yet.", helps: "It helps, but not enough to rely on: too few came out right.", "fewer right": "The AI got fewer right with it.", "more right": "More right than both rivals.", cheaper: "Shown to be as good as both rivals, for at least 30% less.", "perhaps cheaper": "It costs less. Showing that it is as good takes more tasks: 29 without a slip.", "too few": "Fewer than 6 tasks could be judged.", "all right": "Every task right. Nothing can beat that.", enough: "Good enough, with fewer than six slips. On these tasks nothing can be shown to beat that.", stopped: "It slipped now and then. The race ended because another model got everything right.", "cut short": "The race reached its limit before it was settled." },
+    rule: { needed: "It beats the AI on its own and the AI with one good sentence, and gets at least nine in ten right. Where saving was the goal: shown to be as good for at least 30% fewer tokens.", sentence: "With one good sentence the AI gets the job done as well as with the feature. Ship the sentence.", alone: "The AI gets the job done on its own, as well as with the feature.", harm: "The AI does worse with it.", unproven: "Not raced, not settled, or nobody gets nine in ten right yet. An opinion doesn't count.", people: "The experience is the point: a game, a video, a personal site. Only people can judge it." },
     finding: (n, m) => (m === 1 ? (n ? "This feature is really needed" : "No proof yet that this feature is needed") : n ? `${n} of these ${m} features ${n === 1 ? "is" : "are"} really needed` : `No proof yet that any of these ${m} features is needed`), none: "Only people can judge what is here",
     tally: (r, u, p) => [r && `${r} raced`, u && `${u} not raced yet`, p && `${p} for people to judge`].filter(Boolean).join(", ") + ".",
-    lane: { alone: "The AI on its own", sentence: "With one good sentence", feature: "With the feature" }, bar: ["Alone", "With it"], again: "Race it here, now", running: "Racing…", back: "Show the recorded race",
+    lane: { alone: "The AI on its own", sentence: "With one good sentence", feature: "With the feature" }, bar: ["Alone", "With it", "Sentence"], again: "Race it here, now", running: "Racing…", back: "Show the recorded race",
     luck: (up, down, p) => `Against the AI alone, the feature got ${up} more right and ${down} more wrong. Luck alone would make a gap this big about ${p} of the time.`, level: "Against the AI alone, the feature made no difference on any task.",
     live: (n) => `Just now, in front of you: ${n} tasks, each put to a fresh AI in both lanes. Too few for a stamp. This one is for seeing it happen.`, halted: "The race stopped early: the AI didn't answer. Try again in a minute.", yours: "Runs on your own Claude and uses a little of your plan.",
     raced: "Raced", unproven: "Not raced yet", unprovenSub: "Nobody knows, whatever anyone says. Each has the cheapest test that would settle it.", people: "For people to judge", rules: "How the stamps are worked out", rulesSub: "Code works them out from the right and wrong answers. Neither the AI nor the author can pick one.",
     q1: "Can the AI do it alone?", q2: "Does the AI pick it up by itself?", q3: "What does it save?", not: "Not measured", offered: "times used, when it lay there and nobody mentioned it", tokens: "tokens a task", more: "more", less: "fewer", same: "About the same", seconds: "seconds",
+    unsure: (n) => `Alone, it said ${n === 1 ? "once" : `${n} times`} that it didn't know, instead of guessing.`, lost: (n) => `${n === 1 ? "One answer" : `${n} answers`} never came.`,
     task: "The race", sentence: "The sentence", key: "Who set the answers", found: "Found on the way", next: "Next", limits: "What this doesn't show", cheapest: "Cheapest test", needs: "Needs your yes", old: "Raced over 90 days ago. Newer models may do better: race it again.", changed: "Changed",
     foot: "Made with the ai-demand skill. A race puts every task to a fresh AI in every lane: same model, same words, one thing different.", error: "The data in this page can't be read"
   },
   zh: {
     stamp: { needed: "真需求", sentence: "一句话就够", alone: "AI 自己会", harm: "帮倒忙", unproven: "还没证明", people: "问人才知道" },
-    why: { "not raced": "还没比过。", "both struggle": "两边都还做不好。", "too close": "太接近，分不出来，要加题。", "one rival missing": "赢了单独的 AI，还没和“一句话”比。", "fewer right": "用了它，AI 反而错得更多。", "more right": "比两个对手都对得多。", cheaper: "和两个对手一样对，至少省 30%。" },
-    rule: { needed: "同时赢过单独的 AI 和“加一句话”的 AI：对得更多，或者一样对但至少省 30% 的 token。", sentence: "赢过单独的 AI，但加一句话也一样好。那就只给那句话。", alone: "没有它，AI 做得一样好，花费也差不多。", harm: "用了它，AI 反而更差。", unproven: "没比过，或者比了分不出来。谁的意见都不算数。", people: "图的是体验，比如游戏、视频、个人网站。好不好，只有人说了算。" },
+    why: { "not raced": "还没比过。", "both struggle": "两边都还做不好。", "too close": "太接近，分不出来，要加题。", "one rival missing": "赢了单独的 AI，还没和“一句话”比。", helps: "有帮助，但对得还不够多，靠不住。", "fewer right": "用了它，AI 反而错得更多。", "more right": "比两个对手都对得多。", cheaper: "证明了和两个对手一样准，至少省 30%。", "perhaps cheaper": "更省，但题还太少，证明不了一样准：至少要 29 题不出错。", "too few": "能判分的不到 6 题。", "all right": "每一题都对了，没有什么能赢它。", enough: "够用了，错的不到六题。在这些题上，没有什么能证明比它更好。", stopped: "它偶尔会错。另一个模型全对了，比赛就停了。", "cut short": "还没分出结果，比赛就到了花费上限。" },
+    rule: { needed: "同时赢过单独的 AI 和“加一句话”的 AI，而且十题至少对九题。如果比的是省钱，要证明一样准，还至少省 30% 的 token。", sentence: "加一句话，AI 就能办好，不比用上这个功能差。那就只给那句话。", alone: "AI 自己就能办好，不比用上这个功能差。", harm: "用了它，AI 反而更差。", unproven: "没比过，没分出来，或者谁都还做不到十题对九题。谁的意见都不算数。", people: "图的是体验，比如游戏、视频、个人网站。好不好，只有人说了算。" },
     finding: (n, m) => (m === 1 ? (n ? "这个功能，|真的需要" : "这个功能，|还没证明|真的需要") : n ? `${m} 个功能，|真需要的|有 ${n} 个` : `${m} 个功能，|还没有一个|证明真的需要`), none: "这里的东西，问人才知道",
     tally: (r, u, p) => [r && `比过 ${r} 个`, u && `还没比 ${u} 个`, p && `另有 ${p} 个要问人才知道`].filter(Boolean).join("，") + "。",
-    lane: { alone: "AI 自己", sentence: "只加一句话", feature: "用上这个功能" }, bar: ["AI 自己", "用上它"], again: "现场再比一次", running: "正在比……", back: "看原来那场",
+    lane: { alone: "AI 自己", sentence: "只加一句话", feature: "用上这个功能" }, bar: ["AI 自己", "用上它", "加一句"], again: "现场再比一次", running: "正在比……", back: "看原来那场",
     luck: (up, down, p) => `和单独的 AI 比，用上它多对 ${up} 题，多错 ${down} 题。纯靠运气出现这么大差距的机会约 ${p}。`, level: "和单独的 AI 比，用不用它，每一题的结果都一样。",
     live: (n) => `刚刚当着你的面比的：${n} 道题，每道题、每条跑道都是全新的 AI。题太少，不盖章，只是让你亲眼看一次。`, halted: "比到一半停了：AI 没有回答。过一分钟再试。", yours: "用的是你自己的 Claude，会花一点点额度。",
     raced: "比过的", unproven: "还没比的", unprovenSub: "谁说都不算数，比过才知道。每一个都写了最便宜的测法。", people: "问人才知道", rules: "章是怎么盖的", rulesSub: "由代码按对错题数算出来，AI 和作者都不能自己挑。",
     q1: "AI 自己行不行？", q2: "AI 会不会主动来用？", q3: "省不省？", not: "没测", offered: "次主动用了它（就摆在旁边，没人提醒）", tokens: "token 一题", more: "多花", less: "省下", same: "差不多", seconds: "秒",
+    unsure: (n) => `其中 ${n} 次它老实说不知道，没有乱猜。`, lost: (n) => `有 ${n} 次没交出答案。`,
     task: "怎么比的", sentence: "那一句话", key: "答案谁定的", found: "顺带发现", next: "接下来", limits: "说明不了什么", cheapest: "最便宜的测法", needs: "要你点头", old: "这场比赛超过 90 天了，新模型可能更强，该重比了。", changed: "有变化",
     foot: "用 ai-demand skill 做的。比赛时，每道题在每条跑道上都交给一个全新的 AI：同一个模型，同样的问法，只差一个条件。", error: "这一页的数据读不出来"
   }
@@ -407,7 +463,7 @@ const start = () => {
   $("lead").textContent = [t.tally(raced.length, open.length, people.length), data.lead].filter(Boolean).join(" ")
 
   // The track: the race whose lanes differ most, or the one the data names.
-  const spread = (f) => Math.max(...f.race.runs.map((r) => luck(r.feature, r.alone).up))
+  const spread = (f) => Math.max(...f.race.runs.map((r) => (r.feature ? luck(r.feature, r.alone).up : 0)))
   const star = raced.find((f) => f.id === data.show) || [...raced].sort((a, b) => spread(b) - spread(a))[0]
   if (star) {
     const box = $("race")
@@ -421,13 +477,13 @@ const start = () => {
       const score = (i) => lanes.reduce((s, l, k) => s + (now[l][i] === "1" ? 100 + 2 ** k : 0), 0)
       const order = [...now[lanes[0]]].map((_, i) => i)
       if (!live) order.sort((a, b) => score(b) - score(a))
-      const d = live ? null : luck(run.feature, run.alone)
-      const said = live ? { running: "", done: t.live(order.length), halted: t.halted }[live.state] : d.up + d.down ? t.luck(d.up, d.down, percent(d.p)) : t.level
+      const d = live || !run.feature ? null : luck(run.feature, run.alone)
+      const said = live ? { running: "", done: t.live(order.length), halted: t.halted }[live.state] : !d ? t.why[judge(run, star.race).why] : d.up + d.down ? t.luck(d.up, d.down, percent(d.p)) : t.level
       const busy = live && live.state === "running"
       box.innerHTML = `<h3>${esc(star.name)}</h3><p class="what">${esc(star.what)}</p>
         <div class="models">${star.race.runs.map((r, i) => `<button data-run="${i}" aria-pressed="${!live && r === run}">${esc(r.model)}</button>`).join("")}</div>
         <div class="lanes">${lanes.map((l, k) => { const c = count(now[l].replace(/\?/g, "-")); return `<div class="lane"><span class="no num" aria-hidden="true">${k + 1}</span><div><div class="name">${esc(names[l])}</div><div class="cells" role="img" aria-label="${esc(names[l])}: ${c.right} / ${c.of}">${order.map((i) => `<i class="${now[l][i] === "1" ? "y" : busy && now[l][i] === "?" ? "w" : ""}"></i>`).join("")}</div></div><span class="finish" aria-hidden="true"></span><span class="got num">${c.right}/${live ? now[l].length : c.of}</span></div>` }).join("")}</div>
-        <div class="result">${live ? "" : `<span class="big">${stamp(judge(run).stamp, "seen")}</span>`}<p>${said}</p>${sample && star.live ? `<div><button class="go" id="go" ${busy ? "disabled" : ""}>${busy ? t.running : live ? t.back : t.again}</button>${live ? "" : `<small>${t.yours}</small>`}</div>` : ""}</div>`
+        <div class="result">${live ? "" : `<span class="big">${stamp(judge(run, star.race).stamp, "seen")}</span>`}<p>${said}</p>${sample && star.live ? `<div><button class="go" id="go" ${busy ? "disabled" : ""}>${busy ? t.running : live ? t.back : t.again}</button>${live ? "" : `<small>${t.yours}</small>`}</div>` : ""}</div>`
       for (const b of box.querySelectorAll("[data-run]")) b.onclick = () => { if (!busy) { live = null; run = star.race.runs[+b.dataset.run]; draw() } }
       if ($("go")) $("go").onclick = () => { if (live) { live = null; draw() } else race() }
     }
@@ -463,7 +519,7 @@ const start = () => {
     if (star.live && window.claude && window.claude.use) window.claude.use("sample").then((s) => { sample = s; if (s) draw() }, () => {})
   }
 
-  const bar = (label, s, kind) => { const c = count(s); return `<div class="bar ${kind}"><span>${esc(label)}</span><b style="--w:${c.of ? (100 * c.right) / c.of : 0}%"></b><span class="num">${c.right}/${c.of}</span></div>` }
+  const bar = (label, s, kind) => { const c = count(s), lost = s.split("x").length - 1; return `<div class="bar ${kind}"><span>${esc(label)}</span><b style="--w:${c.of ? (100 * c.right) / c.of : 0}%"></b><span class="num">${c.right}/${c.of}</span></div>${lost ? `<small>${t.lost(lost)}</small>` : ""}` }
   const line = (label, text) => (text ? `<p><b>${label}</b>　${esc(text)}</p>` : "")
   const facts = (f) => {
     const runs = f.race.runs
@@ -471,7 +527,7 @@ const start = () => {
     const priced = runs.find((r) => r.tokens && r.tokens.alone && r.tokens.feature)
     const change = priced ? priced.tokens.feature / priced.tokens.alone - 1 : 0
     return `<div class="facts">
-      <div><h4>${t.q1}</h4>${runs.map((r) => `<small>${esc(r.model)}</small>${bar(t.bar[0], r.alone, "")}${bar(t.bar[1], r.feature, "f")}`).join("")}</div>
+      <div><h4>${t.q1}</h4>${runs.map((r) => `<small>${esc(r.model)}</small>${bar(t.bar[0], r.alone, "")}${r.unsure && r.unsure.alone ? `<small>${t.unsure(r.unsure.alone)}</small>` : ""}${r.feature ? bar(t.bar[1], r.feature, "f") : r.sentence ? bar(t.bar[2], r.sentence, "f") : ""}`).join("")}</div>
       <div><h4>${t.q2}</h4>${offered.times ? `<div class="big-no num">${offered.used}/${offered.times}</div><small>${t.offered}</small>` : `<small>${t.not}</small>`}</div>
       <div><h4>${t.q3}</h4>${priced ? `<div class="big-no num">${Math.abs(change) < 0.1 ? t.same : `${change > 0 ? t.more : t.less} ${Math.round(Math.abs(change) * 100)}%`}</div><small>${esc(priced.model)}: ${number(priced.tokens.alone)} → ${number(priced.tokens.feature)} ${t.tokens}${priced.seconds ? `, ${priced.seconds.alone} → ${priced.seconds.feature} ${t.seconds}` : ""}</small>` : `<small>${t.not}</small>`}</div>
     </div>`
@@ -479,10 +535,10 @@ const start = () => {
   const title = (f) => `<h3>${esc(f.name)}${f.in ? ` <span class="in">${esc(f.in)}</span>` : ""}</h3><p>${esc(f.what)}</p>`
   const changed = (f) => { const past = (data.history || []).filter((h) => h.id === f.id); const a = past[past.length - 2]; return a && past[past.length - 1].stamp === f.result.stamp ? `<p class="note">${t.changed}: ${t.stamp[a.stamp]} (${esc(a.date)}) → ${t.stamp[f.result.stamp]}</p>` : "" }
   const age = (f) => ((new Date(data.date) - new Date(f.race.date)) / 864e5 > 90 ? `<p class="note">${t.old}</p>` : "")
-  const side = (f) => `<div>${stamp(f.result.stamp)}${t.why[f.result.why] ? `<p class="why">${t.why[f.result.why]}</p>` : ""}</div>`
+  const side = (f) => `<div>${stamp(f.result.stamp)}${f.race.runs.length > 1 || t.why[f.result.why] ? `<p class="why">${f.race.runs.length > 1 ? `<b>${esc(f.result.model)}</b><br>` : ""}${t.why[f.result.why] || ""}</p>` : ""}</div>`
 
   $("main").innerHTML =
-    (raced.length ? `<section><h2>${t.raced}</h2>${raced.map((f) => `<article><div class="head"><div>${title(f)}${changed(f)}${age(f)}</div>${side(f)}</div>${facts(f)}${f.do || f.next ? `<p class="do"><b>${t.next}</b>　${esc(f.do || f.next)}</p>` : ""}<div class="lines">${line(t.found, f.found)}${line(t.sentence, f.race.sentence)}</div><div class="lines how">${line(t.task, f.race.task)}${line(t.key, f.race.key)}${line(t.limits, f.race.limits)}</div></article>`).join("")}</section>` : "") +
+    (raced.length ? `<section><h2>${t.raced}</h2>${raced.map((f) => `<article><div class="head"><div>${title(f)}${changed(f)}${age(f)}</div>${side(f)}</div>${facts(f)}${f.do || f.next ? `<p class="do"><b>${t.next}</b>　${esc(f.do || f.next)}</p>` : ""}<div class="lines">${line(t.found, f.found)}${line(t.sentence, f.race.runs.some((r) => r.sentence) && f.race.sentence)}</div><div class="lines how">${line(t.task, f.race.task)}${line(t.key, f.race.key)}${line(t.limits, f.race.limits)}</div></article>`).join("")}</section>` : "") +
     (open.length ? `<section class="rows"><h2>${t.unproven}</h2><p class="sub">${t.unprovenSub}</p>${open.map((f) => `<article><div class="head"><div>${title(f)}${f.next ? `<p><b>${t.cheapest}</b>　${esc(f.next)}</p>` : ""}${f.needs ? `<span class="ask">${t.needs}: ${esc(f.needs)}</span>` : ""}</div>${stamp(f.result.stamp)}</div></article>`).join("")}</section>` : "") +
     (people.length ? `<section class="rows"><h2>${t.people}</h2>${people.map((f) => `<article><div class="head"><div>${title(f)}</div>${stamp("people")}</div></article>`).join("")}</section>` : "") +
     `<section><h2>${t.rules}</h2><p class="sub">${t.rulesSub}</p><div class="rules">${Object.keys(t.rule).map((k) => `<div>${stamp(k, "still")}<p>${t.rule[k]}</p></div>`).join("")}</div></section><footer>${t.foot}</footer>`

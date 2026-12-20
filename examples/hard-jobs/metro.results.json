@@ -1,0 +1,786 @@
+{
+ "race": "metro.json",
+ "ran": "2026-12-19",
+ "runs": [
+  {
+   "model": "Haiku 5.5",
+   "alone": "111111011111",
+   "sentence": "111111111111",
+   "tokens": {
+    "alone": 16869,
+    "sentence": 18686
+   },
+   "seconds": {
+    "alone": 55.7,
+    "sentence": 61.7
+   }
+  },
+  {
+   "model": "Opus 5.5",
+   "alone": "111101110111",
+   "sentence": "111111111101",
+   "tokens": {
+    "alone": 3964,
+    "sentence": 4700
+   },
+   "seconds": {
+    "alone": 16.6,
+    "sentence": 21.6
+   }
+  }
+ ],
+ "rows": [
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 1,
+   "id": "t1",
+   "answer": {
+    "分钟": 85,
+    "换乘": [
+     "松山"
+    ]
+   },
+   "right": true,
+   "tokens": 7880,
+   "seconds": 23.552
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 5,
+   "id": "t5",
+   "answer": {
+    "分钟": 67,
+    "换乘": [
+     "北湖",
+     "青庄"
+    ]
+   },
+   "right": true,
+   "tokens": 12056,
+   "seconds": 37.239
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 4,
+   "id": "t4",
+   "answer": {
+    "分钟": 83,
+    "换乘": [
+     "东园"
+    ]
+   },
+   "right": true,
+   "tokens": 12764,
+   "seconds": 41.66
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 0,
+   "id": "t0",
+   "answer": {
+    "分钟": 75,
+    "换乘": [
+     "白山"
+    ]
+   },
+   "right": true,
+   "tokens": 15022,
+   "seconds": 50.452
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 2,
+   "id": "t2",
+   "answer": {
+    "分钟": 141,
+    "换乘": [
+     "红山"
+    ]
+   },
+   "right": true,
+   "tokens": 15592,
+   "seconds": 50.891
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 3,
+   "id": "t3",
+   "answer": {
+    "分钟": 67,
+    "换乘": [
+     "白岭",
+     "黄湖"
+    ]
+   },
+   "right": true,
+   "tokens": 18908,
+   "seconds": 64.776
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 10,
+   "id": "t10",
+   "answer": {
+    "分钟": 103,
+    "换乘": [
+     "新河"
+    ]
+   },
+   "right": true,
+   "tokens": 7138,
+   "seconds": 20.706
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 6,
+   "id": "t6",
+   "answer": {
+    "分钟": 87,
+    "换乘": [
+     "银庄",
+     "青湖",
+     "平湖"
+    ]
+   },
+   "right": false,
+   "tokens": 18916,
+   "seconds": 63.663
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 11,
+   "id": "t11",
+   "answer": {
+    "分钟": 42,
+    "换乘": [
+     "东口"
+    ]
+   },
+   "right": true,
+   "tokens": 12596,
+   "seconds": 42.157
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 9,
+   "id": "t9",
+   "answer": {
+    "分钟": 53,
+    "换乘": [
+     "安河",
+     "龙庄"
+    ]
+   },
+   "right": true,
+   "tokens": 20088,
+   "seconds": 66.665
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 7,
+   "id": "t7",
+   "answer": {
+    "分钟": 162,
+    "换乘": [
+     "东井",
+     "青口"
+    ]
+   },
+   "right": true,
+   "tokens": 28494,
+   "seconds": 95.578
+  },
+  {
+   "model": "haiku",
+   "lane": "alone",
+   "n": 8,
+   "id": "t8",
+   "answer": {
+    "分钟": 101,
+    "换乘": [
+     "红河",
+     "松园",
+     "北园"
+    ]
+   },
+   "right": true,
+   "tokens": 32968,
+   "seconds": 110.995
+  },
+  {
+   "model": "haiku",
+   "lane": "sentence",
+   "n": 5,
+   "id": "t5",
+   "answer": {
+    "分钟": 67,
+    "换乘": [
+     "北湖",
+     "青庄"
+    ]
+   },
+   "right": true,
+   "tokens": 9990,
+   "seconds": 30.645
+  },
+  {
+   "model": "haiku",
+   "lane": "sentence",
+   "n": 4,
+   "id": "t4",
+   "answer": {
+    "分钟": 83,
+    "换乘": [
+     "东园"
+    ]
+   },
+   "right": true,
+   "tokens": 12636,
+   "seconds": 40.277
+  },
+  {
+   "model": "haiku",
+   "lane": "sentence",
+   "n": 0,
+   "id": "t0",
+   "answer": {
+    "分钟": 75,
+    "换乘": [
+     "白山"
+    ]
+   },
+   "right": true,
+   "tokens": 13364,
+   "seconds": 44.218
+  },
+  {
+   "model": "haiku",
+   "lane": "sentence",
+   "n": 1,
+   "id": "t1",
+   "answer": {
+    "分钟": 85,
+    "换乘": [
+     "松山"
+    ]
+   },
+   "right": true,
+   "tokens": 17070,
+   "seconds": 54.987
+  },
+  {
+   "model": "haiku",
+   "lane": "sentence",
+   "n": 2,
+   "id": "t2",
+   "answer": {
+    "分钟": 141,
+    "换乘": [
+     "红山"
+    ]
+   },
+   "right": true,
+   "tokens": 21142,
+   "seconds": 70.98
+  },
+  {
+   "model": "haiku",
+   "lane": "sentence",
+   "n": 3,
+   "id": "t3",
+   "answer": {
+    "分钟": 67,
+    "换乘": [
+     "白岭",
+     "黄湖"
+    ]
+   },
+   "right": true,
+   "tokens": 23466,
+   "seconds": 75.88
+  },
+  {
+   "model": "haiku",
+   "lane": "sentence",
+   "n": 7,
+   "id": "t7",
+   "answer": {
+    "分钟": 162,
+    "换乘": [
+     "东井",
+     "青口"
+    ]
+   },
+   "right": true,
+   "tokens": 19338,
+   "seconds": 62.873
+  },
+  {
+   "model": "haiku",
+   "lane": "sentence",
+   "n": 9,
+   "id": "t9",
+   "answer": {
+    "分钟": 53,
+    "换乘": [
+     "安河",
+     "龙庄"
+    ]
+   },
+   "right": true,
+   "tokens": 15235,
+   "seconds": 49.123
+  },
+  {
+   "model": "haiku",
+   "lane": "sentence",
+   "n": 10,
+   "id": "t10",
+   "answer": {
+    "分钟": 103,
+    "换乘": [
+     "新河"
+    ]
+   },
+   "right": true,
+   "tokens": 10203,
+   "seconds": 33.137
+  },
+  {
+   "model": "haiku",
+   "lane": "sentence",
+   "n": 6,
+   "id": "t6",
+   "answer": {
+    "分钟": 90,
+    "换乘": [
+     "银庄",
+     "青湖",
+     "平湖"
+    ]
+   },
+   "right": true,
+   "tokens": 28816,
+   "seconds": 97.122
+  },
+  {
+   "model": "haiku",
+   "lane": "sentence",
+   "n": 11,
+   "id": "t11",
+   "answer": {
+    "分钟": 42,
+    "换乘": [
+     "东口"
+    ]
+   },
+   "right": true,
+   "tokens": 17041,
+   "seconds": 58.053
+  },
+  {
+   "model": "haiku",
+   "lane": "sentence",
+   "n": 8,
+   "id": "t8",
+   "answer": {
+    "分钟": 101,
+    "换乘": [
+     "红河",
+     "松园",
+     "北园"
+    ]
+   },
+   "right": true,
+   "tokens": 35926,
+   "seconds": 122.864
+  },
+  {
+   "model": "opus",
+   "lane": "alone",
+   "n": 4,
+   "id": "t4",
+   "answer": {
+    "分钟": 82,
+    "换乘": [
+     "东园"
+    ]
+   },
+   "right": false,
+   "tokens": 3353,
+   "seconds": 12.084
+  },
+  {
+   "model": "opus",
+   "lane": "alone",
+   "n": 0,
+   "id": "t0",
+   "answer": {
+    "分钟": 75,
+    "换乘": [
+     "白山"
+    ]
+   },
+   "right": true,
+   "tokens": 3667,
+   "seconds": 14.591
+  },
+  {
+   "model": "opus",
+   "lane": "alone",
+   "n": 3,
+   "id": "t3",
+   "answer": {
+    "分钟": 67,
+    "换乘": [
+     "白岭",
+     "黄湖"
+    ]
+   },
+   "right": true,
+   "tokens": 4013,
+   "seconds": 16.562
+  },
+  {
+   "model": "opus",
+   "lane": "alone",
+   "n": 2,
+   "id": "t2",
+   "answer": {
+    "分钟": 141,
+    "换乘": [
+     "红山"
+    ]
+   },
+   "right": true,
+   "tokens": 3912,
+   "seconds": 17.61
+  },
+  {
+   "model": "opus",
+   "lane": "alone",
+   "n": 1,
+   "id": "t1",
+   "answer": {
+    "分钟": 85,
+    "换乘": [
+     "松山"
+    ]
+   },
+   "right": true,
+   "tokens": 4314,
+   "seconds": 18.148
+  },
+  {
+   "model": "opus",
+   "lane": "alone",
+   "n": 5,
+   "id": "t5",
+   "answer": {
+    "分钟": 67,
+    "换乘": [
+     "北湖",
+     "青庄"
+    ]
+   },
+   "right": true,
+   "tokens": 3659,
+   "seconds": 13.674
+  },
+  {
+   "model": "opus",
+   "lane": "alone",
+   "n": 9,
+   "id": "t9",
+   "answer": {
+    "分钟": 53,
+    "换乘": [
+     "安河",
+     "龙庄"
+    ]
+   },
+   "right": true,
+   "tokens": 3395,
+   "seconds": 11.818
+  },
+  {
+   "model": "opus",
+   "lane": "alone",
+   "n": 6,
+   "id": "t6",
+   "answer": {
+    "分钟": 90,
+    "换乘": [
+     "银庄",
+     "青湖",
+     "平湖"
+    ]
+   },
+   "right": true,
+   "tokens": 4626,
+   "seconds": 20.911
+  },
+  {
+   "model": "opus",
+   "lane": "alone",
+   "n": 7,
+   "id": "t7",
+   "answer": {
+    "分钟": 162,
+    "换乘": [
+     "东井",
+     "青口"
+    ]
+   },
+   "right": true,
+   "tokens": 4409,
+   "seconds": 23.015
+  },
+  {
+   "model": "opus",
+   "lane": "alone",
+   "n": 8,
+   "id": "t8",
+   "answer": {
+    "分钟": 100,
+    "换乘": [
+     "红河",
+     "松园",
+     "北园"
+    ]
+   },
+   "right": false,
+   "tokens": 5005,
+   "seconds": 23.774
+  },
+  {
+   "model": "opus",
+   "lane": "alone",
+   "n": 11,
+   "id": "t11",
+   "answer": {
+    "分钟": 42,
+    "换乘": [
+     "东口"
+    ]
+   },
+   "right": true,
+   "tokens": 3351,
+   "seconds": 11.68
+  },
+  {
+   "model": "opus",
+   "lane": "alone",
+   "n": 10,
+   "id": "t10",
+   "answer": {
+    "分钟": 103,
+    "换乘": [
+     "新河"
+    ]
+   },
+   "right": true,
+   "tokens": 3868,
+   "seconds": 15.521
+  },
+  {
+   "model": "opus",
+   "lane": "sentence",
+   "n": 4,
+   "id": "t4",
+   "answer": {
+    "分钟": 83,
+    "换乘": [
+     "东园"
+    ]
+   },
+   "right": true,
+   "tokens": 4105,
+   "seconds": 16.668
+  },
+  {
+   "model": "opus",
+   "lane": "sentence",
+   "n": 3,
+   "id": "t3",
+   "answer": {
+    "分钟": 67,
+    "换乘": [
+     "白岭",
+     "黄湖"
+    ]
+   },
+   "right": true,
+   "tokens": 4599,
+   "seconds": 20.364
+  },
+  {
+   "model": "opus",
+   "lane": "sentence",
+   "n": 1,
+   "id": "t1",
+   "answer": {
+    "分钟": 85,
+    "换乘": [
+     "松山"
+    ]
+   },
+   "right": true,
+   "tokens": 4827,
+   "seconds": 22.714
+  },
+  {
+   "model": "opus",
+   "lane": "sentence",
+   "n": 0,
+   "id": "t0",
+   "answer": {
+    "分钟": 75,
+    "换乘": [
+     "白山"
+    ]
+   },
+   "right": true,
+   "tokens": 4993,
+   "seconds": 24.086
+  },
+  {
+   "model": "opus",
+   "lane": "sentence",
+   "n": 2,
+   "id": "t2",
+   "answer": {
+    "分钟": 141,
+    "换乘": [
+     "红山"
+    ]
+   },
+   "right": true,
+   "tokens": 4898,
+   "seconds": 24.002
+  },
+  {
+   "model": "opus",
+   "lane": "sentence",
+   "n": 5,
+   "id": "t5",
+   "answer": {
+    "分钟": 67,
+    "换乘": [
+     "北湖",
+     "青庄"
+    ]
+   },
+   "right": true,
+   "tokens": 4323,
+   "seconds": 19.041
+  },
+  {
+   "model": "opus",
+   "lane": "sentence",
+   "n": 6,
+   "id": "t6",
+   "answer": {
+    "分钟": 90,
+    "换乘": [
+     "银庄",
+     "青湖",
+     "平湖"
+    ]
+   },
+   "right": true,
+   "tokens": 5380,
+   "seconds": 25.914
+  },
+  {
+   "model": "opus",
+   "lane": "sentence",
+   "n": 8,
+   "id": "t8",
+   "answer": {
+    "分钟": 101,
+    "换乘": [
+     "红河",
+     "松园",
+     "北园"
+    ]
+   },
+   "right": true,
+   "tokens": 5618,
+   "seconds": 29.33
+  },
+  {
+   "model": "opus",
+   "lane": "sentence",
+   "n": 10,
+   "id": "t10",
+   "answer": {
+    "分钟": 106,
+    "换乘": [
+     "新河"
+    ]
+   },
+   "right": false,
+   "tokens": 4609,
+   "seconds": 21.66
+  },
+  {
+   "model": "opus",
+   "lane": "sentence",
+   "n": 11,
+   "id": "t11",
+   "answer": {
+    "分钟": 42,
+    "换乘": [
+     "东口"
+    ]
+   },
+   "right": true,
+   "tokens": 3830,
+   "seconds": 14.945
+  },
+  {
+   "model": "opus",
+   "lane": "sentence",
+   "n": 9,
+   "id": "t9",
+   "answer": {
+    "分钟": 53,
+    "换乘": [
+     "安河",
+     "龙庄"
+    ]
+   },
+   "right": true,
+   "tokens": 4507,
+   "seconds": 19.228
+  },
+  {
+   "model": "opus",
+   "lane": "sentence",
+   "n": 7,
+   "id": "t7",
+   "answer": {
+    "分钟": 162,
+    "换乘": [
+     "东井",
+     "青口"
+    ]
+   },
+   "right": true,
+   "tokens": 4707,
+   "seconds": 21.65
+  }
+ ]
+}

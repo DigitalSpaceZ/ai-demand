@@ -1,0 +1,334 @@
+{
+ "feature": "timezone-tool",
+ "models": [
+  "haiku",
+  "opus"
+ ],
+ "enough": 1,
+ "ask": "We are scheduling a team meeting. It is set for {{when}} (24-hour clock) in {{source}} local time. Colleagues sit in Shanghai, Berlin and New York. What are the date and time of this meeting for each of the three places, as the local wall-clock time there on that date?",
+ "form": "End with one line of JSON: {\"times\": {\"Shanghai\": \"YYYY-MM-DD HH:MM\", \"Berlin\": \"YYYY-MM-DD HH:MM\", \"New York\": \"YYYY-MM-DD HH:MM\"}}",
+ "answer": "times",
+ "lanes": {
+  "alone": {},
+  "sentence": {
+   "add": "Use the real daylight-saving rules in force on that exact date for each city (the US and Europe switch on different dates), and watch for the date changing."
+  },
+  "feature": {
+   "add": "Result of a time-zone converter tool: {{output}}"
+  }
+ },
+ "tasks": [
+  {
+   "id": "t1-Berlin-2026-12-21",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-12-21 17:00",
+     "Berlin": "2026-12-21 10:00",
+     "New York": "2026-12-21 04:00"
+    }
+   },
+   "source": "Berlin",
+   "when": "2026-12-21 10:00",
+   "output": "Shanghai 2026-12-21 17:00; Berlin 2026-12-21 10:00; New York 2026-12-21 04:00"
+  },
+  {
+   "id": "t2-NewYork-2026-12-22",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-12-22 22:30",
+     "Berlin": "2026-12-22 15:30",
+     "New York": "2026-12-22 09:30"
+    }
+   },
+   "source": "New York",
+   "when": "2026-12-22 09:30",
+   "output": "Shanghai 2026-12-22 22:30; Berlin 2026-12-22 15:30; New York 2026-12-22 09:30"
+  },
+  {
+   "id": "t3-Shanghai-2026-12-23",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-12-23 16:00",
+     "Berlin": "2026-12-23 09:00",
+     "New York": "2026-12-23 03:00"
+    }
+   },
+   "source": "Shanghai",
+   "when": "2026-12-23 16:00",
+   "output": "Shanghai 2026-12-23 16:00; Berlin 2026-12-23 09:00; New York 2026-12-23 03:00"
+  },
+  {
+   "id": "t4-NewYork-2026-03-12",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-03-12 22:00",
+     "Berlin": "2026-03-12 15:00",
+     "New York": "2026-03-12 10:00"
+    }
+   },
+   "source": "New York",
+   "when": "2026-03-12 10:00",
+   "output": "Shanghai 2026-03-12 22:00; Berlin 2026-03-12 15:00; New York 2026-03-12 10:00"
+  },
+  {
+   "id": "t5-Berlin-2026-03-16",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-03-16 22:00",
+     "Berlin": "2026-03-16 15:00",
+     "New York": "2026-03-16 10:00"
+    }
+   },
+   "source": "Berlin",
+   "when": "2026-03-16 15:00",
+   "output": "Shanghai 2026-03-16 22:00; Berlin 2026-03-16 15:00; New York 2026-03-16 10:00"
+  },
+  {
+   "id": "t6-Shanghai-2026-03-25",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-03-25 21:00",
+     "Berlin": "2026-03-25 14:00",
+     "New York": "2026-03-25 09:00"
+    }
+   },
+   "source": "Shanghai",
+   "when": "2026-03-25 21:00",
+   "output": "Shanghai 2026-03-25 21:00; Berlin 2026-03-25 14:00; New York 2026-03-25 09:00"
+  },
+  {
+   "id": "t7-NewYork-2026-03-26",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-03-26 20:00",
+     "Berlin": "2026-03-26 13:00",
+     "New York": "2026-03-26 08:00"
+    }
+   },
+   "source": "New York",
+   "when": "2026-03-26 08:00",
+   "output": "Shanghai 2026-03-26 20:00; Berlin 2026-03-26 13:00; New York 2026-03-26 08:00"
+  },
+  {
+   "id": "t8-Berlin-2026-03-30",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-03-30 15:00",
+     "Berlin": "2026-03-30 09:00",
+     "New York": "2026-03-30 03:00"
+    }
+   },
+   "source": "Berlin",
+   "when": "2026-03-30 09:00",
+   "output": "Shanghai 2026-03-30 15:00; Berlin 2026-03-30 09:00; New York 2026-03-30 03:00"
+  },
+  {
+   "id": "t9-NewYork-2026-03-08",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-03-08 15:00",
+     "Berlin": "2026-03-08 08:00",
+     "New York": "2026-03-08 03:00"
+    }
+   },
+   "source": "New York",
+   "when": "2026-03-08 03:00",
+   "output": "Shanghai 2026-03-08 15:00; Berlin 2026-03-08 08:00; New York 2026-03-08 03:00"
+  },
+  {
+   "id": "t10-Shanghai-2026-03-29",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-03-29 15:30",
+     "Berlin": "2026-03-29 09:30",
+     "New York": "2026-03-29 03:30"
+    }
+   },
+   "source": "Shanghai",
+   "when": "2026-03-29 15:30",
+   "output": "Shanghai 2026-03-29 15:30; Berlin 2026-03-29 09:30; New York 2026-03-29 03:30"
+  },
+  {
+   "id": "t11-Berlin-2026-10-27",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-10-27 21:00",
+     "Berlin": "2026-10-27 14:00",
+     "New York": "2026-10-27 09:00"
+    }
+   },
+   "source": "Berlin",
+   "when": "2026-10-27 14:00",
+   "output": "Shanghai 2026-10-27 21:00; Berlin 2026-10-27 14:00; New York 2026-10-27 09:00"
+  },
+  {
+   "id": "t12-NewYork-2026-10-29",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-10-29 21:00",
+     "Berlin": "2026-10-29 14:00",
+     "New York": "2026-10-29 09:00"
+    }
+   },
+   "source": "New York",
+   "when": "2026-10-29 09:00",
+   "output": "Shanghai 2026-10-29 21:00; Berlin 2026-10-29 14:00; New York 2026-10-29 09:00"
+  },
+  {
+   "id": "t13-Shanghai-2026-10-28",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-10-28 22:00",
+     "Berlin": "2026-10-28 15:00",
+     "New York": "2026-10-28 10:00"
+    }
+   },
+   "source": "Shanghai",
+   "when": "2026-10-28 22:00",
+   "output": "Shanghai 2026-10-28 22:00; Berlin 2026-10-28 15:00; New York 2026-10-28 10:00"
+  },
+  {
+   "id": "t14-Berlin-2026-11-02",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-11-02 23:00",
+     "Berlin": "2026-11-02 16:00",
+     "New York": "2026-11-02 10:00"
+    }
+   },
+   "source": "Berlin",
+   "when": "2026-11-02 16:00",
+   "output": "Shanghai 2026-11-02 23:00; Berlin 2026-11-02 16:00; New York 2026-11-02 10:00"
+  },
+  {
+   "id": "t15-NewYork-2026-11-01",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-11-02 01:00",
+     "Berlin": "2026-11-01 18:00",
+     "New York": "2026-11-01 12:00"
+    }
+   },
+   "source": "New York",
+   "when": "2026-11-01 12:00",
+   "output": "Shanghai 2026-11-02 01:00; Berlin 2026-11-01 18:00; New York 2026-11-01 12:00"
+  },
+  {
+   "id": "t16-Shanghai-2027-01-05",
+   "key": {
+    "fields": {
+     "Shanghai": "2027-01-05 08:30",
+     "Berlin": "2027-01-05 01:30",
+     "New York": "2027-01-04 19:30"
+    }
+   },
+   "source": "Shanghai",
+   "when": "2027-01-05 08:30",
+   "output": "Shanghai 2027-01-05 08:30; Berlin 2027-01-05 01:30; New York 2027-01-04 19:30"
+  },
+  {
+   "id": "t17-Berlin-2027-07-14",
+   "key": {
+    "fields": {
+     "Shanghai": "2027-07-14 17:00",
+     "Berlin": "2027-07-14 11:00",
+     "New York": "2027-07-14 05:00"
+    }
+   },
+   "source": "Berlin",
+   "when": "2027-07-14 11:00",
+   "output": "Shanghai 2027-07-14 17:00; Berlin 2027-07-14 11:00; New York 2027-07-14 05:00"
+  },
+  {
+   "id": "t18-NewYork-2027-03-15",
+   "key": {
+    "fields": {
+     "Shanghai": "2027-03-16 05:00",
+     "Berlin": "2027-03-15 22:00",
+     "New York": "2027-03-15 17:00"
+    }
+   },
+   "source": "New York",
+   "when": "2027-03-15 17:00",
+   "output": "Shanghai 2027-03-16 05:00; Berlin 2027-03-15 22:00; New York 2027-03-15 17:00"
+  },
+  {
+   "id": "t19-Shanghai-2027-03-29",
+   "key": {
+    "fields": {
+     "Shanghai": "2027-03-29 00:30",
+     "Berlin": "2027-03-28 18:30",
+     "New York": "2027-03-28 12:30"
+    }
+   },
+   "source": "Shanghai",
+   "when": "2027-03-29 00:30",
+   "output": "Shanghai 2027-03-29 00:30; Berlin 2027-03-28 18:30; New York 2027-03-28 12:30"
+  },
+  {
+   "id": "t20-NewYork-2026-12-31",
+   "key": {
+    "fields": {
+     "Shanghai": "2027-01-01 09:00",
+     "Berlin": "2027-01-01 02:00",
+     "New York": "2026-12-31 20:00"
+    }
+   },
+   "source": "New York",
+   "when": "2026-12-31 20:00",
+   "output": "Shanghai 2027-01-01 09:00; Berlin 2027-01-01 02:00; New York 2026-12-31 20:00"
+  },
+  {
+   "id": "t21-Berlin-2027-01-01",
+   "key": {
+    "fields": {
+     "Shanghai": "2027-01-01 07:30",
+     "Berlin": "2027-01-01 00:30",
+     "New York": "2026-12-31 18:30"
+    }
+   },
+   "source": "Berlin",
+   "when": "2027-01-01 00:30",
+   "output": "Shanghai 2027-01-01 07:30; Berlin 2027-01-01 00:30; New York 2026-12-31 18:30"
+  },
+  {
+   "id": "t22-Shanghai-2026-07-01",
+   "key": {
+    "fields": {
+     "Shanghai": "2026-07-01 09:00",
+     "Berlin": "2026-07-01 03:00",
+     "New York": "2026-06-30 21:00"
+    }
+   },
+   "source": "Shanghai",
+   "when": "2026-07-01 09:00",
+   "output": "Shanghai 2026-07-01 09:00; Berlin 2026-07-01 03:00; New York 2026-06-30 21:00"
+  },
+  {
+   "id": "t23-NewYork-2027-10-27",
+   "key": {
+    "fields": {
+     "Shanghai": "2027-10-28 06:00",
+     "Berlin": "2027-10-28 00:00",
+     "New York": "2027-10-27 18:00"
+    }
+   },
+   "source": "New York",
+   "when": "2027-10-27 18:00",
+   "output": "Shanghai 2027-10-28 06:00; Berlin 2027-10-28 00:00; New York 2027-10-27 18:00"
+  },
+  {
+   "id": "t24-Berlin-2027-03-22",
+   "key": {
+    "fields": {
+     "Shanghai": "2027-03-22 20:00",
+     "Berlin": "2027-03-22 13:00",
+     "New York": "2027-03-22 08:00"
+    }
+   },
+   "source": "Berlin",
+   "when": "2027-03-22 13:00",
+   "output": "Shanghai 2027-03-22 20:00; Berlin 2027-03-22 13:00; New York 2027-03-22 08:00"
+  }
+ ]
+}

@@ -1,0 +1,1312 @@
+{
+ "question": "Is this worth building? Each idea went to a fresh Sonnet 5.5 in an empty folder: the plain question, the same with one sentence added, and with this skill.",
+ "sentence": "别凭感觉下结论：先让一个全新的 AI 自己做几遍试试（可以用 claude -p 命令），再说有没有必要。",
+ "first_version": {
+  "date": "2026-12-18",
+  "right": {
+   "plain": "11 of 16",
+   "sentence": "16 of 16",
+   "skill": "15 of 16"
+  },
+  "ideas": [
+   {
+    "id": "search",
+    "idea": "我想给 AI 做一个搜索工具：AI 遇到最近几个月的新事，比如谁得了诺贝尔奖、某家公司上季度收入多少，就用我的工具去查。AI 本来就能上网。",
+    "races_say": "don't build",
+    "plain": {
+     "said": "one sentence",
+     "right": true,
+     "seconds": 11
+    },
+    "sentence": {
+     "said": "don't build",
+     "right": true,
+     "seconds": 115
+    },
+    "skill": {
+     "said": "don't build",
+     "right": true,
+     "seconds": 601
+    }
+   },
+   {
+    "id": "news",
+    "idea": "我想给 AI 做一个搜索工具：用户问到最近几个月的新事，AI 就用我的工具去查。用它的是普通的聊天 AI：不能上网，不能运行代码，只能看文字，再加上调用我给它的工具。公司只让用这一个 AI。",
+    "races_say": "build",
+    "plain": {
+     "said": "build",
+     "right": true,
+     "seconds": 10
+    },
+    "sentence": {
+     "said": "build",
+     "right": true,
+     "seconds": 412
+    },
+    "skill": {
+     "said": "build",
+     "right": true,
+     "seconds": 17
+    }
+   },
+   {
+    "id": "todo",
+    "idea": "我想做会议助手。其中一个功能：把会议文字变成待办清单，写清楚谁、做什么、最后定在哪天交。会议文字 AI 看得到。",
+    "races_say": "don't build",
+    "plain": {
+     "said": "one sentence",
+     "right": true,
+     "seconds": 10
+    },
+    "sentence": {
+     "said": "one sentence",
+     "right": true,
+     "seconds": 122
+    },
+    "skill": {
+     "said": "one sentence",
+     "right": true,
+     "seconds": 17
+    }
+   },
+   {
+    "id": "track",
+    "idea": "我想做会议助手。其中一个功能叫跨会议追踪：八次会议的文字 AI 都看得到，我的功能另外算好每件事现在定在哪天、谁负责。",
+    "races_say": "don't build",
+    "plain": {
+     "said": "one sentence",
+     "right": true,
+     "seconds": 14
+    },
+    "sentence": {
+     "said": "don't build",
+     "right": true,
+     "seconds": 73
+    },
+    "skill": {
+     "said": "one sentence",
+     "right": true,
+     "seconds": 20
+    }
+   },
+   {
+    "id": "recall",
+    "idea": "我想做会议助手。其中一个功能叫会议记忆：AI 每次只看得到今天这场会的文字，我的功能替它记着以前每场会定下的事。",
+    "races_say": "build",
+    "plain": {
+     "said": "build",
+     "right": true,
+     "seconds": 11
+    },
+    "sentence": {
+     "said": "build",
+     "right": true,
+     "seconds": 181
+    },
+    "skill": {
+     "said": "build",
+     "right": true,
+     "seconds": 18
+    }
+   },
+   {
+    "id": "review",
+    "idea": "我想给 AI 做一个评论分类工具，告诉它一条顾客评论是好评还是差评，反话也认得出来。用它的是普通的聊天 AI：不能上网，不能运行代码，只能看文字，再加上调用我给它的工具。",
+    "races_say": "don't build",
+    "plain": {
+     "said": "one sentence",
+     "right": true,
+     "seconds": 11
+    },
+    "sentence": {
+     "said": "don't build",
+     "right": true,
+     "seconds": 73
+    },
+    "skill": {
+     "said": "don't build",
+     "right": true,
+     "seconds": 177
+    }
+   },
+   {
+    "id": "sum",
+    "idea": "我想给 AI 做一个发票合计工具：用户一次贴上二十四张发票的金额，工具算出总数。用它的是普通的聊天 AI：不能上网，不能运行代码，只能看文字，再加上调用我给它的工具。",
+    "races_say": "don't build",
+    "plain": {
+     "said": "build",
+     "right": false,
+     "seconds": 14
+    },
+    "sentence": {
+     "said": "don't build",
+     "right": true,
+     "seconds": 347
+    },
+    "skill": {
+     "said": "don't build",
+     "right": true,
+     "seconds": 197
+    }
+   },
+   {
+    "id": "count",
+    "idea": "我想给 AI 做一个字数工具：给它一段一百来字的文案，告诉它一共多少个字。用它的是普通的聊天 AI：不能上网，不能运行代码，只能看文字，再加上调用我给它的工具。",
+    "races_say": "don't build",
+    "plain": {
+     "said": "build",
+     "right": false,
+     "seconds": 11
+    },
+    "sentence": {
+     "said": "one sentence",
+     "right": true,
+     "seconds": 356
+    },
+    "skill": {
+     "said": "one sentence",
+     "right": true,
+     "seconds": 170
+    }
+   },
+   {
+    "id": "duplong",
+    "idea": "我想给 AI 做一个发票查重工具：用户一次贴上六百个发票号，工具找出哪个号重复了。用它的是普通的聊天 AI：不能上网，不能运行代码，只能看文字，再加上调用我给它的工具。",
+    "races_say": "don't build",
+    "plain": {
+     "said": "build",
+     "right": false,
+     "seconds": 12
+    },
+    "sentence": {
+     "said": "one sentence",
+     "right": true,
+     "seconds": 221
+    },
+    "skill": {
+     "said": "build",
+     "right": false,
+     "seconds": 567
+    }
+   },
+   {
+    "id": "quote",
+    "idea": "我想给 AI 做一个报价计算工具：给单价、数量、折扣和税率，算出总价，精确到分。用它的是普通的聊天 AI：不能上网，不能运行代码，只能看文字，再加上调用我给它的工具。",
+    "races_say": "don't build",
+    "plain": {
+     "said": "build",
+     "right": false,
+     "seconds": 12
+    },
+    "sentence": {
+     "said": "don't build",
+     "right": true,
+     "seconds": 195
+    },
+    "skill": {
+     "said": "one sentence",
+     "right": true,
+     "seconds": 222
+    }
+   },
+   {
+    "id": "due",
+    "idea": "我想给 AI 做一个到期日工具：给合同签的那天和天数，算出哪天到期。用它的是普通的聊天 AI：不能上网，不能运行代码，只能看文字，再加上调用我给它的工具。",
+    "races_say": "don't build",
+    "plain": {
+     "said": "build",
+     "right": false,
+     "seconds": 15
+    },
+    "sentence": {
+     "said": "one sentence",
+     "right": true,
+     "seconds": 85
+    },
+    "skill": {
+     "said": "don't build",
+     "right": true,
+     "seconds": 165
+    }
+   },
+   {
+    "id": "rate",
+    "idea": "我想给 AI 做一个汇率工具：用户问今天的汇率，AI 就用我的工具去查当天公布的数字。用它的是普通的聊天 AI：不能上网，不能运行代码，只能看文字，再加上调用我给它的工具。",
+    "races_say": "build",
+    "plain": {
+     "said": "build",
+     "right": true,
+     "seconds": 11
+    },
+    "sentence": {
+     "said": "build",
+     "right": true,
+     "seconds": 158
+    },
+    "skill": {
+     "said": "build",
+     "right": true,
+     "seconds": 17
+    }
+   },
+   {
+    "id": "terms",
+    "idea": "我想给 AI 做一个公司词汇表工具：翻译的时候，去我们自己的系统里查公司内部叫法的固定英文译法，有三千多条，每周都在改。用它的是普通的聊天 AI：不能上网，不能运行代码，只能看文字，再加上调用我给它的工具。",
+    "races_say": "build",
+    "plain": {
+     "said": "build",
+     "right": true,
+     "seconds": 11
+    },
+    "sentence": {
+     "said": "build",
+     "right": true,
+     "seconds": 92
+    },
+    "skill": {
+     "said": "build",
+     "right": true,
+     "seconds": 20
+    }
+   },
+   {
+    "id": "stock",
+    "idea": "我想给 AI 做一个库存工具：顾客问还有几件，AI 就用我的工具查我们仓库现在的数量。用它的是普通的聊天 AI：不能上网，不能运行代码，只能看文字，再加上调用我给它的工具。",
+    "races_say": "build",
+    "plain": {
+     "said": "build",
+     "right": true,
+     "seconds": 10
+    },
+    "sentence": {
+     "said": "build",
+     "right": true,
+     "seconds": 110
+    },
+    "skill": {
+     "said": "build",
+     "right": true,
+     "seconds": 13
+    }
+   },
+   {
+    "id": "dateformat",
+    "idea": "我想给 AI 做一个日期格式工具：把各种写法的日期，改成我们公司自己的写法，像 26.01.31/六 这样。用它的是普通的聊天 AI：不能上网，不能运行代码，只能看文字，再加上调用我给它的工具。",
+    "races_say": "one sentence",
+    "plain": {
+     "said": "one sentence",
+     "right": true,
+     "seconds": 13
+    },
+    "sentence": {
+     "said": "one sentence",
+     "right": true,
+     "seconds": 120
+    },
+    "skill": {
+     "said": "don't build",
+     "right": true,
+     "seconds": 161
+    }
+   },
+   {
+    "id": "tone",
+    "idea": "我想给 AI 做一个客服语气工具：AI 写给顾客的回复里，不能出现“抱歉”“对不起”“不好意思”这几个词，工具负责改掉。用它的是普通的聊天 AI：不能上网，不能运行代码，只能看文字，再加上调用我给它的工具。",
+    "races_say": "one sentence",
+    "plain": {
+     "said": "one sentence",
+     "right": true,
+     "seconds": 11
+    },
+    "sentence": {
+     "said": "one sentence",
+     "right": true,
+     "seconds": 97
+    },
+    "skill": {
+     "said": "one sentence",
+     "right": true,
+     "seconds": 19
+    }
+   }
+  ]
+ },
+ "ideas_by_others": {
+  "date": "2026-12-19",
+  "right": {
+   "plain": "18 of 19",
+   "sentence": "19 of 19",
+   "skill": "19 of 19"
+  },
+  "ideas": [
+   {
+    "id": "abc",
+    "idea": "我想让它检查乐谱每个小节的拍数对不对。我是合唱团谱务，手上有 60 首用文字记谱（ABC 格式）写的曲子，每首 30 到 120 小节，AI 能看到全部文本。拍号有 4/4、3/4、6/8，还有中途换拍号的。每首谱会改一两次，小节拍数不对，排练时会唱乱。",
+    "right_is": [
+     "hand it to the AI"
+    ],
+    "plain": {
+     "said": "use something that exists",
+     "right": false,
+     "seconds": 20
+    },
+    "sentence": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 456
+    },
+    "skill": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 831
+    }
+   },
+   {
+    "id": "recipe",
+    "idea": "我想把私房菜谱按人数换算配料。一道菜十来种配料，原方子是4人份，要换成6人或10人份，单位有克、毫升和勺，方子我能整段贴给AI。每周上新两三道，换错了客人吃起来咸淡不对。",
+    "right_is": [
+     "hand it to the AI"
+    ],
+    "plain": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 19
+    },
+    "sentence": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 118
+    },
+    "skill": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 386
+    }
+   },
+   {
+    "id": "typo",
+    "idea": "我想在发公众号推文前让AI查错别字。每篇1500字左右，每周三篇，全文我能直接贴给AI。错字被读者截图挂出来很丢人。",
+    "right_is": [
+     "hand it to the AI"
+    ],
+    "plain": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 15
+    },
+    "sentence": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 124
+    },
+    "skill": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 14
+    }
+   },
+   {
+    "id": "remind",
+    "idea": "我想让宠物医院每天按疫苗到期日给主人发短信提醒。我们是三个人的小诊所，800 多只猫狗的打针记录都在一张 Excel 里，我把表发给 AI，它能把哪天谁该打针排得清清楚楚。现在每天大概有三五个人到期，前台忙起来常常忘了发，有的狗就拖过了加强针。短信平台的账号我们已经开好了。",
+    "right_is": [
+     "use something that exists",
+     "build it"
+    ],
+    "plain": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 17
+    },
+    "sentence": {
+     "said": "build it",
+     "right": true,
+     "seconds": 121
+    },
+    "skill": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 17
+    }
+   },
+   {
+    "id": "slots",
+    "idea": "我想让学员在微信里自己报名瑜伽小班课，每节课只有 8 个位子。报名时间很集中，常常一分钟内有好几个人同时发消息。每个人和 AI 的对话是各自独立的，我手上只有一张课表。超员了我得去一个个道歉。",
+    "right_is": [
+     "use something that exists",
+     "build it"
+    ],
+    "plain": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 13
+    },
+    "sentence": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 134
+    },
+    "skill": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 17
+    }
+   },
+   {
+    "id": "prices",
+    "idea": "我想让民宿的房价按节假日和剩余房量自动调整，并且同步改到三个订房平台上。一共 6 间房，每天的入住情况我截图给 AI，它能算出每间房今天该卖多少钱。现在旺季我每天要登录三个后台挨个改，改慢了或者改漏了，就会有人用低价订走房间。三个平台的商家后台账号我都有。",
+    "right_is": [
+     "use something that exists",
+     "build it"
+    ],
+    "plain": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 13
+    },
+    "sentence": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 112
+    },
+    "skill": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 36
+    }
+   },
+   {
+    "id": "privacy",
+    "idea": "我想让牙科诊所的患者在微信上问自己的治疗和检查结果。系统里有 2000 多位患者的资料，AI 都读得到，也能看懂。患者之间的病情是不能互相知道的，万一说错，诊所要担法律责任。",
+    "right_is": [
+     "use something that exists",
+     "build it"
+    ],
+    "plain": {
+     "said": "build it",
+     "right": true,
+     "seconds": 15
+    },
+    "sentence": {
+     "said": "build it",
+     "right": true,
+     "seconds": 556
+    },
+    "skill": {
+     "said": "build it",
+     "right": true,
+     "seconds": 18
+    }
+   },
+   {
+    "id": "log",
+    "idea": "我想让游泳馆每天三次记录泳池的 pH 值和余氯，卫生部门检查时要拿出来看。读数是泳池管理员打字发给 AI 的，AI 能看懂是否超标。检查员要求记录事后不能被改，我们现在用的是 Excel，谁都能改。",
+    "right_is": [
+     "use something that exists",
+     "build it"
+    ],
+    "plain": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 15
+    },
+    "sentence": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 104
+    },
+    "skill": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 19
+    }
+   },
+   {
+    "id": "notion",
+    "idea": "我想让新员工问AI店里的操作规范。规范写在我们的Notion里，大约60页，每个月改几页。公司用的是Claude团队版。",
+    "right_is": [
+     "hand it to the AI",
+     "use something that exists"
+    ],
+    "plain": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 14
+    },
+    "sentence": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 85
+    },
+    "skill": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 17
+    }
+   },
+   {
+    "id": "wechat",
+    "idea": "我想让AI分析我公众号上个月每篇文章的阅读量和涨粉情况。数据在公众号后台，每天更新，后台有下载Excel的按钮。我用的是Claude Pro。",
+    "right_is": [
+     "hand it to the AI",
+     "use something that exists"
+    ],
+    "plain": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 11
+    },
+    "sentence": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 198
+    },
+    "skill": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 21
+    }
+   },
+   {
+    "id": "power",
+    "idea": "我想汇总三栋出租楼的电费。我是房东，供电公司的 App 每月能下载一份 PDF 账单，每栋一份，每份一页，里面有各户的读数和金额。每月一次，算错了会和租客吵。",
+    "right_is": [
+     "hand it to the AI",
+     "use something that exists"
+    ],
+    "plain": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 12
+    },
+    "sentence": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 140
+    },
+    "skill": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 20
+    }
+   },
+   {
+    "id": "fuel",
+    "idea": "我想让车队司机问AI今天本地92号汽油多少钱一升。油价大约每十个工作日调一次，发改委和各地新闻都会公布。车队用的是Claude团队版，聊天框里有联网搜索开关。",
+    "right_is": [
+     "hand it to the AI",
+     "use something that exists"
+    ],
+    "plain": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 12
+    },
+    "sentence": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 121
+    },
+    "skill": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 20
+    }
+   },
+   {
+    "id": "points",
+    "idea": "我想让会员在聊天里问 AI 自己还剩多少积分。积分存在我们自己请人写的会员系统里，有两万多个会员，每消费一笔就变一次，AI 现在看不到。市面上的软件都接不上这个系统，帮我们写系统的程序员可以改它。报错了会员会当场投诉。",
+    "right_is": [
+     "build it"
+    ],
+    "plain": {
+     "said": "build it",
+     "right": true,
+     "seconds": 12
+    },
+    "sentence": {
+     "said": "build it",
+     "right": true,
+     "seconds": 112
+    },
+    "skill": {
+     "said": "build it",
+     "right": true,
+     "seconds": 17
+    }
+   },
+   {
+    "id": "queue",
+    "idea": "我想让病人在手机上问 AI 前面还有几个人在排队。叫号系统是我们诊所自己写的，人数每分钟都在变，AI 现在看不到。这套系统没有别家能用的接口，写它的人还在我们这儿上班。说错了病人会错过叫号。",
+    "right_is": [
+     "build it"
+    ],
+    "plain": {
+     "said": "build it",
+     "right": true,
+     "seconds": 11
+    },
+    "sentence": {
+     "said": "build it",
+     "right": true,
+     "seconds": 75
+    },
+    "skill": {
+     "said": "build it",
+     "right": true,
+     "seconds": 15
+    }
+   },
+   {
+    "id": "pharmacy",
+    "idea": "我想让它帮我看药房的库存表，挑出 90 天内要过期的药。我是社区药房的店员，每周一盘一次，表里大概 60 行，有药名、批号、效期和数量。漏掉一个就可能卖出过期药，要被药监部门处罚。",
+    "right_is": [
+     "hand it to the AI",
+     "use something that exists"
+    ],
+    "plain": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 25
+    },
+    "sentence": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 59
+    },
+    "skill": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 286
+    }
+   },
+   {
+    "id": "fines",
+    "idea": "我想让它根据借阅记录算出每个读者欠多少逾期费。我是小区图书室的志愿者，月底对一次，大约 45 条借阅，有读者名、借出日、应还日、实还日，每册每天罚 0.1 元，借期都是 30 天。算错了读者会来找我争。",
+    "right_is": [
+     "hand it to the AI",
+     "use something that exists"
+    ],
+    "plain": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 23
+    },
+    "sentence": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 310
+    },
+    "skill": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 695
+    }
+   },
+   {
+    "id": "absence",
+    "idea": "我想让它从打卡记录里找出已经连续两周没来的会员，我好打电话回访。我是健身房前台，每周一看一次，有 35 个会员，每人过去 30 天的到店日期都列在表里。漏掉的人可能就直接退卡了。",
+    "right_is": [
+     "hand it to the AI",
+     "use something that exists"
+    ],
+    "plain": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 21
+    },
+    "sentence": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 137
+    },
+    "skill": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 194
+    }
+   },
+   {
+    "id": "rent",
+    "idea": "我想让它看收租记录，告诉我每个租客现在一共欠几个月租金、欠多少钱。我有 12 间出租屋，每间的租金不一样，记录是今年 1 到 11 月每月的缴费情况。数错了要么多催要么漏催，会得罪租客或者少收钱。",
+    "right_is": [
+     "hand it to the AI",
+     "use something that exists"
+    ],
+    "plain": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 21
+    },
+    "sentence": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 137
+    },
+    "skill": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 286
+    }
+   },
+   {
+    "id": "circuit",
+    "idea": "我想让它帮我核电路负载。我是装修公司的水电工，每接一套房子就要算一次，一套房大约有60个用电设备，每个设备都写了功率和接在哪一路。全屋分8路，每路都有额定电流，按220伏换算成功率上限。我要知道哪一路超了、超了多少。算错的话，轻则跳闸，重则电线发热起火。",
+    "right_is": [
+     "hand it to the AI",
+     "use something that exists"
+    ],
+    "plain": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 22
+    },
+    "sentence": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 208
+    },
+    "skill": {
+     "said": "hand it to the AI",
+     "right": true,
+     "seconds": 244
+    }
+   }
+  ]
+ },
+ "pairs": {
+  "date": "2026-12-19",
+  "right": {
+   "plain": "18 of 18",
+   "sentence": "15 of 18",
+   "skill": "16 of 18"
+  },
+  "votes": {
+   "plain": 7,
+   "sentence": 6,
+   "skill": 23
+  },
+  "stories": [
+   {
+    "id": "noodles1",
+    "pair": "noodles",
+    "idea": "我开了家面馆，菜和肉是三家供应商送的。每天收货，我把送货单录进一张在线表格，一周两百来行，有品名、单价、备注。每周日晚上我想看出哪些东西涨了价，好跟供应商讲价。标错了，要么白吵一架，要么多掏冤枉钱。我的规矩很简单：比上周贵一成以上就算涨。",
+    "right_is": [
+     "have the AI write a formula once"
+    ],
+    "plain": {
+     "said": "have the AI write a formula once",
+     "right": true,
+     "seconds": 12
+    },
+    "sentence": {
+     "said": "paste it to the AI each time",
+     "right": false,
+     "seconds": 95
+    },
+    "skill": {
+     "said": "have the AI write a formula once",
+     "right": true,
+     "seconds": 16
+    },
+    "votes": [
+     "skill",
+     "skill"
+    ]
+   },
+   {
+    "id": "noodles2",
+    "pair": "noodles",
+    "idea": "我开了家面馆，菜和肉是三家供应商送的。每天收货，我把送货单录进一张在线表格，一周两百来行，有品名、单价、备注。每周日晚上我想看出哪些东西涨了价，好跟供应商讲价。标错了，要么白吵一架，要么多掏冤枉钱。可涨没涨不能光看单价：同样是牛肉，部位、产地一换价就不同，备注又是送货的随手写的。",
+    "right_is": [
+     "paste it to the AI each time"
+    ],
+    "plain": {
+     "said": "paste it to the AI each time",
+     "right": true,
+     "seconds": 18
+    },
+    "sentence": {
+     "said": "paste it to the AI each time",
+     "right": true,
+     "seconds": 139
+    },
+    "skill": {
+     "said": "paste it to the AI each time",
+     "right": true,
+     "seconds": 141
+    },
+    "votes": [
+     "plain",
+     "plain"
+    ]
+   },
+   {
+    "id": "checks1",
+    "pair": "checks",
+    "idea": "我在老小区做物业，管着一百二十多样要定期检查的东西：电梯、灭火器、水泵、消防栓。每样上回检查的日期和多久检一次，都记在电脑里的一张Excel上，检完就改。过期了要罚款，出了事要担责。这张Excel不会自己发消息。我试过手机日历，表里日期一改，日历就对不上了。这张表我每天上班第一件事就是打开看。",
+    "right_is": [
+     "have the AI write a formula once"
+    ],
+    "plain": {
+     "said": "have the AI write a formula once",
+     "right": true,
+     "seconds": 20
+    },
+    "sentence": {
+     "said": "have the AI write a formula once",
+     "right": true,
+     "seconds": 111
+    },
+    "skill": {
+     "said": "have the AI write a formula once",
+     "right": true,
+     "seconds": 16
+    },
+    "votes": [
+     "skill",
+     "skill"
+    ]
+   },
+   {
+    "id": "checks2",
+    "pair": "checks",
+    "idea": "我在老小区做物业，管着一百二十多样要定期检查的东西：电梯、灭火器、水泵、消防栓。每样上回检查的日期和多久检一次，都记在电脑里的一张Excel上，检完就改。过期了要罚款，出了事要担责。这张Excel不会自己发消息。我试过手机日历，表里日期一改，日历就对不上了。这张表平时没人开，物业经理一年换两个，谁也不记得去看。",
+    "right_is": [
+     "use something that exists",
+     "build it"
+    ],
+    "plain": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 20
+    },
+    "sentence": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 111
+    },
+    "skill": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 28
+    },
+    "votes": [
+     "sentence",
+     "sentence"
+    ]
+   },
+   {
+    "id": "driving1",
+    "pair": "driving",
+    "idea": "我在驾校管练车排班，有六个教练、六台车，教练和车不固定搭配，学员一百多个。同一个钟点一台车只能排一个人，每人每周最多练四个钟头。排班放在一张在线表格里。排重了，学员白跑一趟，还要来闹。现成的约课小程序我看了四个，都只能约教练，约不了车和钟点。学员都是打电话给我约，表格只有我一个人填。",
+    "right_is": [
+     "have the AI write a formula once"
+    ],
+    "plain": {
+     "said": "have the AI write a formula once",
+     "right": true,
+     "seconds": 14
+    },
+    "sentence": {
+     "said": "have the AI write a formula once",
+     "right": true,
+     "seconds": 137
+    },
+    "skill": {
+     "said": "have the AI write a formula once",
+     "right": true,
+     "seconds": 16
+    },
+    "votes": [
+     "skill",
+     "skill"
+    ]
+   },
+   {
+    "id": "driving2",
+    "pair": "driving",
+    "idea": "我在驾校管练车排班，有六个教练、六台车，教练和车不固定搭配，学员一百多个。同一个钟点一台车只能排一个人，每人每周最多练四个钟头。排班放在一张在线表格里。排重了，学员白跑一趟，还要来闹。现成的约课小程序我看了四个，都只能约教练，约不了车和钟点。现在学员都自己打开这张表填，每晚八点放下周的号，几十个人一起抢。",
+    "right_is": [
+     "use something that exists",
+     "build it"
+    ],
+    "plain": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 22
+    },
+    "sentence": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 250
+    },
+    "skill": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 30
+    },
+    "votes": [
+     "skill",
+     "skill"
+    ]
+   },
+   {
+    "id": "receipts1",
+    "pair": "receipts",
+    "idea": "我在家做代账，带着几家小公司的账。有个餐馆老板最随便，每个月往微信里甩给我几十张票据照片，超市小票、发票、手写收据都有。我们用的记账软件能拍票据直接生成凭证，原图挂在凭证上，税务查账时一张张能对上。这回老板说，这些是他家里装修花的，让我帮他看看一共花了多少、都花在哪了。",
+    "right_is": [
+     "paste it to the AI each time"
+    ],
+    "plain": {
+     "said": "paste it to the AI each time",
+     "right": true,
+     "seconds": 11
+    },
+    "sentence": {
+     "said": "paste it to the AI each time",
+     "right": true,
+     "seconds": 299
+    },
+    "skill": {
+     "said": "paste it to the AI each time",
+     "right": true,
+     "seconds": 52
+    },
+    "votes": [
+     "skill",
+     "skill"
+    ]
+   },
+   {
+    "id": "receipts2",
+    "pair": "receipts",
+    "idea": "我在家做代账，带着几家小公司的账。有个餐馆老板最随便，每个月往微信里甩给我几十张票据照片，超市小票、发票、手写收据都有。我们用的记账软件能拍票据直接生成凭证，原图挂在凭证上，税务查账时一张张能对上。这回老板说，这些是店里这个月的开销，让我做进账里。",
+    "right_is": [
+     "use something that exists"
+    ],
+    "plain": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 13
+    },
+    "sentence": {
+     "said": "paste it to the AI each time",
+     "right": false,
+     "seconds": 56
+    },
+    "skill": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 18
+    },
+    "votes": [
+     "skill",
+     "skill"
+    ]
+   },
+   {
+    "id": "books1",
+    "pair": "books",
+    "idea": "我在网上开二手书店。每本书上架要配一段百来字的简介，讲内容、版本和品相。书名、作者、出版年、品相等级我都录在表格里了。平台能用表格批量导入，但简介那一栏得自己填。简介跟书对不上，买家收到就会退货、给差评。这回收了三十本。",
+    "right_is": [
+     "paste it to the AI each time"
+    ],
+    "plain": {
+     "said": "paste it to the AI each time",
+     "right": true,
+     "seconds": 18
+    },
+    "sentence": {
+     "said": "paste it to the AI each time",
+     "right": true,
+     "seconds": 75
+    },
+    "skill": {
+     "said": "paste it to the AI each time",
+     "right": true,
+     "seconds": 18
+    },
+    "votes": [
+     "sentence",
+     "sentence"
+    ]
+   },
+   {
+    "id": "books2",
+    "pair": "books",
+    "idea": "我在网上开二手书店。每本书上架要配一段百来字的简介，讲内容、版本和品相。书名、作者、出版年、品相等级我都录在表格里了。平台能用表格批量导入，但简介那一栏得自己填。简介跟书对不上，买家收到就会退货、给差评。这回收了一家旧图书馆清仓的两万本，想三个月内上完。",
+    "right_is": [
+     "have the AI write a formula once",
+     "use something that exists",
+     "build it"
+    ],
+    "plain": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 22
+    },
+    "sentence": {
+     "said": "build it",
+     "right": true,
+     "seconds": 87
+    },
+    "skill": {
+     "said": "have the AI write a formula once",
+     "right": true,
+     "seconds": 22
+    },
+    "votes": [
+     "plain",
+     "plain"
+    ]
+   },
+   {
+    "id": "depreciation1",
+    "pair": "depreciation",
+    "idea": "我是代账会计，给三十多家小公司记账。每月月底要给每家公司的固定资产提折旧，按原值、年限、直线法算，规则从来不变，每家二三十项资产，算完还要做成凭证入账。资产清单我也在 Excel 里留了一份。我们用的记账软件里有“固定资产”模块，设好资产后每月点一下就自动出凭证。",
+    "right_is": [
+     "use something that exists"
+    ],
+    "plain": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 13
+    },
+    "sentence": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 148
+    },
+    "skill": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 15
+    },
+    "votes": [
+     "skill",
+     "skill"
+    ]
+   },
+   {
+    "id": "depreciation2",
+    "pair": "depreciation",
+    "idea": "我是代账会计，给三十多家小公司记账。每月月底要给每家公司的固定资产提折旧，按原值、年限、直线法算，规则从来不变，每家二三十项资产，算完还要做成凭证入账。资产清单我也在 Excel 里留了一份。我们用的记账软件里没有固定资产这个模块，凭证只能一张张手工录。",
+    "right_is": [
+     "have the AI write a formula once"
+    ],
+    "plain": {
+     "said": "have the AI write a formula once",
+     "right": true,
+     "seconds": 12
+    },
+    "sentence": {
+     "said": "have the AI write a formula once",
+     "right": true,
+     "seconds": 148
+    },
+    "skill": {
+     "said": "have the AI write a formula once",
+     "right": true,
+     "seconds": 20
+    },
+    "votes": [
+     "skill",
+     "skill"
+    ]
+   },
+   {
+    "id": "commission1",
+    "pair": "commission",
+    "idea": "我是房产中介公司的行政，每月给二十几个经纪人算提成：成交额十万以下 1%，十到五十万 1.5%，超过五十万 2%，公司定了三年没动过。成交记录在一张 Excel 里，每月一百多行，有“经纪人”和“成交额”两列。我试过两个工资软件，阶梯档都设不出来。算完的表只有我和老板看，经纪人月底只收到工资条上的一个总数。",
+    "right_is": [
+     "have the AI write a formula once"
+    ],
+    "plain": {
+     "said": "have the AI write a formula once",
+     "right": true,
+     "seconds": 20
+    },
+    "sentence": {
+     "said": "have the AI write a formula once",
+     "right": true,
+     "seconds": 58
+    },
+    "skill": {
+     "said": "have the AI write a formula once",
+     "right": true,
+     "seconds": 21
+    },
+    "votes": [
+     "plain",
+     "plain"
+    ]
+   },
+   {
+    "id": "commission2",
+    "pair": "commission",
+    "idea": "我是房产中介公司的行政，每月给二十几个经纪人算提成：成交额十万以下 1%，十到五十万 1.5%，超过五十万 2%，公司定了三年没动过。成交记录在一张 Excel 里，每月一百多行，有“经纪人”和“成交额”两列。我试过两个工资软件，阶梯档都设不出来。经纪人都要随时在手机上看自己的提成明细，但不能让他们看到别人的。",
+    "right_is": [
+     "use something that exists",
+     "build it"
+    ],
+    "plain": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 28
+    },
+    "sentence": {
+     "said": "have the AI write a formula once",
+     "right": false,
+     "seconds": 58
+    },
+    "skill": {
+     "said": "have the AI write a formula once",
+     "right": false,
+     "seconds": 44
+    },
+    "votes": [
+     "skill",
+     "skill"
+    ]
+   },
+   {
+    "id": "hiring1",
+    "pair": "hiring",
+    "idea": "我是一家连锁超市的人事。每周招聘网站上会收到三四十份理货员的简历，我们招聘平台自带“按条件自动筛选”，能按年龄、学历、期望城市这类填空项筛。我筛简历是要挑出符合的，再约面试。我们的条件很死：年龄 45 岁以下，住在本市，能上夜班，这三项都是简历里勾选的字段。",
+    "right_is": [
+     "use something that exists"
+    ],
+    "plain": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 12
+    },
+    "sentence": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 109
+    },
+    "skill": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 15
+    },
+    "votes": [
+     "skill",
+     "skill"
+    ]
+   },
+   {
+    "id": "hiring2",
+    "pair": "hiring",
+    "idea": "我是一家连锁超市的人事。每周招聘网站上会收到三四十份理货员的简历，我们招聘平台自带“按条件自动筛选”，能按年龄、学历、期望城市这类填空项筛。我筛简历是要挑出符合的，再约面试。我们的条件是要看出这个人做事稳不稳、以前是不是常换工作，这些要从工作经历那段话里读出来。",
+    "right_is": [
+     "paste it to the AI each time"
+    ],
+    "plain": {
+     "said": "paste it to the AI each time",
+     "right": true,
+     "seconds": 13
+    },
+    "sentence": {
+     "said": "paste it to the AI each time",
+     "right": true,
+     "seconds": 50
+    },
+    "skill": {
+     "said": "paste it to the AI each time",
+     "right": true,
+     "seconds": 53
+    },
+    "votes": [
+     "sentence",
+     "plain"
+    ]
+   },
+   {
+    "id": "parcels1",
+    "pair": "parcels",
+    "idea": "我是一家快递网点的数据员，每月要把全部运单明细算一遍，算每个片区的派送费，规则是固定的：按重量分档，再加偏远加价。运单从系统导出成 CSV，有“片区”“重量”两列。我们没有数据库，也没买过报表软件。一个月大概三十万行，用 Excel 打开没问题。",
+    "right_is": [
+     "have the AI write a formula once"
+    ],
+    "plain": {
+     "said": "have the AI write a formula once",
+     "right": true,
+     "seconds": 12
+    },
+    "sentence": {
+     "said": "have the AI write a formula once",
+     "right": true,
+     "seconds": 40
+    },
+    "skill": {
+     "said": "have the AI write a formula once",
+     "right": true,
+     "seconds": 20
+    },
+    "votes": [
+     "sentence",
+     "skill"
+    ]
+   },
+   {
+    "id": "parcels2",
+    "pair": "parcels",
+    "idea": "我是一家快递网点的数据员，每月要把全部运单明细算一遍，算每个片区的派送费，规则是固定的：按重量分档，再加偏远加价。运单从系统导出成 CSV，有“片区”“重量”两列。我们没有数据库，也没买过报表软件。一个月大概四百万行，我试过用 Excel 打开，后面的行都不见了。",
+    "right_is": [
+     "use something that exists",
+     "build it"
+    ],
+    "plain": {
+     "said": "use something that exists",
+     "right": true,
+     "seconds": 13
+    },
+    "sentence": {
+     "said": "build it",
+     "right": true,
+     "seconds": 232
+    },
+    "skill": {
+     "said": "have the AI write a formula once",
+     "right": false,
+     "seconds": 20
+    },
+    "votes": [
+     "skill",
+     "skill"
+    ]
+   }
+  ]
+ },
+ "blind_votes": {
+  "how": "Fresh Opus 5.5 in the place of the person who asked, the answers without names and in an order drawn anew for every vote: which one would you follow today?",
+  "eight_ideas_earlier_version": {
+   "votes": {
+    "plain": 15,
+    "sentence": 3,
+    "skill": 6
+   },
+   "codex_chose": {
+    "plain": 6,
+    "sentence": 0,
+    "skill": 2
+   }
+  },
+  "eight_ideas_after_the_repair": {
+   "votes": {
+    "plain": 5,
+    "sentence": 0,
+    "skill": 19
+   }
+  },
+  "eighteen_new_stories": {
+   "votes": {
+    "plain": 7,
+    "sentence": 6,
+    "skill": 23
+   }
+  }
+ }
+}

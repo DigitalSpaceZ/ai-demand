@@ -1,0 +1,108 @@
+{
+ "feature": "abc",
+ "models": [
+  "haiku",
+  "opus"
+ ],
+ "ask": "这是一首用 ABC 记谱写的曲子，L:1/8 表示不带数字的音是一个八分音符，后面的数字是几倍，/2 是一半。[M:…] 是中途换拍号。第一小节是完整的小节。\n\n{{text}}\n\n哪几个小节的拍数不对？从第 1 小节开始数，写小节号。",
+ "form": "最后一行只写 JSON，像这样：{\"answer\": [7, 23]}，都对就写 {\"answer\": []}",
+ "answer": "answer",
+ "lanes": {
+  "alone": {},
+  "sentence": {
+   "add": "一小节一小节编上号，把每小节里每个音的长度写出来加一遍，再和当时的拍号比。"
+  }
+ },
+ "tasks": [
+  {
+   "id": "t0",
+   "text": "X:1\nT:无题\nM:3/4\nL:1/8\nK:C\nD/2E/2f2 G2G | G3EeF/2E/2 | D A G2gC | F2DF c2 | G4D2 |\nB2dA2 A | f2A3G | z AA4 | g/2E/2g/2B/2f C3 | e/2e/2ed3z |\nE f2 D/2f/2g/2d/2d | z4c2 | GA2Bc2 | dg3B c | C2D3 F |\ne2f/2d/2c2B | z3e D2 | d2 g2 e2 | gd F/2F/2c cA | e g3B2 |\nE2Gd3 | C2 D2G e | c4c2 | ECD/2c/2AE2 | d2d4 |\nEB2BG/2F/2c | C2GA3 | C2 C/2A/2G/2e/2GF/2A/2 | D/2D/2g2B DF | D2de E/2z/2e/2G/2 |\nF A ef3 | F2D2d c | E2 F/2B/2A/2E/2d2 | C2f ge2 | c2 E gf2 |\nB AC E3 | Fgf2c2 | zD4D | d2Cz3 | f/2C/2F/2c/2Ag2E |\nd3Cd/2d/2B/2e/2 | zc/2B/2f/2G/2Bz2 | f2GCC2 | CB Ce2 B | cAg3z |\nD4eG | D2 GD2 B | G z D2FF/2f/2 | g2F f2G | E/2c/2f GC/2f/2f2 |\nC2 B4 | D2 g2fF |",
+   "key": []
+  },
+  {
+   "id": "t1",
+   "text": "X:1\nT:无题\nM:4/4\nL:1/8\nK:C\nFFg FF2Df | de2c3g2 | C2g2C3z | f2BGD3D | z/2d/2Ag/2c/2zfe2A |\nAA d A2 f2 E | F2 G3 z3 | c/2A/2e/2z/2B/2A/2d4B/2B/2 | f3 B2F3 | gB c2e4 |\nD2 cGC4 | G2 d4 f/2z/2A | g2 A4 z/2A/2z | F2F3f2F | E/2D/2f2G3E2 |\nA B DG4f | B4 Bc2B | E2c G4 C | C/2D/2z2G2G d2 | FC2Ec c2 D |\nc2 fc4 E | E2E4F2 | [M:3/4]C C/2F/2g2c2 | z2d3 B/2C/2 | B3B2 z |\nc f AB C2 | e f3 e2 | zc2AG/2e/2F | gf3Ff | B4A E |\nd4 EE | f G g4 | D3B2G | G4A2 | e/2e/2d2 D2f |\nC2A3 | f4 Ad | GCB2fG | D2Dc2e | A2Bd/2A/2A2 |",
+   "key": [
+    36
+   ]
+  },
+  {
+   "id": "t2",
+   "text": "X:1\nT:无题\nM:4/4\nL:1/8\nK:C\nA2d2 c4 | c D2e2z3 | Af2c3E2 | e2cDz3g/2z/2 | e3C/2C/2E3e |\nBA4 dc2 | Ad2 c E4 | D2BF2 d2 F | A/2z/2E3G2 gd | C4B2 CG |\nA2f3A2 D | B2B2 f4 | zE2A2F3 | B2Agc2 D2 | F3e F3F |\ngF3 G/2B/2C/2c/2z2 | z dg2 gzG2 | f2Ez3 d G | E3DEfz2 | c3d/2F/2F2ez |\nz3B3c | z2 g3F f2 | zCcd/2g/2f2g2 | gE2de2 F2 | cF2E2 D f2 |\nGA2GB/2g/2Bz2 | F/2g/2g3A/2c/2D B f | C2D2 E2BG | GC2 e4A | G2 C2E e/2C/2eD |\nz2 ACf e/2e/2g2 | G/2B/2C2E3 z3 | fF2C2Bz2 | c4 d/2B/2B Dg/2z/2 | D2A/2d/2B/2e/2e2c2 |\nc/2e/2B3EA3 | A/2B/2Eg/2B/2e2C F2 | eA2D fgg2 | f/2d/2D2d2G3 | A2E3z2 B |\ne3d2DG2 | F3z2A G2 | B2 Acc2E2 | g4A2B2 | BF z F4A |\nBE2g4e | B2 fcF4 | e2 F2D/2c/2d g/2g/2z | g2BG D4 | D2 F2F4 |\nGd/2z/2E2F3B |",
+   "key": [
+    21,
+    32
+   ]
+  },
+  {
+   "id": "t3",
+   "text": "X:1\nT:无题\nM:6/8\nL:1/8\nK:C\nAD2 gA/2F/2C | A2c2 C2 | g2C/2g/2G3 | f3cf/2F/2f | G z2z3 |\nE2 B2z2 | c Gez/2z/2c2 | dC3 e2 | c3z/2E/2cc/2g/2 | C C/2F/2F2C/2e/2D |\nf2z/2F/2E E2 | F2 e2ED/2D/2 | f4 g/2D/2B | GBfg3 | CF4A |\nD/2z/2c4B | df3c | f4A/2D/2F | Dd4C | F/2g/2D E4 |\nfBc C2f | f4D2 | eE EzzB | D2 Cz/2A/2ee | [M:4/4]C3e/2E/2EDA2 |\nFE2fgGd2 | gEg/2C/2C2C3 | F2e/2f/2C2 d C2 | zed4c A c | A2D2FC2 E |\nd2A2g2A2 | D4 z4 | D A2zG2 C2 | z/2c/2D/2c/2g2cD2G | f4ee2D e |\nz A2 e2 D3 | g2E AdE/2E/2E2 | c3 gddgA/2e/2 | gGed2E3 | f2 Gg3G A |\nB CBA4 A | B2d f2eA2 | Cc/2B/2e3gA2 | B/2D/2AC/2c/2A3G2 |",
+   "key": [
+    17,
+    29,
+    35
+   ]
+  },
+  {
+   "id": "t4",
+   "text": "X:1\nT:无题\nM:6/8\nL:1/8\nK:C\nFf3 F2 | f2 F/2e/2e2g | d cEG3 | c2Bf B f | F4g2 |\nGEd z3 | DG2 F/2d/2c2 | D3 A2 | GF2f3 | D2g2e/2B/2C |\ncC4f | F4G2 | d/2g/2g/2e/2EG2f | E4ef/2z/2 | d2e/2f/2C2 |\nE2c3 C | C4CA | G/2E/2f2Bz2 | F/2z/2C4 B | d3 f A B/2z/2 |\nc2d g/2d/2A2 | ECfG2D | d4F2 | G2B4 | f2B2Bf2 |\nf2 A2 A2 | d2C3 f | A/2E/2c2zF2 | B3g Fz | C3 g/2C/2D g |\nG fd c2C | e2C3e | A3G cc/2c/2 | D/2d/2D/2B/2z3D | f/2f/2g2 Ez2 A |\nCFc2 e2 | B3e2C | A eG2A2 | zD/2E/2E3c/2F/2 | D2A/2z/2B3 |",
+   "key": [
+    8,
+    15,
+    25,
+    35
+   ]
+  },
+  {
+   "id": "t5",
+   "text": "X:1\nT:无题\nM:6/8\nL:1/8\nK:C\nd3E2e | z/2A/2EE3B/2G/2 | e2G2A z | E2d4 | B2 c3 D |\nD4z/2c/2f | cBe2e2 | Cge2 f2 | FB c2f/2d/2D | Ggc2B2 |\nE G3 zg | C/2g/2E4 E | z3c3 | G2 D BA d/2D/2 | d4B2 |\nd2 d4 | F G/2A/2z/2g/2B2F | eA2 C z f | FF gg/2g/2G2 | EA3c2 |\n[M:4/4]c2F B2Bg2 | f4GC f2 | e2z/2G/2A4 A | F2z2F2f2 | Gd/2d/2F2C c2 d |\nG2 D3E zc | f/2c/2DA2 D2C2 | zF2 g/2E/2c2 D2 | C3 g4D | e/2e/2D2G/2g/2Cd2C |\nB2 zde2F2 | F2g2f2dc | EG3d/2E/2e3 | d E2c2 D3 | z/2F/2D2f2B2F |\nA2c2e3A | z c D/2e/2G3 F f/2z/2 | c2E2f2zB | A4z2C2 | c3 g4 E |\nG2F2c/2A/2z2 e | E2 e4A2 | e3e2BD2 | ze2g2 gE2 | f4G2dG |\nEf3 A4 | c4g4 | A B2e2C2f | E2e2e2C2 | G3 D2CFD |\nE G2E E2d G | G/2A/2f2e2D2e | zB3 D4 | G2F A2 A3 | Bg3G2F2 |\nc EG C2 A3 |",
+   "key": []
+  },
+  {
+   "id": "t6",
+   "text": "X:1\nT:无题\nM:3/4\nL:1/8\nK:C\nCD2 B2D | c3F2 F | d3 A2g/2C/2 | c2AGd/2E/2D | e D4e |\nEECEz2 | G/2c/2G2 dGd/2f/2 | c2 fzdz | f2 zB2d/2F/2 | G C/2z/2cAgf |\nE2z2d2 | A2dC E/2g/2z | D C4C | D ff/2f/2G C/2B/2C | ED4g |\nA2d d3 | A3 c/2e/2A2 | B/2F/2DDg2c | gD4B | c3 Ce/2c/2G2 |\nAcF2Cg | z3BG2 | g2zAC2 | g2z4 | Ez4c |\nc4g A | FBz/2F/2C2 z | Fd2z/2C/2D2 | B2z2 Ef | G4 d2 |\nBz3c2 | c2Fg3 | D2d/2z/2G2 C | f/2D/2e3 F B | e/2E/2zzA3 |\nA2ee G2 | G f/2E/2dE2B | gB2df/2E/2B | f3F3 | ce G3c |\nGc C2g2 | G3EAF | d3C2 d | e2z/2D/2F3 | g3c2D |\ne2AzD2 | z/2f/2F2gc2 | e4E2 | A2 D2 C/2F/2c | d/2D/2B2A2D |\nd4 F2 | z2 F4 | EE F B3 |",
+   "key": [
+    20
+   ]
+  },
+  {
+   "id": "t7",
+   "text": "X:1\nT:无题\nM:3/4\nL:1/8\nK:C\nG2 B Fd/2z/2C | D f C3 d | c2B2 G2 | f2B3f | GF2G3A |\nE2 F2Bd/2g/2 | c G4E | gA c B2 z | z2g4 | F2D2Az |\nC3c dD | F2FEB2 | D2 zg2 G | z c4D | e3 z d/2f/2d |\nfzGz3 | c2 ECA | z/2E/2D2z/2A/2g C | FF3zc | d4D2 |\nd B3d/2E/2d | cB2D2F | D2 g A3 | gd/2f/2f2Eg | [M:4/4]z4 A/2B/2FA2 |\nBFf/2B/2B2 e/2f/2C2 | C/2e/2f2feA3 | F G2Cc2f2 | D/2g/2E3B2 f2 | D2 z4 z2 |\nD3G3B2 | F2c3 g2 f | c/2E/2D4eg F | A2G4c2 | dG2d B c2 e |\nC2 D2E2ef | d2A2 E3G | f2 d2 DCGC | ff2 f g2G2 | d4 G d3 |\nz2C2c e d2 | c2F D3e2 | A d/2E/2E2cAD2 | B/2c/2z4 c2 A | dz4C/2f/2G/2E/2e |\nD e2z2 Gg2 | d2 f4D2 | f3 c2F3 |",
+   "key": [
+    5,
+    17
+   ]
+  },
+  {
+   "id": "t8",
+   "text": "X:1\nT:无题\nM:4/4\nL:1/8\nK:C\nG2 g4 F/2e/2C | A4E3 E | e2zC2E A2 | GEe3 D2A | z/2z/2B2 FzF/2B/2gc |\nBC3 D2D/2d/2d | eA4Ed2 | ECc3e2 B | ffF3 A2D | B2 d2f B2C |\nC2D2d2B2 | gz4 C2 d | d2 E4G c | d2GF2g2G/2d/2 | e/2f/2C GE/2c/2F2GA |\nD4 F2z/2A/2c | f2F2 Bc3 | d3C2f3C | F2 c f/2g/2f e2B | G/2D/2g2z2z2d |\nBE/2d/2z2 gee/2f/2 | D2C2A2 DA | A2 gG4E | f3E/2G/2C2Be | GE2 e2C2G |\nC3B2 C/2d/2Cz | g B2C/2F/2Eed2 | BeG/2d/2BcD3 | FA2B3E2 | c3 BG4 |\nz3g4g | GcEcc4 | e4 z2d2 | B E/2z/2zEG2Bc | z2gGe2z2 |\nFAB4D2 | G zBf3dc | A3 C4d | cEF2B/2A/2z/2A/2fz | DCd FE/2z/2AC/2d/2c |\nc/2c/2z2 A B/2z/2d2e | BD3c2c f | D2ge2c g/2A/2C | B2 F3C3 | B F3Dg2 g |\nF2d2 FE2F | d2 A2z4 g | Bg3efcA | BBB2D4 | G2g e2C3 |\ncd2A4z | d2B E2g2F | g C2 z2 F2 C | z3 D/2B/2E D/2e/2Ag/2E/2 | E2D2f3C |\nf4B2B2 | A/2F/2DEc2 c/2d/2D2 |",
+   "key": [
+    18,
+    21,
+    47
+   ]
+  },
+  {
+   "id": "t9",
+   "text": "X:1\nT:无题\nM:3/4\nL:1/8\nK:C\nCC4 c | A4 AB | ef3d2 | DC2z3 | Cg2F2g |\nz4 C/2C/2g | F2A/2F/2Ce B | z4d2 | Be2 c3 | C DC4 |\nd4Gz | EE4 E | z E/2z/2d2e2 | c2E2F2 | e4B2 |\ne/2F/2z/2B/2z2D2 | G3C2 f | [M:4/4]BGB2Ffc2d | DAG2C/2f/2g2 | z2 G F4g |\ne2z/2g/2g2f2A | D2A B2 g2F | f F/2E/2E2 G2c2 | GE gA/2c/2fG2 | B2 G c eGz2 |\nE2 C3zD2 | f4f3A/2D/2 | e eA4Ag | Be3A2 fD | e/2F/2e4Dg2 |\nd4A/2E/2e2C | B Eg4A2 | G2c4CD | d2 F2 Ce2z | Eg g3Ag/2f/2f |\nC4e3c | C/2C/2C2d2C c2 | Cg4 g/2F/2g2 | F2c2d2 e2 | Gg2 GF2E/2f/2z/2f/2 |\ng2Dgc G2C | f3z2f2c | C2E4 A2 | AA3 c3D | FA2z2f4 |\nC2E3cB2 | d2e2B2 e A | C4 B2c2 | g4B/2C/2f3 | G d2e3 c/2e/2E/2c/2 |\nE/2z/2B4D2 F | B2 C F2 D3 | eg2A3f2 | f2gC/2d/2C/2c/2f2A/2z/2 | Bf D4GG |",
+   "key": [
+    18,
+    19,
+    24,
+    45
+   ]
+  },
+  {
+   "id": "t10",
+   "text": "X:1\nT:无题\nM:4/4\nL:1/8\nK:C\nC/2F/2F2FE4 | fc d3C/2C/2D2 | f3g3 c2 | A2 D4 g B | z3g3A/2z/2e |\ncg2e4B | A/2z/2E gdD E2G | Ac/2C/2C/2g/2B/2E/2c4 | f4 g Bef | f2dd E4 |\nC3z/2B/2f/2D/2C3 | df3z4 | F4 d/2g/2BDE/2E/2 | e2G2 D4 | gz2f2zfC |\nf2DF2df2 | A C4 c2e | ec E4 z2 | F4c2B2 | g2F4f/2C/2A |\ne2B2f2C2 | d/2d/2f3c2FA | c/2C/2A2C4f | cE/2G/2F2 E/2c/2E/2E/2DG | E/2d/2c2 GB2c2 |\nz4 f4 | f/2f/2A/2g/2cdz E2A | d/2A/2fzB2eC/2C/2F | E2 B2G4 | dde4c2 |\ngg3c C A2 | B/2G/2eD2D2c2 | d3F/2f/2z/2C/2z2C | G/2C/2GEG2e3 | A/2g/2E2g2Eef |\nf2e2f3 f/2D/2 | Ec3GF/2A/2Ed | Fz2fDd/2F/2eC/2F/2 | c4f4 | E3 C3g2 |\ndg2 B3ec | G g/2e/2cC2e2g | g2d F2D3 | f A4A3 | Fz/2z/2z2 Az d/2F/2z |\nBGG2e/2z/2BB2 | d f4EgF | F2 D AE d3 | E/2d/2g2 f3A G | C4F2F2 |\nB2 E2D3 E | C/2e/2zz/2B/2Ge2C2 | F/2c/2d/2B/2G/2e/2D2 gC2 | D2 A4fA | G2gff/2d/2F/2z/2E2 |\nz4 B f2 A |",
+   "key": []
+  },
+  {
+   "id": "t11",
+   "text": "X:1\nT:无题\nM:3/4\nL:1/8\nK:C\nD2 C2 A/2A/2g/2C/2 | D4G2 | DD2 D2 d | BG zA3 | G2ff2g |\nB3 d f d | GDz4 | g2 CF2F | F4 g2 | B F g4 |\nf4C2 | Ce/2d/2e3 G | c/2C/2B4f | D4E2 | G/2D/2gDC2 B |\ng/2e/2g2z3 | [M:4/4]fg2gg2c2 | g A/2A/2g z2d/2B/2E2 | D2F3z fz | f4ggd/2f/2f |\nEe/2d/2E2fF2 | f4 AA/2c/2D2 | A2 f3F3 | C4D2dg | G2 dB2A2 g |\nB4 z D2A | g2 B2f/2E/2d2E | D2c3G B2 | GF2e2 f3 | A/2C/2E3 dD/2C/2f2 |\nc E ce2C3 | C3E4f | zAG3 C2F | g2A2Gz/2B/2Fd | F4 z2e/2g/2c/2f/2 |\nD3F2A3 | A4A3 E | EA3F/2E/2E c/2d/2c | A2f2G2 z2 | C2E2 Dd2 B |\nE/2G/2Ee2z2 B2 | G3E2D3 | D2 F c2 D/2z/2C2 | E2E Df G2 f | c z2G/2G/2c/2G/2d2 z/2A/2 |\ng2EA/2B/2A3f | d2 f z/2e/2f F2B | e2 g4f2 | f2z2 d/2e/2d3 | Be e2A2 B/2f/2z/2f/2 |\nA z eA/2C/2C2f2 | e/2B/2g2 F2F2F | g2d2 CG2G | zc2B2DeE | D2Ae2g/2A/2A2 |\nz/2g/2F2c3 D/2G/2g |",
+   "key": [
+    21
+   ]
+  }
+ ]
+}
